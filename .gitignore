@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.astro/
+.npm-cache/
+inputs/
+certificate/
+.env
+.env.*
+!.env.example
+artifacts/
+*.log
+.DS_Store
+
+project/
+logo/

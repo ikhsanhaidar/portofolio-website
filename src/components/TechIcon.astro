@@ -1,0 +1,8 @@
+---
+import Icon from './Icon.astro';
+interface Props { name: string; }
+const { name } = Astro.props;
+const technology = name.toLowerCase();
+const icon = /python/.test(technology) ? 'python' : /react/.test(technology) ? 'atom' : /sql|qdrant|dagshub/.test(technology) ? 'database' : /docker/.test(technology) ? 'container' : /tensorflow|keras|scikit|mlflow/.test(technology) ? 'brain' : /opencv/.test(technology) ? 'scan' : /ollama|e5/.test(technology) ? 'cpu' : /git/.test(technology) ? 'github' : /fastapi|flask|streamlit/.test(technology) ? 'terminal' : /pymupdf/.test(technology) ? 'file' : 'code';
+---
+<span class:list={['tech-icon', `tech-${icon}`]}><Icon name={icon} size={15} /></span>

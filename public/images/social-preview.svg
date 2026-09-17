@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#090d0b"/>
+<path d="M870 0v630M0 535h1200" stroke="#253a2d"/>
+<path d="m850 100 160 80 100-140M1010 180l-80 160 190 90m-190-90-80 160M1010 180l110 250" fill="none" stroke="#345c46"/>
+<g fill="#68e8ad"><circle cx="850" cy="100" r="4"/><circle cx="1010" cy="180" r="5"/><circle cx="930" cy="340" r="4"/><circle cx="1120" cy="430" r="4"/></g>
+<text x="70" y="90" font-family="sans-serif" font-size="22" fill="#68e8ad">Mohamad Ikhsan Haidar</text>
+<g font-family="sans-serif" font-weight="bold" font-size="64" fill="#edf6ef"><text x="70" y="240">Building practical AI,</text><text x="70" y="327">from models</text><text x="70" y="414" fill="#68e8ad">to applications.</text></g>
+<text x="70" y="587" font-family="sans-serif" font-size="18" fill="#a4b5aa">Informatics Engineering Student · Aspiring AI Engineer</text>
+<text x="938" y="300" font-family="Georgia,serif" font-style="italic" font-size="160" fill="#68e8ad">ih</text>
+</svg>
