@@ -6,7 +6,13 @@ import { getDetailProjects, nextProject } from './projects.ts';
 const slugs = (list: Project[]) => list.map(project => project.slug);
 
 test('getDetailProjects hanya memuat proyek visible dengan detailPage', () => {
-  assert.deepEqual(slugs(getDetailProjects(portfolio.projects)), ['supportops-ai', 'hr-policy-rag-assistant', 'agriscan-ai', 'pestguard', 'museum-catur']);
+  assert.deepEqual(slugs(getDetailProjects(portfolio.projects)), [
+    'supportops-ai',
+    'hr-policy-rag-assistant',
+    'agriscan-ai',
+    'pestguard',
+    'museum-catur',
+  ]);
   const hidden = { ...portfolio.projects[0], slug: 'hidden', visible: false };
   assert.ok(!slugs(getDetailProjects([...portfolio.projects, hidden])).includes('hidden'));
   assert.ok(!slugs(getDetailProjects(portfolio.projects)).includes('machine-learning-workflow'));

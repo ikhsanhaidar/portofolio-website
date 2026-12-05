@@ -9,7 +9,12 @@ type PageMeta = { title?: string; description?: string; path: string; noindex?: 
  * Padanan <head> Base.astro. Tanpa SITE_URL: noindex, tanpa canonical/og:url/og:image.
  * Dengan SITE_URL: index, canonical, og:url, og:image, dan kartu Twitter.
  */
-export function buildMetadata({ title = p.meta.title, description = p.meta.description, path, noindex = false }: PageMeta): Metadata {
+export function buildMetadata({
+  title = p.meta.title,
+  description = p.meta.description,
+  path,
+  noindex = false,
+}: PageMeta): Metadata {
   const indexable = Boolean(siteUrl) && !noindex;
   const canonical = siteUrl && indexable ? new URL(path, siteUrl).href : undefined;
   const socialImage = publicAsset(p.meta.socialImage);
@@ -22,7 +27,10 @@ export function buildMetadata({ title = p.meta.title, description = p.meta.descr
     // Selalu set alternates: metadata anak menimpa milik layout per kunci, jadi null menghapus canonical warisan.
     alternates: { canonical: canonical ?? null },
     openGraph: {
-      type: 'website', siteName: p.profile.name, title, description,
+      type: 'website',
+      siteName: p.profile.name,
+      title,
+      description,
       ...(canonical ? { url: canonical } : {}),
       ...(image ? { images: [{ url: image, width: 1200, height: 630, alt: p.meta.socialAlt }] } : {}),
     },

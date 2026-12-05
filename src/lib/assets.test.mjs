@@ -4,7 +4,15 @@ import { existsSync } from 'node:fs';
 import { publicAsset } from './assets.ts';
 
 test('publicAsset menolak path yang hilang, eksternal, atau keluar dari public/', () => {
-  for (const value of ['/images/does-not-exist.webp', '//evil.example/x', '../outside', 'relative.png', null, undefined, '']) {
+  for (const value of [
+    '/images/does-not-exist.webp',
+    '//evil.example/x',
+    '../outside',
+    'relative.png',
+    null,
+    undefined,
+    '',
+  ]) {
     assert.equal(publicAsset(value), null, String(value));
   }
 });

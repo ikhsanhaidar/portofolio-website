@@ -10,8 +10,12 @@ export function initializeBackground(): () => void {
   const label = toggle.querySelector('[data-background-label]');
   type Particle = { x: number; y: number; vx: number; vy: number };
   let particles: Particle[] = [];
-  let width = 0, height = 0, frame = 0, last = 0;
-  let paused = false, suspended = false;
+  let width = 0,
+    height = 0,
+    frame = 0,
+    last = 0;
+  let paused = false,
+    suspended = false;
   const normalMode = () => document.documentElement.dataset.portfolioMode === 'normal';
   const pointer = { x: 0, y: 0, active: false };
 
@@ -26,13 +30,14 @@ export function initializeBackground(): () => void {
       context.fillStyle = glow;
       context.fillRect(0, 0, width, height);
     }
-    const positions = particles.map((particle) => {
+    const positions = particles.map(particle => {
       particle.x = (particle.x + particle.vx * delta + width) % width;
       particle.y = (particle.y + particle.vy * delta + height) % height;
-      let x = particle.x, y = particle.y;
+      let x = particle.x,
+        y = particle.y;
       if (interactive) {
         const distance = Math.hypot(pointer.x - x, pointer.y - y);
-        const pull = Math.max(0, 1 - distance / 220) * .09;
+        const pull = Math.max(0, 1 - distance / 220) * 0.09;
         x += (pointer.x - x) * pull;
         y += (pointer.y - y) * pull;
       }
@@ -43,8 +48,8 @@ export function initializeBackground(): () => void {
         const other = positions[next];
         const distance = Math.hypot(point.x - other.x, point.y - other.y);
         if (distance < 165) {
-          context!.strokeStyle = `rgba(112, 186, 143, ${(1 - distance / 165) * .17})`;
-          context!.lineWidth = .7;
+          context!.strokeStyle = `rgba(112, 186, 143, ${(1 - distance / 165) * 0.17})`;
+          context!.lineWidth = 0.7;
           context!.beginPath();
           context!.moveTo(point.x, point.y);
           context!.lineTo(other.x, other.y);
@@ -60,7 +65,10 @@ export function initializeBackground(): () => void {
 
   function animate(time: number) {
     frame = 0;
-    if (reduced.matches) { sync(); return; }
+    if (reduced.matches) {
+      sync();
+      return;
+    }
     if (paused || normalMode() || document.hidden || suspended) return;
     if (!last || time - last >= 1000 / 30) {
       draw(last ? Math.min(time - last, 70) : 0);
@@ -74,7 +82,11 @@ export function initializeBackground(): () => void {
     frame = 0;
     last = 0;
     pointer.active = false;
-    const state = reduced.matches ? 'reduced' : paused || normalMode() || document.hidden || suspended ? 'paused' : 'running';
+    const state = reduced.matches
+      ? 'reduced'
+      : paused || normalMode() || document.hidden || suspended
+        ? 'paused'
+        : 'running';
     scene!.dataset.state = canvas!.dataset.state = toggle!.dataset.state = state;
     toggle!.hidden = reduced.matches || normalMode();
     toggle!.setAttribute('aria-pressed', String(paused));
@@ -93,10 +105,12 @@ export function initializeBackground(): () => void {
     canvas!.width = Math.round(width * ratio);
     canvas!.height = Math.round(height * ratio);
     context!.setTransform(ratio, 0, 0, ratio, 0, 0);
-    const count = Math.min(finePointer.matches ? 66 : 24, Math.max(16, Math.floor(width * height / 22000)));
+    const count = Math.min(finePointer.matches ? 66 : 24, Math.max(16, Math.floor((width * height) / 22000)));
     particles = Array.from({ length: count }, () => ({
-      x: Math.random() * width, y: Math.random() * height,
-      vx: (Math.random() - .5) * .016, vy: (Math.random() - .5) * .016,
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.016,
+      vy: (Math.random() - 0.5) * 0.016,
     }));
     draw();
   }
@@ -106,9 +120,17 @@ export function initializeBackground(): () => void {
     pointer.y = event.clientY;
     pointer.active = true;
   };
-  const leave = () => { pointer.active = false; };
-  const toggleMotion = () => { paused = !paused; sync(); };
-  const preference = () => { resize(); sync(); };
+  const leave = () => {
+    pointer.active = false;
+  };
+  const toggleMotion = () => {
+    paused = !paused;
+    sync();
+  };
+  const preference = () => {
+    resize();
+    sync();
+  };
   function attach() {
     suspended = false;
     window.addEventListener('resize', resize, { passive: true });
@@ -136,7 +158,9 @@ export function initializeBackground(): () => void {
     reduced.onchange = null;
     finePointer.onchange = null;
   }
-  const reattach = (event: PageTransitionEvent) => { if (event.persisted) attach(); };
+  const reattach = (event: PageTransitionEvent) => {
+    if (event.persisted) attach();
+  };
   window.addEventListener('pagehide', detach);
   window.addEventListener('pageshow', reattach);
   attach();

@@ -6,7 +6,8 @@ import { join } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { compareBuilds } from './compare-builds.mjs';
 
-const page = (h2) => `<!doctype html><html><head><title>T</title></head><body><h1 id="a">Hi</h1><h2>${h2}</h2><a href="/">x</a><img src="/i.webp" alt=""><script>const s = "<a href='/'>";</script></body></html>`;
+const page = h2 =>
+  `<!doctype html><html><head><title>T</title></head><body><h1 id="a">Hi</h1><h2>${h2}</h2><a href="/">x</a><img src="/i.webp" alt=""><script>const s = "<a href='/'>";</script></body></html>`;
 
 async function fixture(h2) {
   const dir = await mkdtemp(join(tmpdir(), 'cmp-'));

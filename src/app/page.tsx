@@ -20,7 +20,9 @@ function Hero() {
         <h1 id="hero-title">
           <span>{p.profile.headline[0]} </span>
           <span>{p.profile.headline[1]} </span>
-          <span><em>{p.profile.headline[2]}</em></span>
+          <span>
+            <em>{p.profile.headline[2]}</em>
+          </span>
         </h1>
         <p className="hero-introduction">{p.profile.introduction}</p>
         <div className="hero-actions">
@@ -72,7 +74,10 @@ function Hero() {
             />
           ) : (
             <div className="monogram-art" aria-hidden="true">
-              <span className="monogram">{p.profile.initials}<span>.</span></span>
+              <span className="monogram">
+                {p.profile.initials}
+                <span>.</span>
+              </span>
             </div>
           )}
           <div className="portrait-label">
@@ -92,7 +97,9 @@ function Hero() {
       </figure>
       <div className="hero-bottom">
         <span>{p.profile.identity}</span>
-        <a href="#work" aria-label={p.labels.explore}>↓</a>
+        <a href="#work" aria-label={p.labels.explore}>
+          ↓
+        </a>
       </div>
     </section>
   );
@@ -122,7 +129,9 @@ function Work() {
                 <span>{String(i + 1).padStart(2, '0')}</span>
                 {project.category}
               </p>
-              <h3><a href={`/projects/${project.slug}/`}>{project.shortTitle}</a></h3>
+              <h3>
+                <a href={`/projects/${project.slug}/`}>{project.shortTitle}</a>
+              </h3>
               <p>{project.summary}</p>
               <ul className="tags" aria-label={p.labels.technology}>
                 {project.stack.slice(0, 4).map(tech => (
@@ -157,9 +166,11 @@ function Work() {
               <div>
                 <p className="project-category">{project.category}</p>
                 <h4>
-                  {project.detailPage
-                    ? <a href={`/projects/${project.slug}/`}>{project.shortTitle}</a>
-                    : project.shortTitle}
+                  {project.detailPage ? (
+                    <a href={`/projects/${project.slug}/`}>{project.shortTitle}</a>
+                  ) : (
+                    project.shortTitle
+                  )}
                 </h4>
               </div>
             </div>
@@ -173,7 +184,9 @@ function Work() {
                 <Arrow diagonal />
               </a>
             ) : (
-              <span className="compact-static" aria-hidden="true">↳</span>
+              <span className="compact-static" aria-hidden="true">
+                ↳
+              </span>
             )}
           </article>
         ))}
@@ -189,7 +202,9 @@ function About() {
         <SectionHeading section={p.sections.about} />
         <div className="about-grid">
           <div className="about-copy">
-            {p.about.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+            {p.about.paragraphs.map(paragraph => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
             <div className="language-list">
               <span className="eyebrow">
                 <Icon name="globe" size={16} />
@@ -226,37 +241,39 @@ function Experience() {
     <section className="container section journey-section" id="journey">
       <SectionHeading section={p.sections.journey} />
       <div className="timeline">
-        {p.experiences.filter(experience => experience.visible).map(experience => {
-          const certificate = publicAsset(experience.certificate);
-          return (
-            <article
-              key={experience.organization}
-              className={cx('timeline-entry', !experience.featured && 'timeline-compact')}
-            >
-              <div className="timeline-meta">
-                <span>{experience.period}</span>
-                <span className="entry-type">{experience.type}</span>
-              </div>
-              <div className="timeline-content">
-                <div className="experience-heading">
-                  <OrganizationLogo name={experience.logo} />
-                  <div>
-                    <h3>{experience.role}</h3>
-                    <p className="organization">{experience.organization}</p>
-                  </div>
+        {p.experiences
+          .filter(experience => experience.visible)
+          .map(experience => {
+            const certificate = publicAsset(experience.certificate);
+            return (
+              <article
+                key={experience.organization}
+                className={cx('timeline-entry', !experience.featured && 'timeline-compact')}
+              >
+                <div className="timeline-meta">
+                  <span>{experience.period}</span>
+                  <span className="entry-type">{experience.type}</span>
                 </div>
-                <p>{experience.description}</p>
-                {certificate && (
-                  <a className="text-link experience-certificate" href={certificate}>
-                    <Icon name="badge" size={17} />
-                    {p.labels.certificate}
-                    <Arrow diagonal />
-                  </a>
-                )}
-              </div>
-            </article>
-          );
-        })}
+                <div className="timeline-content">
+                  <div className="experience-heading">
+                    <OrganizationLogo name={experience.logo} />
+                    <div>
+                      <h3>{experience.role}</h3>
+                      <p className="organization">{experience.organization}</p>
+                    </div>
+                  </div>
+                  <p>{experience.description}</p>
+                  {certificate && (
+                    <a className="text-link experience-certificate" href={certificate}>
+                      <Icon name="badge" size={17} />
+                      {p.labels.certificate}
+                      <Arrow diagonal />
+                    </a>
+                  )}
+                </div>
+              </article>
+            );
+          })}
       </div>
     </section>
   );
@@ -270,23 +287,32 @@ function Education() {
         <div className="degree">
           <div className="degree-top">
             <span className="entry-type">{p.labels.degreeStatus}</span>
-            <span className="degree-symbol"><Icon name="graduation" size={34} /></span>
+            <span className="degree-symbol">
+              <Icon name="graduation" size={34} />
+            </span>
           </div>
           <h3>{p.education.institution}</h3>
           <p className="degree-name">{p.education.degree}</p>
           <p className="muted">{p.education.period}</p>
           <div className="gpa">
-            <span>{p.education.gpa}<small>{p.education.gpaScale}</small></span>
+            <span>
+              {p.education.gpa}
+              <small>{p.education.gpaScale}</small>
+            </span>
             <span>{p.labels.gpa}</span>
           </div>
           <p className="eyebrow">{p.labels.coursework}</p>
           <ul className="coursework">
-            {p.education.coursework.map(course => <li key={course}>{course}</li>)}
+            {p.education.coursework.map(course => (
+              <li key={course}>{course}</li>
+            ))}
           </ul>
         </div>
         <div className="learning">
           <div className="training">
-            <span className="training-icon"><OrganizationLogo name="asah" /></span>
+            <span className="training-icon">
+              <OrganizationLogo name="asah" />
+            </span>
             <p className="eyebrow">{p.education.training.status}</p>
             <h3>{p.education.training.title}</h3>
             <p>{p.education.training.path}</p>
@@ -306,9 +332,11 @@ function Education() {
           {p.education.credentialsLabel}
         </h3>
         <div className="credentials-grid">
-          {p.credentials.filter(credential => credential.visible).map((credential, index) => (
-            <CredentialCard key={credential.title} credential={credential} index={index} />
-          ))}
+          {p.credentials
+            .filter(credential => credential.visible)
+            .map((credential, index) => (
+              <CredentialCard key={credential.title} credential={credential} index={index} />
+            ))}
         </div>
       </div>
     </section>
@@ -316,7 +344,9 @@ function Education() {
 }
 
 function Research() {
-  const entries = p.writing.entries.filter(entry => entry.visible && entry.published && entry.url && entry.title.trim());
+  const entries = p.writing.entries.filter(
+    entry => entry.visible && entry.published && entry.url && entry.title.trim(),
+  );
   return (
     <section className="research-section" id="research">
       <div className="container section">
@@ -324,7 +354,9 @@ function Research() {
         {p.publication.visible && (
           <article className="publication">
             <div className="publication-aside">
-              <span className="publication-symbol"><Icon name="book" size={42} /></span>
+              <span className="publication-symbol">
+                <Icon name="book" size={42} />
+              </span>
               <p className="eyebrow">{p.publication.label}</p>
               <p>{p.publication.journal}</p>
               <span className="publication-issue">{p.publication.issue}</span>
@@ -396,7 +428,9 @@ function Contact() {
     <section className="contact-section" id="contact">
       <div className="container">
         <p className="eyebrow">
-          <span className="section-icon"><Icon name="mail" size={20} /></span>
+          <span className="section-icon">
+            <Icon name="mail" size={20} />
+          </span>
           <span className="section-number">{p.sections.contact.number}</span>
           {p.sections.contact.label}
         </p>
@@ -416,7 +450,9 @@ function Contact() {
                 <Arrow diagonal />
               </a>
             </div>
-            <a className="contact-email" href={`mailto:${p.contact.email}`}>{p.contact.email}</a>
+            <a className="contact-email" href={`mailto:${p.contact.email}`}>
+              {p.contact.email}
+            </a>
           </div>
           <div className="contact-availability">
             {p.availability.visible && (
@@ -442,14 +478,16 @@ function Contact() {
 }
 
 export default function Home() {
-  return <>
-    <AdventurePortfolio />
-    <Hero />
-    <Work />
-    <About />
-    <Experience />
-    <Education />
-    <Research />
-    <Contact />
-  </>;
+  return (
+    <>
+      <AdventurePortfolio />
+      <Hero />
+      <Work />
+      <About />
+      <Experience />
+      <Education />
+      <Research />
+      <Contact />
+    </>
+  );
 }

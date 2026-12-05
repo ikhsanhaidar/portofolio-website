@@ -8,8 +8,15 @@ try {
   await page.screenshot({ path: 'artifacts/reference-desktop.png', fullPage: false });
   const observed = await page.evaluate(() => ({
     title: document.title,
-    headings: [...document.querySelectorAll('h1,h2')].slice(0, 7).map(el => ({ text: el.textContent, font: getComputedStyle(el).fontFamily, size: getComputedStyle(el).fontSize })),
-    body: { background: getComputedStyle(document.body).backgroundColor, font: getComputedStyle(document.body).fontFamily },
+    headings: [...document.querySelectorAll('h1,h2')].slice(0, 7).map(el => ({
+      text: el.textContent,
+      font: getComputedStyle(el).fontFamily,
+      size: getComputedStyle(el).fontSize,
+    })),
+    body: {
+      background: getComputedStyle(document.body).backgroundColor,
+      font: getComputedStyle(document.body).fontFamily,
+    },
   }));
   await page.setViewportSize({ width: 360, height: 800 });
   await page.screenshot({ path: 'artifacts/reference-mobile.png', fullPage: false });
@@ -20,4 +27,6 @@ try {
   }
   await writeFile('artifacts/reference-observations.json', JSON.stringify(observed, null, 2));
   console.log(JSON.stringify(observed, null, 2));
-} finally { await browser.close(); }
+} finally {
+  await browser.close();
+}

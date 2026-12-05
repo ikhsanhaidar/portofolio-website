@@ -9,7 +9,14 @@ try {
   await page.locator('#work').scrollIntoViewIfNeeded();
   await page.screenshot({ path: 'artifacts/work-desktop.png' });
   await page.locator('#credentials').evaluate(el => el.scrollIntoView({ block: 'start' }));
-  await page.evaluate(async () => { await Promise.all([...document.images].map(async img => { img.loading = 'eager'; await img.decode().catch(() => {}); })); });
+  await page.evaluate(async () => {
+    await Promise.all(
+      [...document.images].map(async img => {
+        img.loading = 'eager';
+        await img.decode().catch(() => {});
+      }),
+    );
+  });
   await page.screenshot({ path: 'artifacts/certificates-desktop.png' });
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto('http://127.0.0.1:4321', { waitUntil: 'networkidle' });
@@ -17,4 +24,6 @@ try {
   await page.locator('#work').scrollIntoViewIfNeeded();
   await page.screenshot({ path: 'artifacts/work-mobile.png' });
   console.log('Five viewport screenshots captured.');
-} finally { await browser.close(); }
+} finally {
+  await browser.close();
+}

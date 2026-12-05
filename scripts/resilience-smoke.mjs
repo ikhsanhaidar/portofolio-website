@@ -18,13 +18,19 @@ try {
 
   const blocked = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   await blocked.addInitScript(() => {
-    Storage.prototype.getItem = () => { throw new DOMException('blocked', 'SecurityError'); };
-    Storage.prototype.setItem = () => { throw new DOMException('blocked', 'SecurityError'); };
+    Storage.prototype.getItem = () => {
+      throw new DOMException('blocked', 'SecurityError');
+    };
+    Storage.prototype.setItem = () => {
+      throw new DOMException('blocked', 'SecurityError');
+    };
   });
   const errors = [];
   const page2 = await blocked.newPage();
   page2.on('pageerror', error => errors.push(error.message));
-  page2.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+  page2.on('console', message => {
+    if (message.type() === 'error') errors.push(message.text());
+  });
   await page2.goto(origin, { waitUntil: 'networkidle' });
   assert.equal(await page2.locator('html').getAttribute('data-portfolio-mode'), 'normal');
   assert(await page2.locator('.hero h1').isVisible());

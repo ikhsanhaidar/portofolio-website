@@ -13,12 +13,15 @@ for (const certificate of Object.values(certificateFiles)) {
   if (!source.startsWith(root + sep)) throw new Error('Certificate source must remain in certificate/.');
   if (!existsSync(source)) continue; // Salinan publik yang di-commit tetap dipakai pada hosting.
   await copyFile(source, `public${certificate.src}`);
-  const preview = certificate.format === 'PDF'
-    ? `artifacts/certificate-previews/${basename(certificate.sourceFile, extname(certificate.sourceFile))}.png`
-    : source;
+  const preview =
+    certificate.format === 'PDF'
+      ? `artifacts/certificate-previews/${basename(certificate.sourceFile, extname(certificate.sourceFile))}.png`
+      : source;
   if (existsSync(preview)) {
-    await sharp(preview).rotate(certificate.previewRotation || 0)
-      .resize({ width: 960, withoutEnlargement: true }).webp({ quality: 80 })
+    await sharp(preview)
+      .rotate(certificate.previewRotation || 0)
+      .resize({ width: 960, withoutEnlargement: true })
+      .webp({ quality: 80 })
       .toFile(`public${certificate.image.src}`);
   }
   copied++;

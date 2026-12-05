@@ -10,10 +10,18 @@ await mkdir('public/images', { recursive: true });
 await mkdir('public/documents', { recursive: true });
 await mkdir('public/licenses', { recursive: true });
 
-const portrait = ['inputs/portrait.jpg', 'inputs/portrait.png', 'inputs/WhatsApp Image 2025-09-25 at 13.24.04_9772e9ee.jpg'].find(existsSync);
+const portrait = [
+  'inputs/portrait.jpg',
+  'inputs/portrait.png',
+  'inputs/WhatsApp Image 2025-09-25 at 13.24.04_9772e9ee.jpg',
+].find(existsSync);
 if (portrait) {
   // Pertahankan keseluruhan potret; crop responsif dilakukan dengan object-fit CSS.
-  await sharp(portrait).rotate().resize({ width: 960, withoutEnlargement: true }).webp({ quality: 85 }).toFile(`public${portfolio.profile.portrait.src}`);
+  await sharp(portrait)
+    .rotate()
+    .resize({ width: 960, withoutEnlargement: true })
+    .webp({ quality: 85 })
+    .toFile(`public${portfolio.profile.portrait.src}`);
   console.log('Portrait optimized; original preserved in inputs/.');
 }
 const cv = ['inputs/cv.pdf', 'inputs/CV - Mohamad Ikhsan Haidar.pdf'].find(existsSync);
@@ -25,7 +33,8 @@ for (const font of ['dm-sans', 'instrument-serif']) {
   await copyFile(`node_modules/@fontsource/${font}/LICENSE`, `public/licenses/${font}.txt`);
 }
 
-const escape = (s) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
+const escape = s =>
+  s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c]);
 const p = portfolio.profile;
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
 <rect width="1200" height="630" fill="#090d0b"/>

@@ -12,7 +12,13 @@ test('origin pages.dev yang valid dikembalikan apa adanya', () => {
 });
 
 test('nilai placeholder atau tidak aman ditolak', () => {
-  for (const value of ['http://localhost:4321', 'https://example.com', 'https://invalid', 'https://127.0.0.1', 'https://portfolio-check.pages.dev/path']) {
+  for (const value of [
+    'http://localhost:4321',
+    'https://example.com',
+    'https://invalid',
+    'https://127.0.0.1',
+    'https://portfolio-check.pages.dev/path',
+  ]) {
     assert.throws(() => resolveSiteUrl(value), { message: /^SITE_URL harus origin HTTPS/ }, value);
   }
 });

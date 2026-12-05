@@ -34,9 +34,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body>
         <InteractiveBackground />
-        <a className="skip-link" href="#main">{p.labels.skip}</a>
+        <a className="skip-link" href="#main">
+          {p.labels.skip}
+        </a>
         <Header />
-        <main id="main" tabIndex={-1}>{children}</main>
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
         <Footer />
       </body>
     </html>

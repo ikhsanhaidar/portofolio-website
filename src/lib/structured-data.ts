@@ -7,11 +7,19 @@ type Node = Record<string, unknown>;
 export function buildStructuredData(siteOrigin: string | undefined): { '@context': string; '@graph': Node[] } {
   const site = siteOrigin ? new URL(siteOrigin) : undefined;
   const person: Node = {
-    '@type': 'Person', name: p.profile.name, description: p.profile.identity,
+    '@type': 'Person',
+    name: p.profile.name,
+    description: p.profile.identity,
     ...(site ? { url: site.href, '@id': new URL('/#person', site).href } : {}),
     sameAs: [p.contact.linkedin, p.contact.github, p.contact.medium],
     knowsAbout: p.profile.disciplines,
     ...(site && publicAsset(p.profile.portrait.src) ? { image: new URL(p.profile.portrait.src, site).href } : {}),
   };
-  return { '@context': 'https://schema.org', '@graph': [person, ...(site ? [{ '@type': 'WebSite', url: site.href, name: p.meta.title, inLanguage: p.meta.language }] : [])] };
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      person,
+      ...(site ? [{ '@type': 'WebSite', url: site.href, name: p.meta.title, inLanguage: p.meta.language }] : []),
+    ],
+  };
 }
