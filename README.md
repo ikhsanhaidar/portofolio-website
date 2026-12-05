@@ -81,6 +81,8 @@ Untuk deployment preview branch Cloudflare, biarkan `SITE_URL` **kosong pada env
 
 ## Hosting gratis: Cloudflare Pages
 
+> Jika repository terhubung ke **Cloudflare Workers Builds** (bukan Pages), `wrangler.jsonc` menyajikan `out/` sebagai aset statis. Atur build command `npm run build` dan deploy command `npx wrangler deploy`; nama Worker di `wrangler.jsonc` harus sama dengan nama Worker di dashboard.
+
 Situs ini adalah ekspor statis Next.js (`out/`), jadi Cloudflare Pages cukup menyajikan file statis; tidak diperlukan adapter Cloudflare, OpenNext, atau Workers. Panduan Pages untuk framework statis berlaku. Label dashboard dan batas layanan dapat berubah; periksa dokumentasi Cloudflare saat menerbitkan.
 
 Langkah berikut dikerjakan sendiri oleh pemilik akun ketika siap menerbitkan:
