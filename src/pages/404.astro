@@ -1,6 +1,0 @@
----
-import Base from '../layouts/Base.astro';
-import Arrow from '../components/Arrow.astro';
-import { portfolio as p } from '../data/portfolio';
----
-<Base title={`404 — ${p.profile.name}`} noindex><section class="container not-found"><p class="eyebrow">404</p><h1>{p.labels.notFound}</h1><p>{p.labels.notFoundBody}</p><a class="button button-dark" href="/">{p.labels.notFoundAction}<Arrow /></a></section></Base>

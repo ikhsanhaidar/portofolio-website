@@ -1,0 +1,27 @@
+/* Gaya yang dulu berupa <style> ter-scope di komponen Astro; scope dibuat eksplisit lewat class induk. */
+
+/* OrganizationLogo */
+.organization-logo { display: inline-flex; width: 90px; height: 54px; padding: 7px; background: #fff; border: 1px solid #ffffff20; border-radius: 7px; flex: 0 0 auto; align-items: center; justify-content: center; }
+.organization-logo.logo-dark { background: #14231e; }
+.organization-logo img { width: 100%; height: 100%; object-fit: contain; }
+
+/* InteractiveBackground */
+.ambient-scene { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: radial-gradient(ellipse at 12% 12%, #102b2026, transparent 55%), radial-gradient(ellipse at 88% 65%, #173a3020, transparent 48%); }
+.ambient-scene canvas { display: block; width: 100%; height: 100%; }
+.ambient-toggle { position: fixed; bottom: 1rem; right: 1rem; z-index: 40; display: inline-flex; align-items: center; gap: .5rem; min-height: 40px; padding: .55rem .8rem; border: 1px solid #3a5145; border-radius: 100px; color: #c8d7ce; background: #0e1714ed; font: 500 .68rem/1.2 var(--font-sans, sans-serif); cursor: pointer; box-shadow: 0 4px 20px #0004; }
+.ambient-toggle:hover { color: #e5fff1; border-color: #81dfac; }
+.ambient-toggle:focus-visible { outline: 2px solid #81dfac; outline-offset: 4px; }
+.ambient-toggle svg { width: 15px; height: 15px; }
+.ambient-toggle [data-play-icon], .ambient-toggle[aria-pressed='true'] [data-pause-icon] { display: none; }
+.ambient-toggle[aria-pressed='true'] [data-play-icon] { display: initial; }
+.ambient-toggle[hidden], .ambient-scene [hidden] { display: none !important; }
+@media (max-width: 600px) { .ambient-toggle { bottom: .75rem; right: .75rem; min-height: 44px; } }
+
+/* PixelCharacter */
+.pixel-character { display: block; width: 60px; height: 80px; filter: drop-shadow(0 5px 12px #0008); }
+.pixel-character svg { width: 100%; height: 100%; }
+.pixel-large { width: 108px; height: 144px; }
+[data-walking='true'] .pixel-leg-left { animation: walk .22s steps(2) infinite alternate; }
+[data-walking='true'] .pixel-leg-right { animation: walk .22s steps(2) infinite alternate-reverse; }
+@keyframes walk { to { transform: translateY(-2px); } }
+@media (prefers-reduced-motion: reduce) { .pixel-leg-left, .pixel-leg-right { animation: none !important; } }

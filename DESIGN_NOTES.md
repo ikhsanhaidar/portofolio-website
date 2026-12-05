@@ -29,3 +29,8 @@ AI Engineer Journey ditambahkan di atas struktur portfolio lama. Intro memakai k
 Normal adalah HTML dasar. Journey muncul hanya setelah bundle berhasil memasang event listener; intro tidak memblokir konten jika JavaScript gagal. Pilihan langsung mematikan background bergerak, sedangkan mode Journey mempertahankan fitur partikel lama dengan tombol pause di bar kontrol. Panel memakai dialog native, fokus keyboard melingkar, Escape, serta tautan ke section normal. Gerak karakter hanya berjalan saat berpindah checkpoint; reduced motion langsung memindahkan karakter.
 
 Lima screenshot implementasi menggantikan cover konsep saat aset tersedia; komponen ilustrasi lama dipertahankan sebagai fallback. Logo organisasi asli dipakai pada pengalaman, ASAH, dan learning cards. Tesis HR Policy RAG ditambahkan pada Research normal maupun panel tanpa mengubah publikasi eCampus.
+
+## Migrasi ke Next.js — 5 Desember 2026
+
+Pemilik memilih Next.js untuk belajar framework tersebut. Situs dibangun ulang dengan App Router dan `output: 'export'` tanpa perubahan desain: semua nama class CSS, atribut `data-*`, teks, dan struktur heading dipertahankan sehingga `global.css`, `journey.css`, dan smoke test lama tetap berlaku. Gaya yang dulu ter-scope di komponen Astro dipindah ke `src/styles/components.css` dengan scope eksplisit. Perbandingan build per rute (title, heading, jumlah tautan/gambar, id) tidak menunjukkan selisih, dan perbandingan screenshot piksel berbeda di bawah 0,01%. Desain dan rencana ada di `docs/superpowers/specs/` dan `docs/superpowers/plans/`.
+

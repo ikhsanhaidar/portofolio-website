@@ -2,10 +2,11 @@ import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
+import { launchOptions } from './browser.mjs';
 import { portfolio as p, certificateFiles, organizationLogos } from '../src/data/portfolio.ts';
 
 const origin = process.env.SMOKE_URL || 'http://127.0.0.1:4321';
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await chromium.launch(launchOptions);
 const results = [], errors = [];
 let page;
 await mkdir('artifacts', { recursive: true });

@@ -1,5 +1,27 @@
 # Laporan verifikasi
 
+## Migrasi Next.js — 5 Desember 2026
+
+Diperiksa di container Linux (sesi cloud) dengan Next.js 16.5.0, React 19.3.1, TypeScript 6.0.3, Playwright 1.63.0 memakai Chromium bawaan container (`CHROMIUM_PATH`), dan axe-core Playwright 4.13.0. Node bawaan container adalah 22.23.5; `npm test`, `npm run check`, dan `npm run build` juga dijalankan ulang di **Node 24.21.0** (lewat `npx -p node@24.21.0`, npm 10.9.9). Preview: `serve out` di `http://127.0.0.1:4321`. Tidak ada push atau deployment.
+
+| Pemeriksaan | Hasil |
+| --- | --- |
+| `npm ci` dari lockfile baru | Berhasil |
+| `npm test` | 15 tes lulus (SITE_URL, aset, proyek, metadata, JSON-LD, pembanding build) |
+| `npm run check` | `tsc --noEmit` tanpa error |
+| `npm run build` | Berhasil; tujuh halaman statis di `out/`; tanpa SITE_URL tidak ada `sitemap.xml` dan robots `Disallow: /` |
+| `npm run smoke` | 27 kelompok lulus, tanpa SITE_URL dan dengan `SITE_URL=https://portfolio-check.pages.dev` |
+| `npm run smoke:journey` | 13 kelompok lulus |
+| `npm run smoke:resilience` | JavaScript mati dan sessionStorage diblokir: lulus (uji ini terbukti gagal bila `try/catch` skrip mode dihapus) |
+| `scripts/check-site-url.sh` | Lima nilai placeholder/tidak aman menggagalkan build dengan pesan validator |
+| Paritas HTML dengan build Astro | `scripts/compare-builds.mjs`: tujuh rute tanpa selisih (title, heading h1–h3, jumlah tautan/gambar, id) |
+| Paritas visual dengan build Astro | Screenshot halaman penuh, canvas disembunyikan: piksel berbeda ≤ 0,005% di beranda 360/1440, intro, dua halaman proyek, dan 404; ukuran halaman identik |
+| React Strict Mode (dev) | Satu ArrowRight memindahkan satu checkpoint, hitungan kunjungan 1/6, tanpa peringatan hydration atau error console |
+
+Catatan: `npm audit` melaporkan kerentanan tinggi pada `sharp` < 0.35.5 (librsvg). Versi 0.35.4 sudah dipakai sejak versi Astro dan hanya berjalan saat build untuk SVG milik sendiri; pembaruan belum dilakukan.
+
+## Versi Astro (riwayat)
+
 Revisi AI Engineer Journey diperiksa **17 September 2026** di Windows, Node 24.21.0, npm 11.10.0, Astro 7.3.2, TypeScript 6.0.3, Chrome headless 152.0.7977.84, Playwright 1.63.0, dan axe-core Playwright 4.13.0.
 
 Development server dijalankan pada `http://127.0.0.1:4322`. Pengujian akhir memakai build produksi pada `http://127.0.0.1:4321`. Tidak ada deployment atau push remote.
