@@ -10,7 +10,7 @@ import JourneyPanelContent from './JourneyPanelContent.astro';
 <InteractiveIntro />
 <div class="journey-launch container" data-journey-launch hidden><span><span class="journey-indicator" aria-hidden="true"></span>Follow the story behind the work.</span><button type="button" data-start-journey>Explore AI Engineer Journey <span aria-hidden="true">→</span></button></div>
 <section class="adventure container" id="exploration" data-adventure hidden aria-labelledby="adventure-title">
-  <div class="adventure-heading"><div><p class="eyebrow">AN INTERACTIVE INTRODUCTION</p><h2 id="adventure-title">{p.journey.title}<span>.</span></h2></div><NormalPortfolioToggle /></div>
+  <div class="adventure-heading"><div><p class="eyebrow">An interactive introduction</p><h2 id="adventure-title">{p.journey.title}<span>.</span></h2></div><NormalPortfolioToggle /></div>
   <div class="journey-console">
     <div class="console-topline"><span class="journey-status"><span class="journey-indicator" aria-hidden="true"></span> EXPLORATION MODE</span><span class="journey-status">SIX STOPS / ONE STORY</span></div>
     <div class="journey-map" data-journey-map tabindex="0" role="group" aria-label="Journey map. Use left and right arrow keys to walk, and Enter to open a checkpoint." aria-describedby="journey-location">
@@ -29,7 +29,7 @@ import JourneyPanelContent from './JourneyPanelContent.astro';
   <p class="sr-only" role="status" aria-live="polite" data-journey-announcement></p>
 </section>
 <dialog class="journey-panel" data-journey-panel aria-labelledby="journey-panel-title">
-  <div class="journey-panel-heading"><div><p class="eyebrow">AI ENGINEER JOURNEY</p><h2 id="journey-panel-title">Home</h2></div><button type="button" class="panel-close" data-close-panel aria-label="Close checkpoint panel">Close <kbd>Esc</kbd><span aria-hidden="true">×</span></button></div>
+  <div class="journey-panel-heading"><div><p class="eyebrow">AI engineer journey</p><h2 id="journey-panel-title">Home</h2></div><button type="button" class="panel-close" data-close-panel aria-label="Close checkpoint panel">Close <kbd>Esc</kbd><span aria-hidden="true">×</span></button></div>
   <div class="journey-panel-scroll" data-panel-scroll>{p.journey.checkpoints.map(checkpoint => <div data-panel-content={checkpoint.id} hidden><JourneyPanelContent id={checkpoint.id} /></div>)}</div>
   <div class="journey-panel-bottom"><a class="text-link" href="/#home" data-panel-section data-normal-section>View this section in portfolio ↗</a><NormalPortfolioToggle /></div>
 </dialog>

@@ -13,3 +13,11 @@ artifacts/
 
 project/
 logo/
+
+# portfolio-document: generated output and one-off scripts
+portfolio-document/*.zip
+portfolio-document/portfolio.html
+portfolio-document/SOURCES_AND_VERIFICATION.md
+portfolio-document/verification/*
+!portfolio-document/verification/check-pdf.py
+!portfolio-document/verification/render-pdf.ps1

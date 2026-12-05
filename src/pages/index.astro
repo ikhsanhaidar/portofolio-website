@@ -19,7 +19,6 @@ const additional = p.projects.filter(project => project.visible && !project.feat
   <AdventurePortfolio />
   <section id="home" class="hero container" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <p class="eyebrow hero-eyebrow"><Icon name="cpu" size={18} />{p.profile.eyebrow}</p>
       <h1 id="hero-title"><span>{p.profile.headline[0]} </span><span>{p.profile.headline[1]} </span><span><em>{p.profile.headline[2]}</em></span></h1>
       <p class="hero-introduction">{p.profile.introduction}</p>
       <div class="hero-actions"><a class="button button-dark" href="#work"><Icon name="briefcase" size={17} />{p.labels.explore}<Arrow /></a>{cv && <a class="text-link" href={cv} download><Icon name="download" size={17} />{p.labels.cv}</a>}</div>
@@ -28,7 +27,7 @@ const additional = p.projects.filter(project => project.visible && !project.feat
     </div>
     <figure class="hero-portrait">
       <div class:list={['portrait-frame', !portrait && 'portrait-fallback']}>
-        {portrait ? <img src={portrait} alt={p.profile.portrait.alt} width={p.profile.portrait.width} height={p.profile.portrait.height} fetchpriority="high" /> : <div class="monogram-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div><span class="monogram">{p.profile.initials}<span>.</span></span><span class="monogram-caption">{p.footer.mark}</span><span class="art-star">✳</span></div>}
+        {portrait ? <img src={portrait} alt={p.profile.portrait.alt} width={p.profile.portrait.width} height={p.profile.portrait.height} fetchpriority="high" /> : <div class="monogram-art" aria-hidden="true"><span class="monogram">{p.profile.initials}<span>.</span></span></div>}
         <div class="portrait-label"><span>{p.profile.name}</span><span><Icon name="pin" size={13} />{p.profile.location}</span></div>
       </div>
       <figcaption>{p.profile.portraitNote}<svg viewBox="0 0 70 35" width="70" height="35" aria-hidden="true"><path d="M3 9q30 40 61 0m-11 0h12v12" fill="none" stroke="currentColor" stroke-width="1.3" /></svg></figcaption>
