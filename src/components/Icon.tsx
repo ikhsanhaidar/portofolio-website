@@ -1,7 +1,7 @@
 import { cx } from '../lib/cx';
 
 /** Ikon SVG lokal; label aksesibel disediakan oleh tautan/tombol atau teks di sebelahnya. */
-const icons: Record<string, string[]> = {
+const icons = {
   briefcase: ['M8 6V4h8v2M3 7h18v13H3z', 'M3 11c6 4 12 4 18 0M10 12h4v4h-4z'],
   user: ['M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0', 'M4 21v-2a8 8 0 0 1 16 0v2'],
   route: ['M6 3v14a4 4 0 0 0 8 0V7a4 4 0 0 1 4-4', 'M3 3h6M15 3h6M3 21h6'],
@@ -54,10 +54,13 @@ const icons: Record<string, string[]> = {
   globe: ['M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0', 'M2 12h20M12 2c-6 6-6 14 0 20 6-6 6-14 0-20'],
   file: ['M5 2h9l5 5v15H5zM14 2v6h5', 'M9 12h6M9 16h6'],
   up: ['M12 21V3m-7 7 7-7 7 7'],
-};
+} satisfies Record<string, string[]>;
 
-export default function Icon({ name, size = 20, className }: { name: string; size?: number; className?: string }) {
-  const paths = icons[name] || icons.code;
+/** Nama ikon yang tersedia; salah ketik ditolak oleh tsc. */
+export type IconName = keyof typeof icons;
+
+export default function Icon({ name, size = 20, className }: { name: IconName; size?: number; className?: string }) {
+  const paths: string[] = icons[name];
   return (
     <svg
       className={cx('icon', `icon-${name}`, className)}

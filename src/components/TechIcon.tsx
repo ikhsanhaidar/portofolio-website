@@ -1,6 +1,6 @@
-import Icon from './Icon';
+import Icon, { type IconName } from './Icon';
 
-export function techIconName(name: string): string {
+export function techIconName(name: string): IconName {
   const t = name.toLowerCase();
   return /python/.test(t)
     ? 'python'

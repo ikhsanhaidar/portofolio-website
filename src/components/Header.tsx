@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { portfolio as p } from '../data/portfolio';
-import Icon from './Icon';
+import Icon, { type IconName } from './Icon';
 
-const icons = ['briefcase', 'user', 'route', 'mail'];
+const icons: IconName[] = ['briefcase', 'user', 'route', 'mail'];
 
 /**
  * Tanpa JavaScript, HTML server membiarkan navigasi terbuka (aria-expanded="true").

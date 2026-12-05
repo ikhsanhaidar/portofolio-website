@@ -1,10 +1,10 @@
 import { portfolio as p, type Credential } from '../data/portfolio';
 import { publicAsset } from '../lib/assets';
 import OrganizationLogo from './OrganizationLogo';
-import Icon from './Icon';
+import Icon, { type IconName } from './Icon';
 import Arrow from './Arrow';
 
-const icons = ['brain', 'code', 'graduation', 'cloud', 'mic', 'network', 'cpu'];
+const icons: IconName[] = ['brain', 'code', 'graduation', 'cloud', 'mic', 'network', 'cpu'];
 
 export default function CredentialCard({ credential, index }: { credential: Credential; index: number }) {
   const evidence = credential.evidence.filter(item => publicAsset(item.src));

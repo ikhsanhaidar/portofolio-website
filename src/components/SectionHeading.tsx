@@ -1,7 +1,7 @@
-import Icon from './Icon';
+import Icon, { type IconName } from './Icon';
 
 type Section = { number: string; label: string; title?: string; description?: string };
-const icons: Record<string, string> = {
+const icons: Record<string, IconName> = {
   '01': 'briefcase',
   '02': 'user',
   '03': 'route',

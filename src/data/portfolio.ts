@@ -3,6 +3,8 @@
  * null = belum tersedia; visible = kendali publikasi. Jangan ganti URL null dengan '#'.
  * Catatan ownerNotes tidak dirender atau disertakan dalam metadata publik.
  */
+import type { IconName } from '../components/Icon';
+
 export type Asset = { src: string; alt: string; width: number; height: number };
 export type Metric = { value: string; label: string; context?: string };
 export type Project = {
@@ -12,8 +14,8 @@ export type Project = {
   shortTitle: string;
   category: string;
   summary: string;
-  /** Nama ikon dari components/Icon untuk daftar proyek di beranda. */
-  icon: string;
+  /** Ikon untuk daftar proyek di beranda. */
+  icon: IconName;
   featured: boolean;
   visible: boolean;
   detailPage: boolean;
@@ -46,7 +48,7 @@ export type CredentialEvidence = {
   note?: string;
 };
 export type Credential = {
-  logo?: string;
+  logo?: LogoName;
   title: string;
   issuer: string | null;
   summary: string;
@@ -64,6 +66,27 @@ export type WritingEntry = {
   visible: boolean;
   date: string | null;
 };
+export type JourneyCheckpoint = {
+  id: string;
+  title: string;
+  description: string;
+  href: string;
+  icon: IconName;
+  landmark: string;
+};
+export type FocusArea = { title: string; icon: IconName; description: string };
+export type Experience = {
+  visible: boolean;
+  featured: boolean;
+  type: string;
+  role: string;
+  organization: string;
+  logo: LogoName;
+  period: string;
+  description: string;
+  certificate: string | null;
+};
+export type OrganizationLogoAsset = { source: string; src: string; alt: string; dark?: boolean };
 const defineCredentials = (entries: Credential[]): Credential[] => entries;
 const defineWriting = (entries: WritingEntry[]): WritingEntry[] => entries;
 
@@ -322,7 +345,7 @@ export const certificateFiles = {
   ),
 };
 
-export const organizationLogos: Record<string, { source: string; src: string; alt: string; dark?: boolean }> = {
+export const organizationLogos = {
   asah: { source: 'logo-asah.png', src: '/images/logos/asah.webp', alt: 'ASAH' },
   aws: { source: 'logo-aws-ai-academy.png', src: '/images/logos/aws.webp', alt: 'AWS Academy' },
   ekraf: { source: 'logo-badan-ekraf.jpeg', src: '/images/logos/ekraf.webp', alt: 'Badan Ekraf Digital Talent' },
@@ -341,7 +364,10 @@ export const organizationLogos: Record<string, { source: string; src: string; al
     src: '/images/logos/ospaa.webp',
     alt: 'Pesantren Al-Quran Al-Falah',
   },
-};
+} satisfies Record<string, OrganizationLogoAsset>;
+
+/** Nama logo yang tersedia; salah ketik ditolak oleh tsc. */
+export type LogoName = keyof typeof organizationLogos;
 
 const projects: Project[] = [
   {
@@ -683,7 +709,7 @@ export const portfolio = {
         icon: 'mail',
         landmark: 'What’s next?',
       },
-    ],
+    ] satisfies JourneyCheckpoint[],
   },
   nav: [
     { label: 'Work', href: '/#work' },
@@ -812,7 +838,7 @@ export const portfolio = {
         icon: 'terminal',
         description: 'FastAPI, Flask, React, TypeScript, SQL, Docker',
       },
-    ],
+    ] satisfies FocusArea[],
   },
   experiences: [
     {
@@ -861,7 +887,7 @@ export const portfolio = {
       description: 'Handled financial administration, budgeting, and reporting.',
       certificate: null as string | null,
     },
-  ],
+  ] satisfies Experience[],
   education: {
     institution: 'Universitas Bina Insani',
     degree: 'Bachelor’s degree in Informatics Engineering',
