@@ -202,6 +202,8 @@ try {
   assert(await page.locator('.hero h1').isVisible());
   await page.evaluate(() => sessionStorage.clear());
   await page.reload();
+  // Intro dibuka oleh journey.ts setelah hidrasi; tunggu dulu agar Escape benar-benar menguji penutupannya.
+  await page.locator('[data-journey-intro]').waitFor({ state: 'visible' });
   await page.keyboard.press('Escape');
   assert(!(await page.locator('[data-journey-intro]').isVisible()));
   await page.evaluate(() => sessionStorage.clear());
