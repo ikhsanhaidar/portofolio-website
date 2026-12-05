@@ -113,13 +113,13 @@ main,
   display: flex;
   align-items: center;
   gap: 14px;
-  font-size: 11px;
+  font-size: var(--text-xs);
   line-height: 1.5;
   letter-spacing: 0;
   font-weight: 500;
 }
 .section-number {
-  font-size: 11px;
+  font-size: var(--text-xs);
   letter-spacing: 0;
   color: var(--muted);
 }
@@ -339,7 +339,7 @@ main,
   display: flex;
   align-items: center;
   gap: 9px;
-  font-size: 11px;
+  font-size: var(--text-xs);
 }
 .hero .availability {
   margin-top: 23px;
@@ -410,7 +410,7 @@ main,
   color: #eff7ef;
 }
 .portrait-label span:last-child {
-  font-size: 11px;
+  font-size: var(--text-xs);
   color: #acbdae;
   display: flex;
   align-items: center;
@@ -440,7 +440,7 @@ main,
   margin-top: 40px;
   padding-block: 25px;
   border-block: 1px solid var(--line);
-  font-size: 11px;
+  font-size: var(--text-xs);
   color: var(--muted);
   background: #090d0b6b;
 }
@@ -514,7 +514,7 @@ main,
   justify-content: space-between;
   align-items: center;
   padding: 26px 28px 0;
-  font-size: 11px;
+  font-size: var(--text-xs);
   letter-spacing: 0;
 }
 .art-label > span:last-child {
@@ -548,7 +548,7 @@ main,
   display: flex;
   gap: 15px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--text-xs);
   line-height: 1.7;
   align-items: center;
 }
@@ -583,7 +583,7 @@ main,
   border: 1px solid var(--line);
   padding: 5px 9px;
   border-radius: 4px;
-  font-size: 11px;
+  font-size: var(--text-xs);
   line-height: 1.6;
   display: inline-flex;
   gap: 7px;
@@ -675,13 +675,13 @@ main,
   font-size: var(--text-xs);
 }
 .language-list .eyebrow {
-  font-size: 11px;
+  font-size: var(--text-xs);
   padding-top: 3px;
 }
 .language-list small {
   display: block;
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--text-xs);
   margin-top: 3px;
 }
 .focus-list {
@@ -700,7 +700,7 @@ main,
   position: absolute;
   left: 0;
   top: 28px;
-  font-size: 11px;
+  font-size: var(--text-xs);
   color: #78cea0;
 }
 .focus-list h4 {
@@ -732,7 +732,7 @@ main,
 }
 .entry-type {
   display: inline-flex;
-  font-size: 11px;
+  font-size: var(--text-xs);
   padding: 3px 9px;
   background: #13231b;
   border: 1px solid #304b3b;
@@ -823,12 +823,12 @@ main,
   color: #a6b9ac;
 }
 .gpa > span:last-child {
-  font-size: 11px;
+  font-size: var(--text-xs);
   color: #a6b9ac;
   padding-bottom: 6px;
 }
 .degree .eyebrow {
-  font-size: 11px;
+  font-size: var(--text-xs);
 }
 .coursework {
   list-style: none;
@@ -856,7 +856,7 @@ main,
   align-items: flex-start;
 }
 .training .eyebrow {
-  font-size: 11px;
+  font-size: var(--text-xs);
   color: #85cfaa;
 }
 .training h3 {
@@ -888,11 +888,11 @@ main,
   margin-bottom: 4px;
 }
 .credential-list p {
-  font-size: 11px;
+  font-size: var(--text-xs);
   color: var(--muted);
 }
 .credential-list .credential-summary {
-  font-size: 11px;
+  font-size: var(--text-xs);
   margin-top: 6px;
   line-height: 1.75;
 }
@@ -914,7 +914,7 @@ main,
   font-size: 42px;
 }
 .publication-aside .eyebrow {
-  font-size: 11px;
+  font-size: var(--text-xs);
   margin-bottom: 10px;
 }
 .publication-aside > p:not(.eyebrow) {
@@ -922,7 +922,7 @@ main,
   color: var(--muted);
 }
 .publication-issue {
-  font-size: 11px;
+  font-size: var(--text-xs);
   color: var(--muted);
   display: block;
   margin-top: 12px;
@@ -948,7 +948,7 @@ main,
 .authors {
   margin-top: 23px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--text-xs);
   line-height: 1.9;
 }
 .authors > span {
@@ -1067,7 +1067,7 @@ main,
   background: #c7d8a5;
 }
 .contact-grid .contact-availability p {
-  font-size: 11px;
+  font-size: var(--text-xs);
   margin-top: 15px;
   line-height: 1.8;
 }
@@ -1098,7 +1098,7 @@ main,
   align-items: start;
   justify-content: end;
   gap: 25px;
-  font-size: 11px;
+  font-size: var(--text-xs);
 }
 .footer-links a {
   min-height: 44px;
@@ -1116,7 +1116,7 @@ main,
   padding-block: 21px;
   display: flex;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: var(--text-xs);
   color: var(--muted);
 }
 
@@ -1125,7 +1125,7 @@ main,
   padding-block: 48px 80px;
 }
 .back-link {
-  font-size: 11px;
+  font-size: var(--text-xs);
   border: none;
   margin-bottom: 40px;
 }
@@ -1171,7 +1171,7 @@ main,
 .art-large .art-steps {
   display: block;
   font-family: var(--sans);
-  font-size: 11px;
+  font-size: var(--text-xs);
 }
 .project-body {
   display: grid;
@@ -1183,7 +1183,7 @@ main,
   margin-top: 25px;
 }
 .project-sidebar .tags li {
-  font-size: 11px;
+  font-size: var(--text-xs);
 }
 .project-narrative {
   max-width: 720px;
@@ -1229,7 +1229,7 @@ main,
   flex: 1 1 130px;
 }
 .project-metrics dt {
-  font-size: 11px;
+  font-size: var(--text-xs);
 }
 .project-metrics dd:not(.metric-context) {
   order: -1;
@@ -1240,7 +1240,7 @@ main,
   line-height: 1;
 }
 .project-metrics .metric-context {
-  font-size: 11px;
+  font-size: var(--text-xs);
   margin: 5px 0 0;
   color: var(--muted);
 }
@@ -1301,7 +1301,7 @@ main,
     padding-top: 30px;
   }
   .hero-portrait figcaption {
-    font-size: 11px;
+    font-size: var(--text-xs);
   }
   .hero-portrait figcaption svg {
     display: none;
@@ -1450,7 +1450,7 @@ main,
   }
   .hero-bottom {
     margin-top: 0;
-    font-size: 11px;
+    font-size: var(--text-xs);
     gap: 20px;
   }
   .hero-bottom > a {
@@ -1528,14 +1528,14 @@ main,
     font-size: var(--text-sm);
   }
   .focus-list p {
-    font-size: 11px;
+    font-size: var(--text-xs);
   }
   .timeline-entry {
     grid-template-columns: 180px 1fr;
     gap: 25px;
   }
   .timeline-meta {
-    font-size: 11px;
+    font-size: var(--text-xs);
   }
   .journey-section {
     padding-bottom: 10px;
@@ -1657,12 +1657,12 @@ main,
     font-size: 240px;
   }
   .hero-portrait figcaption {
-    font-size: 11px;
+    font-size: var(--text-xs);
   }
   .hero-bottom {
     margin-top: 35px;
     padding-block: 17px;
-    font-size: 11px;
+    font-size: var(--text-xs);
   }
   .hero-bottom > span {
     max-width: 240px;
@@ -1675,7 +1675,7 @@ main,
     padding-block: 65px;
   }
   .eyebrow {
-    font-size: 11px;
+    font-size: var(--text-xs);
     letter-spacing: 0;
   }
   .section-heading h2 {
@@ -1686,21 +1686,21 @@ main,
   .section-heading .eyebrow {
     margin-bottom: 19px;
     gap: 10px;
-    font-size: 11px;
+    font-size: var(--text-xs);
   }
   .project-art {
     height: 285px;
   }
   .art-label {
     padding: 20px 20px 0;
-    font-size: 11px;
+    font-size: var(--text-xs);
   }
   .art-bottom {
     padding: 0 20px 23px;
     font-size: 15px;
   }
   .project-category {
-    font-size: 11px;
+    font-size: var(--text-xs);
     gap: 10px;
   }
   .project-copy h3 {
@@ -1712,7 +1712,7 @@ main,
     font-size: 21px;
   }
   .more-heading .text-link {
-    font-size: 11px;
+    font-size: var(--text-xs);
     gap: 8px;
   }
   .compact-project {
@@ -1772,7 +1772,7 @@ main,
     max-width: 165px;
   }
   .entry-type {
-    font-size: 11px;
+    font-size: var(--text-xs);
   }
   .timeline-content h3 {
     font-size: 18px;
@@ -1793,7 +1793,7 @@ main,
     font-size: var(--text-xs);
   }
   .gpa > span:last-child {
-    font-size: 11px;
+    font-size: var(--text-xs);
   }
   .publication h3 {
     font-size: 23px;
@@ -1826,7 +1826,7 @@ main,
   }
   .footer-bottom {
     gap: 20px;
-    font-size: 11px;
+    font-size: var(--text-xs);
     margin-top: 20px;
   }
   .project-page-header h1 {
@@ -1834,7 +1834,7 @@ main,
     font-size: 36px;
   }
   .project-page-header .eyebrow {
-    font-size: 11px;
+    font-size: var(--text-xs);
   }
   .art-large {
     height: 300px;
@@ -1907,7 +1907,7 @@ main,
   border: 1px solid var(--line);
   border-radius: 4px;
   background: #101813d9;
-  font-size: 11px;
+  font-size: var(--text-xs);
   transition:
     border-color 0.2s,
     background 0.2s;
@@ -2039,7 +2039,7 @@ main,
   font-weight: 500;
 }
 .credential-card-header p {
-  font-size: 11px;
+  font-size: var(--text-xs);
   color: #a6b7aa;
   margin-top: 7px;
   line-height: 1.7;
@@ -2054,7 +2054,7 @@ main,
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 11px;
+  font-size: var(--text-xs);
   color: #a4b9ab;
   margin-top: 11px;
 }
@@ -2068,7 +2068,7 @@ main,
   align-items: center;
   justify-content: space-between;
   list-style: none;
-  font-size: 11px;
+  font-size: var(--text-xs);
   min-height: 48px;
   gap: 10px;
   color: #c6e4d0;
@@ -2094,7 +2094,7 @@ main,
   height: 22px;
   background: #294132;
   border-radius: 50%;
-  font-size: 11px;
+  font-size: var(--text-xs);
 }
 .details-plus {
   font-size: var(--text-lg);
@@ -2133,7 +2133,7 @@ main,
   align-items: flex-start;
   gap: 8px;
   margin-top: 10px;
-  font-size: 11px;
+  font-size: var(--text-xs);
   line-height: 1.65;
 }
 .evidence-title > .arrow {
@@ -2145,7 +2145,7 @@ main,
 .evidence-note {
   display: block;
   color: #a6b9ac;
-  font-size: 11px;
+  font-size: var(--text-xs);
   margin-top: 5px;
   line-height: 1.8;
 }
@@ -2180,7 +2180,7 @@ main,
   }
   .hero .button {
     padding-inline: 13px;
-    font-size: 11px;
+    font-size: var(--text-xs);
   }
   .hero-socials {
     gap: 6px;
@@ -2211,11 +2211,11 @@ main,
 }
 @media (max-width: 560px) {
   .hero .button {
-    font-size: 11px;
+    font-size: var(--text-xs);
     padding-inline: 15px;
   }
   .hero-socials a {
-    font-size: 11px;
+    font-size: var(--text-xs);
     padding-inline: 10px;
   }
   .hero h1 + .hero-introduction {
@@ -2282,7 +2282,7 @@ main,
     margin-top: 3px;
   }
   #main-nav a {
-    font-size: 11px;
+    font-size: var(--text-xs);
     gap: 5px;
   }
   #main-nav .icon {

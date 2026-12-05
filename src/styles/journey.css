@@ -8,7 +8,7 @@
 }
 .journey-status {
   font:
-    500 10px/1.6 ui-monospace,
+    500 var(--text-xs)/1.6 ui-monospace,
     'Cascadia Code',
     monospace;
   letter-spacing: 0;
@@ -92,7 +92,7 @@ html:has(.journey-intro[open], .journey-panel[open]) {
 }
 .intro-bottom {
   border-top: 1px solid #2d3c43;
-  font-size: 11px;
+  font-size: var(--text-xs);
   letter-spacing: 0;
   color: #a7babc;
 }
@@ -104,7 +104,7 @@ html:has(.journey-intro[open], .journey-panel[open]) {
 .intro-body > .eyebrow {
   justify-content: center;
   color: var(--journey-teal);
-  font-size: 11px;
+  font-size: var(--text-xs);
   margin-top: 28px;
 }
 .intro-body h2 {
@@ -128,7 +128,7 @@ html:has(.journey-intro[open], .journey-panel[open]) {
 }
 .intro-avatar .journey-status {
   color: #c6eeaa;
-  font-size: 11px;
+  font-size: var(--text-xs);
   letter-spacing: 0;
 }
 .intro-orbit {
@@ -150,7 +150,7 @@ html:has(.journey-intro[open], .journey-panel[open]) {
   margin-top: 28px;
 }
 .intro-note {
-  font-size: 11px;
+  font-size: var(--text-xs);
   margin-top: 20px;
 }
 .journey-launch {
@@ -186,7 +186,7 @@ html:has(.journey-intro[open], .journey-panel[open]) {
 }
 .adventure-heading .eyebrow {
   color: var(--journey-teal);
-  font-size: 11px;
+  font-size: var(--text-xs);
 }
 .adventure-heading h2 {
   font-weight: 500;
@@ -233,7 +233,7 @@ html:has(.journey-intro[open], .journey-panel[open]) {
   top: 26px;
   left: 26px;
   font:
-    9px ui-monospace,
+    var(--text-xs) ui-monospace,
     monospace;
   letter-spacing: 2.5px;
   color: #7b9ea6;
@@ -291,9 +291,10 @@ html:has(.journey-intro[open], .journey-panel[open]) {
 .checkpoint-number {
   position: absolute;
   top: 17px;
-  right: 17px;
+  /* Tepat di kanan kotak checkpoint (66px) dan bayangannya (5px). */
+  left: calc(50% + 39px);
   font:
-    9px ui-monospace,
+    var(--text-xs) ui-monospace,
     monospace;
   color: #79969f;
 }
@@ -370,7 +371,7 @@ html:has(.journey-intro[open], .journey-panel[open]) {
   text-align: center;
   margin-bottom: 4px;
   font:
-    8px/1 ui-monospace,
+    var(--text-xs)/1 ui-monospace,
     monospace;
   letter-spacing: 1px;
   color: #e1f2d8;
@@ -440,7 +441,7 @@ html:has(.journey-intro[open], .journey-panel[open]) {
   border-color: var(--journey-lime);
 }
 .exploration-controls p {
-  font-size: 11px;
+  font-size: var(--text-xs);
   color: #b6c9cc;
 }
 .exploration-controls p span {
@@ -493,7 +494,7 @@ kbd {
 }
 .journey-footer-note {
   color: #a2b4ad;
-  font-size: 11px;
+  font-size: var(--text-xs);
   margin: 17px 0 0;
 }
 .journey-panel {
@@ -517,7 +518,7 @@ kbd {
   font-weight: 500;
 }
 .journey-panel-heading .eyebrow {
-  font-size: 11px;
+  font-size: var(--text-xs);
   color: var(--journey-teal);
 }
 .panel-close {
@@ -552,7 +553,7 @@ kbd {
   font-size: 13px;
 }
 .journey-panel .eyebrow {
-  font-size: 11px;
+  font-size: var(--text-xs);
   color: var(--journey-teal);
 }
 .journey-panel .tags {
@@ -697,7 +698,7 @@ kbd {
     padding: 16px;
   }
   .intro-top .journey-status {
-    font-size: 11px;
+    font-size: var(--text-xs);
     letter-spacing: 0;
     max-width: 125px;
   }
@@ -722,14 +723,14 @@ kbd {
     height: 110px;
   }
   .intro-avatar .journey-status {
-    font-size: 11px;
+    font-size: var(--text-xs);
   }
   .intro-bottom {
-    font-size: 11px;
+    font-size: var(--text-xs);
     letter-spacing: 0;
   }
   .intro-note {
-    font-size: 11px;
+    font-size: var(--text-xs);
   }
   .journey-launch {
     flex-direction: column;
@@ -749,14 +750,17 @@ kbd {
     margin-bottom: 18px;
   }
   .adventure-heading .journey-normal {
-    font-size: 11px;
+    font-size: var(--text-xs);
   }
   .console-topline {
+    flex-wrap: wrap;
+    row-gap: 4px;
     padding: 12px 16px;
   }
   .console-topline .journey-status {
-    font-size: 11px;
+    font-size: var(--text-xs);
     letter-spacing: 0;
+    white-space: nowrap;
   }
   .journey-map {
     height: 310px;
@@ -776,7 +780,7 @@ kbd {
     font-size: 22px;
   }
   .checkpoint-arrival .journey-status {
-    font-size: 11px;
+    font-size: var(--text-xs);
   }
   .exploration-controls {
     padding: 14px 16px;
@@ -784,7 +788,7 @@ kbd {
     flex-wrap: wrap;
   }
   .exploration-controls p {
-    font-size: 11px;
+    font-size: var(--text-xs);
   }
   .exploration-controls > .journey-status {
     margin-left: 0;
@@ -796,12 +800,12 @@ kbd {
     grid-template-columns: repeat(3, 1fr);
   }
   .journey-quick-nav button {
-    font-size: 11px;
+    font-size: var(--text-xs);
     padding: 10px 7px;
     gap: 5px;
   }
   .journey-quick-nav .journey-status {
-    font-size: 11px;
+    font-size: var(--text-xs);
     letter-spacing: 0;
   }
   .journey-panel {

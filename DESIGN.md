@@ -43,10 +43,10 @@ Saat ini:
 - Satu keluarga: **DM Sans** (400/500/600, lokal via Fontsource), lewat `--sans`.
 - **Instrument Serif** italic hanya untuk tanda merek `ih.` di header (`.brand-mark`).
 - Body 16px, line-height 1.65. Judul hero `clamp(46px, 4.2vw, 61px)`, weight 600, letter-spacing -2.3px; judul seksi `clamp(30px, 3.2vw, 45px)`, -1.4px; judul proyek 33px.
-- Label kecil (eyebrow, tag, metadata) 11px, weight 500, huruf biasa (bukan kapital semua).
-- Masalah: 41 ukuran font berbeda (11px dipakai 75 kali) dan 15 nilai letter-spacing.
+- Label kecil (eyebrow, tag, metadata) `--text-xs` (12px), weight 500, huruf biasa (bukan kapital semua). Tidak ada lagi teks di bawah 12px, termasuk label piksel mode Journey.
+- Masalah: masih banyak ukuran font berbeda di atas 12px dan 15 nilai letter-spacing.
 
-Skala di bawah sudah ada sebagai token di `:root`, dan setiap `font-size` yang nilainya persis sama sudah memakai token. Ukuran lain (termasuk 11px) belum dipetakan karena memetakannya mengubah tampilan.
+Skala di bawah sudah ada sebagai token di `:root`, dan setiap `font-size` yang nilainya persis sama sudah memakai token. Ukuran di bawah 12px sudah dinaikkan ke `--text-xs`; ukuran lain belum dipetakan karena memetakannya mengubah tampilan.
 
 Target:
 
