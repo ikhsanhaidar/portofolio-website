@@ -6,6 +6,7 @@ import Arrow from '../../../components/Arrow';
 import Icon from '../../../components/Icon';
 import TechIcon from '../../../components/TechIcon';
 import ProjectArt from '../../../components/ProjectArt';
+import { buildMetadata } from '../../../lib/metadata';
 
 type Params = { slug: string };
 
@@ -44,4 +45,11 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
       {next && <a className="next-project" href={`/projects/${next.slug}/`}><span><span className="eyebrow">{p.labels.nextProject}</span><span className="next-title">{next.shortTitle}</span></span><Arrow diagonal /></a>}
     </article>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<Params> }) {
+  const { slug } = await params;
+  const project = getDetailProjects(p.projects).find(item => item.slug === slug);
+  if (!project) return {};
+  return buildMetadata({ title: `${project.title} — ${p.profile.name}`, description: project.summary, path: `/projects/${project.slug}/` });
 }

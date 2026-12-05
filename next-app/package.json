@@ -14,7 +14,8 @@
     "build": "next build",
     "preview": "serve out -l 4321",
     "check": "tsc --noEmit",
-    "test": "node --test \"src/**/*.test.*\""
+    "test": "node --test \"src/**/*.test.*\"",
+    "postbuild": "node scripts/prune-export.mjs"
   },
   "dependencies": {
     "@fontsource/dm-sans": "5.3.0",
