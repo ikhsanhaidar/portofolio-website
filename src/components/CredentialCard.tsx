@@ -8,7 +8,6 @@ const icons: IconName[] = ['brain', 'code', 'graduation', 'cloud', 'mic', 'netwo
 
 export default function CredentialCard({ credential, index }: { credential: Credential; index: number }) {
   const evidence = credential.evidence.filter(item => publicAsset(item.src));
-  const preview = evidence[0];
   return (
     <article className="credential-card">
       <div className="credential-card-header">
@@ -30,33 +29,6 @@ export default function CredentialCard({ credential, index }: { credential: Cred
           <Icon name="calendar" size={13} />
           {credential.date}
         </p>
-      )}
-      {preview && (
-        <a className="credential-preview" href={preview.src} aria-label={`${p.labels.viewDocument}: ${preview.title}`}>
-          <div className="certificate-thumbnail">
-            {publicAsset(preview.image.src) ? (
-              <img
-                src={preview.image.src}
-                alt={preview.image.alt}
-                width={preview.image.width}
-                height={preview.image.height}
-                loading="lazy"
-              />
-            ) : (
-              <Icon name="badge" size={42} />
-            )}
-          </div>
-          <span className="preview-caption">
-            <Icon name="file" size={15} />
-            <span>
-              {preview.title}
-              <small>
-                {preview.format} · {p.labels.viewDocument}
-              </small>
-            </span>
-            <Arrow diagonal />
-          </span>
-        </a>
       )}
       {evidence.length > 0 && (
         <details className="credential-evidence" data-credential-evidence="">

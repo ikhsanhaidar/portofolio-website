@@ -83,7 +83,7 @@ Radius: 4px untuk kontrol (tombol, tag, logo, toggle), 12px untuk kartu dan dial
 - Jarak vertikal seksi 112px (`.section`); kontak 82/90px.
 - Urutan beranda: Hero → Selected work (3 unggulan + daftar ringkas) → About → Experience → Education & credentials → Research & writing → Contact.
 - Proyek adalah bukti utama dan harus mendapat ruang terbesar. Bagian lain tidak boleh lebih panjang dari bagian proyek.
-- Target: bagian kredensial ditampilkan ringkas (logo, judul, penerbit, jumlah bukti); gambar sertifikat dibuka lewat "View evidence", tidak ditampilkan penuh di setiap kartu.
+- Kredensial ditampilkan ringkas: logo di atas judul, penerbit, ringkasan, tanggal, lalu "View evidence" dengan jumlah bukti. Gambar sertifikat hanya muncul setelah galeri dibuka. Grid 4 kolom di desktop, 2 kolom di ≤ 1100px, 1 kolom di ≤ 768px; tinggi kartu tidak disamakan agar membuka galeri tidak menggeser kartu lain di baris yang sama.
 
 ## 6. Kedalaman dan elevasi
 

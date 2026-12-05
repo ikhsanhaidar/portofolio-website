@@ -800,7 +800,6 @@ export const portfolio = {
     resumeBackground: 'Resume background',
     evidence: 'Certificates & learning records',
     evidenceToggle: 'View evidence',
-    viewDocument: 'Open original',
     suppliedBadge: 'View learning badge',
     notFound: 'A small detour.',
     notFoundBody: 'This page couldn’t be found. Let’s get you back to the work.',

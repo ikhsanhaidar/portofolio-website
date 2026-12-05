@@ -2008,7 +2008,7 @@ main,
 }
 .credentials-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 22px;
   align-items: start;
 }
@@ -2021,7 +2021,8 @@ main,
 }
 .credential-card-header {
   display: flex;
-  gap: 13px;
+  flex-direction: column;
+  gap: 14px;
   align-items: flex-start;
 }
 .credential-icon {
@@ -2056,58 +2057,6 @@ main,
   font-size: 11px;
   color: #a4b9ab;
   margin-top: 11px;
-}
-.credential-preview {
-  display: block;
-  margin-top: 20px;
-  border: 1px solid #3c4d42;
-  border-radius: 4px;
-  overflow: hidden;
-}
-.certificate-thumbnail {
-  aspect-ratio: 1.66;
-  background: #f3f4f0;
-  display: grid;
-  place-items: center;
-  padding: 8px;
-  color: #264f38;
-  overflow: hidden;
-}
-.certificate-thumbnail img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  min-height: 0;
-  transition: transform 0.25s;
-}
-.credential-preview:hover img {
-  transform: scale(1.025);
-}
-.preview-caption {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  padding: 13px 11px;
-  font-size: 11px;
-  line-height: 1.6;
-  background: #18271d;
-}
-.preview-caption > span {
-  flex: 1;
-  min-width: 0;
-}
-.preview-caption small {
-  display: block;
-  font-size: 11px;
-  color: #a7c5b2;
-  margin-top: 4px;
-}
-.preview-caption > .icon {
-  color: #95d9b1;
-}
-.preview-caption > .arrow {
-  width: 15px;
-  height: 15px;
 }
 .credential-evidence {
   margin-top: 17px;
