@@ -4,11 +4,12 @@ import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
+import { launchOptions } from './browser.mjs';
 import { portfolio as p, certificateFiles } from '../src/data/portfolio.ts';
 import { resolveSiteUrl } from '../src/lib/site-url.mjs';
 
 const origin = process.env.SMOKE_URL || 'http://127.0.0.1:4321';
-const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || 'chrome', headless: true });
+const browser = await chromium.launch(launchOptions);
 const results = [];
 const errors = [];
 const externalRequests = new Set();
@@ -111,7 +112,7 @@ try {
   const canonical = await page.locator('link[rel=canonical]').count() ? await page.locator('link[rel=canonical]').getAttribute('href') : null;
   if (!canonical) {
     assert.equal(await page.locator('meta[name=robots]').getAttribute('content'), 'noindex, nofollow');
-    assert.equal(existsSync('dist/sitemap.xml'), false);
+    assert.equal(existsSync('out/sitemap.xml'), false);
     assert.equal(await page.locator('meta[property="og:url"]').count(), 0);
   } else {
     assert(canonical.startsWith('https://'));

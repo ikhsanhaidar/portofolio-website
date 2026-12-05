@@ -1,10 +1,11 @@
 # Panduan konten portfolio
 
-Edit **`src/data/portfolio.ts`**. Teks pengunjung harus tetap dalam bahasa Inggris, kecuali nama institusi, nama organisasi, serta judul asli jurnal. Komponen membaca file ini untuk seluruh informasi pribadi, label UI, proyek, dan metadata. Jangan mengubah `dist` karena akan ditimpa build berikutnya.
+Edit **`src/data/portfolio.ts`**. Teks pengunjung harus tetap dalam bahasa Inggris, kecuali nama institusi, nama organisasi, serta judul asli jurnal. Komponen membaca file ini untuk seluruh informasi pribadi, label UI, proyek, dan metadata. Jangan mengubah `out` atau `.next` karena akan ditimpa build berikutnya.
 
 ## Memeriksa perubahan
 
 ```powershell
+npm test
 npm run check
 npm run build
 npm run preview
@@ -69,7 +70,7 @@ Semua metadata tetap berada dalam `src/data/portfolio.ts`:
 3. Tambahkan referensi `certificateFiles.namaBukti` ke array `evidence` dalam kelompok `credentials` yang tepat. Jangan menghubungkan bukti berbeda program hanya karena penerbitnya mirip.
 4. PDF: pada Windows jalankan `powershell -ExecutionPolicy Bypass -File scripts/render-certificate-previews.ps1` dari root proyek untuk membuat PNG halaman pertama di `artifacts/certificate-previews/`. Skrip memakai API PDF bawaan Windows. Pada sistem lain, ekspor halaman pertama secara lokal ke lokasi/nama yang sama. Atur `previewRotation` bila sumber PDF menyimpan halaman terputar (tujuh sertifikat IBM saat ini memakai 90 derajat).
 5. Jalankan `npm run assets`. Dokumen asli disalin tanpa modifikasi ke `public/documents/certificates/`; preview WebP dibuat dalam `public/images/certificates/`. Gambar JPG/PNG tidak memerlukan render PDF terlebih dahulu.
-6. Commit **salinan publik** dan file konten. Thumbnail yang sudah ada tetap dipakai pada build hosting tanpa folder certificate/artifacts, sehingga tidak memerlukan renderer PDF atau PowerShell di Cloudflare.
+6. Commit **salinan publik** dan file konten. Thumbnail yang sudah ada tetap dipakai pada build hosting tanpa folder certificate/artifacts, sehingga tidak memerlukan renderer PDF atau PowerShell di Vercel.
 
 File asli yang hilang menyebabkan tautan bukti disembunyikan; thumbnail yang hilang digantikan ikon badge. `verificationUrl` tetap dapat diisi URL resmi jika tersedia. Field `image` mendukung bukti gambar tunggal untuk entri lama; untuk bukti baru, gunakan array `evidence`.
 
@@ -79,9 +80,9 @@ AWS AI Academy membuktikan kelulusan pelatihan Basic & Beginner; jangan mengubah
 
 ## Tema, ikon, dan animasi
 
-Warna dasar serta tata letak berada di `src/styles/global.css`. `Icon.astro` menyediakan ikon SVG lokal dan `TechIcon.astro` memilih simbol teknologi. Tidak ada font ikon atau CDN eksternal.
+Warna dasar serta tata letak berada di `src/styles/global.css`. `src/components/Icon.tsx` menyediakan ikon SVG lokal dan `TechIcon.tsx` memilih simbol teknologi. Gaya yang khusus komponen (logo organisasi, karakter pixel, latar canvas) ada di `src/styles/components.css`. Tidak ada font ikon atau CDN eksternal.
 
-Animasi jaringan dan glow cursor berada di `InteractiveBackground.astro`. Tombol jeda memakai label dari portfolio.labels. Preferensi reduced motion membuat latar statis dan menyembunyikan tombol yang tidak diperlukan. Pada perangkat sentuh, jumlah partikel dikurangi dan respons cursor dinonaktifkan. Pertahankan perilaku tersebut saat mengganti gaya animasi.
+Animasi jaringan dan glow cursor berada di `src/scripts/background.ts`, dipasang oleh Client Component `InteractiveBackground.tsx`. Tombol jeda memakai label dari portfolio.labels. Preferensi reduced motion membuat latar statis dan menyembunyikan tombol yang tidak diperlukan. Pada perangkat sentuh, jumlah partikel dikurangi dan respons cursor dinonaktifkan. Pertahankan perilaku tersebut saat mengganti gaya animasi.
 
 ## Medium
 
@@ -103,9 +104,9 @@ Tautan profil sudah tersedia di `contact.medium`. Untuk artikel tertentu, edit `
 
 ## Mengatur URL situs
 
-Salin `.env.example` menjadi `.env` untuk lokal, atau isi environment variable `SITE_URL` pada hosting. Gunakan origin HTTPS produksi nyata yang sudah ditetapkan, tanpa subpath, query, atau fragmen. Di Cloudflare Pages, isi hanya environment Production; biarkan Preview kosong. Build ulang setelah mengubahnya.
+Salin `.env.example` menjadi `.env` untuk lokal, atau isi environment variable `SITE_URL` pada hosting. Gunakan origin HTTPS produksi nyata yang sudah ditetapkan, tanpa subpath, query, atau fragmen. Di Vercel, centang hanya environment Production; biarkan Preview kosong. Build ulang setelah mengubahnya.
 
-Tanpa URL: halaman tetap berfungsi, tidak ada canonical/sitemap/URL Open Graph absolut, dan indexing dimatikan. Dengan URL: metadata dan sitemap dibuat otomatis. Jangan mengisi domain contoh hanya agar sitemap muncul. README menjelaskan penetapan alamat `.pages.dev` dan langkah deployment mandiri.
+Tanpa URL: halaman tetap berfungsi, tidak ada canonical/sitemap/URL Open Graph absolut, dan indexing dimatikan. Dengan URL: metadata dan sitemap dibuat otomatis. Jangan mengisi domain contoh hanya agar sitemap muncul. README menjelaskan penetapan alamat `.vercel.app` dan langkah deployment mandiri.
 
 ## Checklist informasi yang masih perlu disuplai
 
@@ -117,7 +118,7 @@ Tanpa URL: halaman tetap berfungsi, tidak ada canonical/sitemap/URL Open Graph a
 - [x] 28 berkas bukti sudah ditambahkan, termasuk museum/BEM dan public speaking.
 - [x] Entri PIJAK dihapus sesuai permintaan pemilik.
 - [ ] URL publik artikel Medium.
-- [ ] Alamat `.pages.dev` produksi untuk `SITE_URL`.
+- [ ] Alamat `.vercel.app` (atau domain sendiri) produksi untuk `SITE_URL`.
 
 Tidak satu pun item kosong ini menghalangi build. Semuanya memiliki fallback, nilai null, atau kontrol visibilitas yang sesuai.
 
@@ -125,8 +126,8 @@ Tidak satu pun item kosong ini menghalangi build. Semuanya memiliki fallback, ni
 
 Setiap screenshot proyek dipetakan lewat `projects[].coverSource` (nama asli dalam `project/`) dan `cover` (path WebP publik, alt, dimensi). `npm run assets` menyiapkan gambar tanpa menimpa aslinya. Lima screenshot implementasi sudah tersedia; MLOps tetap memakai ringkasan tanpa gambar rekaan. Halaman detail menyediakan tautan membuka screenshot penuh. Laporan PDF/DOCX adalah sumber untuk memahami narasi; laporan tidak disalin ke `public/`.
 
-`organizationLogos` menyimpan sembilan logo sumber dan salinan publiknya. `OrganizationLogo.astro` menyesuaikan background untuk logo putih Museum Catur; logo berwarna mempertahankan warna asli. Credential mengacu ke logo lewat `logo`, sedangkan pengalaman dan ASAH memakai identitas organisasi terkait.
+`organizationLogos` menyimpan sembilan logo sumber dan salinan publiknya. `OrganizationLogo.tsx` menyesuaikan background untuk logo putih Museum Catur; logo berwarna mempertahankan warna asli. Credential mengacu ke logo lewat `logo`, sedangkan pengalaman dan ASAH memakai identitas organisasi terkait.
 
-Konfigurasi checkpoint ada dalam `portfolio.journey.checkpoints`; `JourneyPanelContent.astro` membaca profil, proyek, pengalaman, fokus teknis, publikasi, tesis, dan kontak dari data yang sama dengan halaman normal. Bila menambah checkpoint, perbarui jumlah/tata letak pada controller serta pengujian. Teks tesis ada di `portfolio.thesis` dan juga tampil dalam section Research normal.
+Konfigurasi checkpoint ada dalam `portfolio.journey.checkpoints`; `JourneyPanelContent.tsx` membaca profil, proyek, pengalaman, fokus teknis, publikasi, tesis, dan kontak dari data yang sama dengan halaman normal. Bila menambah checkpoint, perbarui jumlah/tata letak pada `src/scripts/journey.ts` (saat ini mengharuskan tepat enam checkpoint) serta pengujian. Teks tesis ada di `portfolio.thesis` dan juga tampil dalam section Research normal.
 
 Untuk melihat intro lagi pada tab yang sudah memilih mode, gunakan tab incognito baru atau hapus key sessionStorage `portfolio-mode`. Tidak ada cookie/akun atau data pengunjung yang dikirim ke server.
