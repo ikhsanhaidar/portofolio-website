@@ -117,7 +117,7 @@ function Work() {
             <div className="project-copy">
               <p className="project-category">
                 <span className="project-category-icon">
-                  <Icon name={['shield', 'network', 'leaf'][i]} size={19} />
+                  <Icon name={project.icon} size={19} />
                 </span>
                 <span>{String(i + 1).padStart(2, '0')}</span>
                 {project.category}
@@ -148,11 +148,11 @@ function Work() {
             <Arrow diagonal />
           </a>
         </div>
-        {additional.map((project, i) => (
+        {additional.map(project => (
           <article key={project.slug} className="compact-project">
             <div className="compact-project-title">
               <span className="compact-icon">
-                <Icon name={['scan', 'building', 'layers'][i]} size={24} />
+                <Icon name={project.icon} size={24} />
               </span>
               <div>
                 <p className="project-category">{project.category}</p>
@@ -205,10 +205,10 @@ function About() {
           </div>
           <aside className="focus-list" id="skills">
             <h3 className="eyebrow">{p.labels.focus}</h3>
-            {p.about.focus.map((focus, i) => (
+            {p.about.focus.map(focus => (
               <div key={focus.title}>
                 <span className="focus-index">
-                  <Icon name={['brain', 'network', 'terminal'][i]} size={23} />
+                  <Icon name={focus.icon} size={23} />
                 </span>
                 <h4>{focus.title}</h4>
                 <p>{focus.description}</p>
@@ -226,7 +226,7 @@ function Experience() {
     <section className="container section journey-section" id="journey">
       <SectionHeading section={p.sections.journey} />
       <div className="timeline">
-        {p.experiences.filter(experience => experience.visible).map((experience, i) => {
+        {p.experiences.filter(experience => experience.visible).map(experience => {
           const certificate = publicAsset(experience.certificate);
           return (
             <article
@@ -239,7 +239,7 @@ function Experience() {
               </div>
               <div className="timeline-content">
                 <div className="experience-heading">
-                  <OrganizationLogo name={['museum', 'bem', 'osis', 'ospaa'][i]} />
+                  <OrganizationLogo name={experience.logo} />
                   <div>
                     <h3>{experience.role}</h3>
                     <p className="organization">{experience.organization}</p>

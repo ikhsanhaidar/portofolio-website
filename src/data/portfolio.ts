@@ -8,6 +8,8 @@ export type Metric = { value: string; label: string; context?: string };
 export type Project = {
   coverSource?: string;
   slug: string; title: string; shortTitle: string; category: string; summary: string;
+  /** Nama ikon dari components/Icon untuk daftar proyek di beranda. */
+  icon: string;
   featured: boolean; visible: boolean; detailPage: boolean;
   repositoryUrl: string | null; demoUrl: string | null; cover: Asset | null;
   art: 'support' | 'rag' | 'agri' | 'pest' | 'museum' | 'workflow';
@@ -91,7 +93,7 @@ export const organizationLogos: Record<string, { source: string; src: string; al
 
 const projects: Project[] = [
   {
-    slug: 'supportops-ai', coverSource: 'SupportOps-AI.png', title: 'SupportOps AI', shortTitle: 'SupportOps AI',
+    slug: 'supportops-ai', icon: 'shield', coverSource: 'SupportOps-AI.png', title: 'SupportOps AI', shortTitle: 'SupportOps AI',
     category: 'Applied AI · Backend integration',
     summary: 'Connecting support tickets, policy retrieval, and response drafting—with people in control of sensitive decisions.',
     featured: true, visible: true, detailPage: true,
@@ -108,7 +110,7 @@ const projects: Project[] = [
     ownerNotes: 'Tambahkan screenshot berbasis data sintetis dan referensi audit jika tersedia.',
   },
   {
-    slug: 'hr-policy-rag-assistant', coverSource: 'HR-Policy-RAG-Assistant.png', title: 'HR Policy RAG Assistant', shortTitle: 'HR Policy RAG Assistant',
+    slug: 'hr-policy-rag-assistant', icon: 'network', coverSource: 'HR-Policy-RAG-Assistant.png', title: 'HR Policy RAG Assistant', shortTitle: 'HR Policy RAG Assistant',
     category: 'Retrieval-augmented generation',
     summary: 'Indonesian-language answers grounded in policy documents, with source references and room to say “I don’t know.”',
     featured: true, visible: true, detailPage: true,
@@ -124,7 +126,7 @@ const projects: Project[] = [
     metrics: [], ownerNotes: 'Hanya gunakan dokumen sintetis/nonrahasia untuk screenshot. URL artikel Medium belum diberikan.',
   },
   {
-    slug: 'agriscan-ai', coverSource: 'AgriScan-AI.png', title: 'AgriScan AI — Corn Leaf Disease Detection', shortTitle: 'AgriScan AI',
+    slug: 'agriscan-ai', icon: 'leaf', coverSource: 'AgriScan-AI.png', title: 'AgriScan AI — Corn Leaf Disease Detection', shortTitle: 'AgriScan AI',
     category: 'Computer vision · Academic project',
     summary: 'Combining corn leaf image classification with environmental context to support disease assessment and management recommendations.',
     featured: true, visible: true, detailPage: true,
@@ -141,7 +143,7 @@ const projects: Project[] = [
     ownerNotes: 'Lengkapi URL repo/demo, sumber dataset, pembagian evaluasi, dan konteks perbandingan. Jangan mengarang protokol validasi.',
   },
   {
-    slug: 'pestguard', coverSource: 'pestguard.png', title: 'PestGuard — AI Pest Detection', shortTitle: 'PestGuard',
+    slug: 'pestguard', icon: 'scan', coverSource: 'pestguard.png', title: 'PestGuard — AI Pest Detection', shortTitle: 'PestGuard',
     category: 'Computer vision · Academic project',
     summary: 'Mustard-leaf pest classification using a public dataset, with a dashboard for model evaluation and reporting.',
     featured: false, visible: true, detailPage: true,
@@ -156,7 +158,7 @@ const projects: Project[] = [
     metrics: [{ value: '96%', label: 'NASNetMobile test accuracy', context: 'Supplied academic report' }, { value: '95%', label: 'Xception test accuracy', context: 'Supplied academic report' }, { value: '1,000', label: 'Dataset images', context: '80 / 10 / 10 split' }], ownerNotes: 'Tambahkan sumber dataset dan kondisi evaluasi ketika tersedia.',
   },
   {
-    slug: 'museum-catur', coverSource: 'MuseumCatur.png', title: 'Museum Catur Indonesia — Event Registration & Payment', shortTitle: 'Museum Catur Indonesia',
+    slug: 'museum-catur', icon: 'building', coverSource: 'MuseumCatur.png', title: 'Museum Catur Indonesia — Event Registration & Payment', shortTitle: 'Museum Catur Indonesia',
     category: 'Web development · UI/UX',
     summary: 'Frontend, UI/UX, initial application logic, and Midtrans Snap integration for event registration and payment.',
     featured: false, visible: true, detailPage: true, repositoryUrl: null, demoUrl: null, cover: { src: '/images/projects/museum-catur.webp', alt: 'Museum Catur — supplied application screenshot', width: 1918, height: 866 },
@@ -170,7 +172,7 @@ const projects: Project[] = [
     metrics: [], ownerNotes: 'Tambahkan repo/demo bila diizinkan dan tersedia. Jangan mengasumsikan hubungan proyek dengan kegiatan relawan.',
   },
   {
-    slug: 'machine-learning-workflow', title: 'MLOps / Machine Learning Workflow', shortTitle: 'Machine Learning Workflow',
+    slug: 'machine-learning-workflow', icon: 'layers', title: 'MLOps / Machine Learning Workflow', shortTitle: 'Machine Learning Workflow',
     category: 'Coursework · Machine learning',
     summary: 'A coursework project covering preprocessing, model training, experiment tracking, and CI workflows.',
     featured: false, visible: true, detailPage: false, repositoryUrl: null, demoUrl: null, cover: null,
@@ -259,16 +261,16 @@ export const portfolio = {
   about: {
     paragraphs: ['I’m Mohamad Ikhsan Haidar, an Informatics Engineering student at Universitas Bina Insani working toward a career in AI Engineering. My projects span computer vision, document-grounded assistants, and AI-supported application workflows.', 'I’m especially interested in connecting models to software that people can use, while understanding the decisions, evaluation, and limitations behind each system.', 'Student organizations and technology facilitation have also given me space to practice communication, coordination, and leadership. Through the ASAH Next-Gen AI Engineer learning path and independent projects, I’m continuing to strengthen my skills in machine learning and application development.'],
     focus: [
-      { title: 'Models & perception', description: 'Python, scikit-learn, TensorFlow / Keras, OpenCV' },
-      { title: 'Retrieval & language', description: 'Document ingestion, semantic retrieval, Qdrant, Ollama' },
-      { title: 'Software & workflows', description: 'FastAPI, Flask, React, TypeScript, SQL, Docker' },
+      { title: 'Models & perception', icon: 'brain', description: 'Python, scikit-learn, TensorFlow / Keras, OpenCV' },
+      { title: 'Retrieval & language', icon: 'network', description: 'Document ingestion, semantic retrieval, Qdrant, Ollama' },
+      { title: 'Software & workflows', icon: 'terminal', description: 'FastAPI, Flask, React, TypeScript, SQL, Docker' },
     ],
   },
   experiences: [
-    { visible: true, featured: true, type: 'Volunteer', role: 'Volunteer Technology Facilitator', organization: 'Museum Catur Indonesia', period: '24 November 2025', description: 'Introduced and explained the technology available at the museum to participants during an Information Technology Implementation activity.', certificate: certificateFiles.museumVolunteer.src as string | null },
-    { visible: true, featured: true, type: 'University organization', role: 'Member of Human Resource Development Division', organization: 'BEM Universitas Bina Insani', period: 'September 2024 – September 2025', description: 'Contributed to recruitment, selection, and a four-month onboarding and development program, including training and mentorship for new members.', certificate: certificateFiles.bemMembership.src as string | null },
-    { visible: true, featured: false, type: 'Student leadership', role: 'Vice President', organization: 'OSIS MAS Al-Falah Nagreg Bandung', period: 'June 2022 – February 2023', description: 'Helped coordinate organizational operations and student divisions for school activities.', certificate: null as string | null },
-    { visible: true, featured: false, type: 'Student leadership', role: 'Chief Treasurer', organization: 'OSPAA · Organisasi Santri Pesantren Al-Qur’an Alfalah', period: 'June 2022 – February 2023', description: 'Handled financial administration, budgeting, and reporting.', certificate: null as string | null },
+    { visible: true, featured: true, type: 'Volunteer', role: 'Volunteer Technology Facilitator', organization: 'Museum Catur Indonesia', logo: 'museum', period: '24 November 2025', description: 'Introduced and explained the technology available at the museum to participants during an Information Technology Implementation activity.', certificate: certificateFiles.museumVolunteer.src as string | null },
+    { visible: true, featured: true, type: 'University organization', role: 'Member of Human Resource Development Division', organization: 'BEM Universitas Bina Insani', logo: 'bem', period: 'September 2024 – September 2025', description: 'Contributed to recruitment, selection, and a four-month onboarding and development program, including training and mentorship for new members.', certificate: certificateFiles.bemMembership.src as string | null },
+    { visible: true, featured: false, type: 'Student leadership', role: 'Vice President', organization: 'OSIS MAS Al-Falah Nagreg Bandung', logo: 'osis', period: 'June 2022 – February 2023', description: 'Helped coordinate organizational operations and student divisions for school activities.', certificate: null as string | null },
+    { visible: true, featured: false, type: 'Student leadership', role: 'Chief Treasurer', organization: 'OSPAA · Organisasi Santri Pesantren Al-Qur’an Alfalah', logo: 'ospaa', period: 'June 2022 – February 2023', description: 'Handled financial administration, budgeting, and reporting.', certificate: null as string | null },
   ],
   education: {
     institution: 'Universitas Bina Insani', degree: 'Bachelor’s degree in Informatics Engineering',
