@@ -242,6 +242,7 @@ export const portfolio = {
     verify: 'View credential', certificate: 'View certificate', degreeStatus: 'In progress',
     gpa: 'Current GPA', coursework: 'Relevant coursework', languages: 'Languages',
     readPublication: 'Read journal article', doi: 'View DOI', authors: 'Co-authored by',
+    exploreThesis: 'Explore the thesis project',
     artDescription: 'Original conceptual artwork', moreWork: 'A few more explorations',
     focus: 'Technical focus', elsewhere: 'Elsewhere',
     pauseBackground: 'Pause background', resumeBackground: 'Resume background',

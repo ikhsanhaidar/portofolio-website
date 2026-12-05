@@ -360,7 +360,7 @@ function Research() {
           <h3>{p.thesis.title}</h3>
           <p>{p.thesis.description}</p>
           <a className="text-link" href={p.thesis.href}>
-            Explore the thesis project
+            {p.labels.exploreThesis}
             <Arrow diagonal />
           </a>
         </article>
