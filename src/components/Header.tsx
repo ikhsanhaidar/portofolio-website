@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import BrandMark from './BrandMark';
 import { portfolio as p } from '../data/portfolio';
 
 /**
@@ -66,10 +67,7 @@ export default function Header() {
     >
       <div className="container header-inner">
         <a className="brand" href="/" aria-label={`${p.profile.name} — ${p.labels.home}`}>
-          <span className="brand-mark" aria-hidden="true">
-            {p.profile.initials}
-            <span>.</span>
-          </span>
+          <BrandMark className="brand-mark" />
           <span className="brand-name">{p.profile.brand}</span>
         </a>
         <button

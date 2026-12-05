@@ -10,6 +10,7 @@ import ProjectArt from '../components/ProjectArt';
 import OrganizationLogo from '../components/OrganizationLogo';
 import CredentialCard from '../components/CredentialCard';
 import TimelineWalker from '../components/TimelineWalker';
+import BrandMark from '../components/BrandMark';
 
 function Hero() {
   const portrait = publicAsset(p.profile.portrait.src);
@@ -74,10 +75,7 @@ function Hero() {
             />
           ) : (
             <div className="monogram-art" aria-hidden="true">
-              <span className="monogram">
-                {p.profile.initials}
-                <span>.</span>
-              </span>
+              <BrandMark className="monogram" />
             </div>
           )}
           <div className="portrait-label">

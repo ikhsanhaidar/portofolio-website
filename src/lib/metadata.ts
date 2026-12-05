@@ -23,7 +23,13 @@ export function buildMetadata({
     title,
     description,
     robots: { index: indexable, follow: indexable },
-    icons: { icon: { url: '/favicon.svg', type: 'image/svg+xml' } },
+    icons: {
+      icon: [
+        { url: '/favicon.svg', type: 'image/svg+xml' },
+        { url: '/favicon-32.png', type: 'image/png', sizes: '32x32' },
+      ],
+      apple: { url: '/apple-touch-icon.png', sizes: '180x180' },
+    },
     // Selalu set alternates: metadata anak menimpa milik layout per kunci, jadi null menghapus canonical warisan.
     alternates: { canonical: canonical ?? null },
     openGraph: {

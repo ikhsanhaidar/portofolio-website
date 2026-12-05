@@ -235,20 +235,14 @@ main {
   min-height: 44px;
 }
 .brand-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border: 1px solid var(--line-strong);
-  border-radius: 4px;
-  font-size: var(--text-sm);
-  font-weight: 600;
-  line-height: 1;
+  display: block;
+  width: auto;
+  height: 22px;
   color: var(--ink);
 }
-.brand-mark span {
-  color: var(--accent-text);
+.brand-mark-dot {
+  fill: var(--accent-text);
+  stroke: var(--accent-text);
 }
 .brand-name {
   font-size: var(--text-sm);
@@ -423,14 +417,9 @@ main {
   place-items: center;
 }
 .monogram {
-  font-size: clamp(120px, 14vw, 200px);
-  font-weight: 600;
-  letter-spacing: -0.05em;
-  line-height: 1;
+  width: 56%;
+  height: auto;
   color: var(--line-strong);
-}
-.monogram > span {
-  color: var(--accent-text);
 }
 .portrait-label {
   position: absolute;

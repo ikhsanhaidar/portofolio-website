@@ -48,7 +48,7 @@ Redesign dikerjakan dalam enam tahap dan semuanya sudah diterapkan; perubahan ba
 
 ## 3. Aturan tipografi
 
-- Satu keluarga: **Inter Variable** (lokal via `@fontsource-variable/inter`), lewat `--sans`. Tanda merek `ih.` ditulis dengan Inter di kotak bergaris 32px.
+- Satu keluarga: **Inter Variable** (lokal via `@fontsource-variable/inter`), lewat `--sans`.
 - Body 16px, line-height 1.65. Tidak ada teks di bawah 12px.
 
 | Token | Ukuran | Pemakaian |
@@ -84,7 +84,8 @@ Redesign dikerjakan dalam enam tahap dan semuanya sudah diterapkan; perubahan ba
 - **Karakter timeline** (`TimelineWalker.tsx`): karakter piksel 30 × 40px menempel (sticky) di tengah layar sepanjang garis; kaki bergerak hanya saat halaman di-scroll (`data-walking`) dan diam di `prefers-reduced-motion`.
 - **Kontak**: grid 7/12 + 5/12. Judul `--text-display`, paragraf `--text-lg` `--ink-soft`, tombol email utama + tautan teks LinkedIn, alamat email `--muted`. Ketersediaan berupa baris bergaris dengan titik `--success`.
 - **Footer**: nama + catatan di kiri, tautan teks `--muted` (GitHub, Medium, Back to top) di kanan, baris hak cipta di bawah garis `--line`.
-- **Gambar pratinjau sosial** (`scripts/prepare-assets.mjs`): latar `--paper`, garis `--line`, judul putih dengan baris terakhir `--accent-text`, monogram `ih.` dalam kotak bergaris.
+- **Gambar pratinjau sosial** (`scripts/prepare-assets.mjs`): latar `--paper`, garis `--line`, judul putih dengan baris terakhir `--accent-text`, logo MiH dalam kotak bergaris.
+- **Logo MiH**: monogram milik pemilik (sumber asli `inputs/logo-mih-original.png`, tidak ikut deploy), digambar ulang sebagai vektor di `src/lib/brand-mark.ts`, satu-satunya sumber bentuknya. Huruf `--ink` (`currentColor`), titik i `--accent-text`; hijau limau versi asli diganti biru agar tetap satu aksen. Header memakai `BrandMark` setinggi 22px di samping nama; `prepare-assets.mjs` membuat `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, dan logo di gambar pratinjau sosial dari data yang sama. Jangan mengubah sudut 30° atau proporsinya.
 - Ikon: hanya dari `src/components/Icon.tsx` (`IconName`), garis tipis, tanpa emoji. Logo hanya dari `organizationLogos` (`LogoName`).
 
 Radius: 4px untuk kontrol, 12px untuk kartu dan dialog, 50% untuk titik. Jangan menambah nilai radius lain.
