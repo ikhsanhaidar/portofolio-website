@@ -59,7 +59,9 @@ Versi utama terpilih: Next.js **16.5.0**, React **19.3.1**, TypeScript **6.0.3**
 | `inputs/` | Aset asli pribadi, diabaikan Git dan tidak diterbitkan |
 | `certificate/` | Sertifikat sumber, diabaikan Git; hanya salinan terpilih masuk public |
 | `public/` | Hanya aset yang memang akan dipublikasikan |
-| `artifacts/` | Screenshot dan hasil verifikasi lokal, diabaikan Git |
+| `artifacts/` | Screenshot hasil `npm run smoke`, preview sertifikat, dan salinan pypdf untuk `check-pdf.py`; diabaikan Git |
+| `portfolio-document/` | Generator PDF portofolio, terpisah dari website |
+| `docs/` | Catatan riwayat (sumber konten, desain, verifikasi) dan rencana migrasi |
 
 Font DM Sans dan Instrument Serif disajikan lokal melalui paket Fontsource; lisensi SIL Open Font License disertakan dalam `public/licenses/`. Build tidak mengambil konten dari Medium, GitHub, atau API lain. JavaScript browser menangani menu, lapisan AI Engineer Journey, dan animasi canvas ringan; galeri bukti memakai elemen details HTML yang juga berfungsi tanpa JavaScript. Tombol “Pause background” menghentikan gerak dan interaksi cursor. Preferensi reduced motion menampilkan latar statis; jumlah partikel dibatasi, rendering maksimal 30 fps, dan animasi berhenti saat tab tersembunyi. Cursor sistem tetap digunakan. Hanya menu, latar canvas, dan Journey yang menjadi Client Component; sisanya Server Component yang dirender saat build. Tidak ada database, server runtime, analytics, chatbot, atau formulir kontak. Tombol email membuka aplikasi email pengguna.
 
