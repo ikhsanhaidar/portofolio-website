@@ -16,15 +16,13 @@ const externalRequests = new Set();
 await mkdir('artifacts', { recursive: true });
 const routes = [
   '/',
+  '/journey/',
   ...p.projects.filter(project => project.visible && project.detailPage).map(project => `/projects/${project.slug}/`),
   '/404.html',
 ];
 const context = await browser.newContext({ reducedMotion: 'reduce' });
 context.setDefaultTimeout(10000);
 context.setDefaultNavigationTimeout(20000);
-await context.addInitScript(() => {
-  if (!sessionStorage.getItem('portfolio-mode')) sessionStorage.setItem('portfolio-mode', 'normal');
-});
 const page = await context.newPage();
 page.on('pageerror', error => errors.push(error.message));
 page.on('console', message => {
@@ -84,7 +82,7 @@ try {
         await page.screenshot({ path: 'artifacts/project-desktop.png', fullPage: true });
       results.push({ route, width, overflow: false, brokenImages: 0, axeViolations: 0 });
     }
-    console.log(`PASS: seven routes at ${width}px; no overflow, broken images, or axe violations.`);
+    console.log(`PASS: ${routes.length} routes at ${width}px; no overflow, broken images, or axe violations.`);
   }
 
   await page.setViewportSize({ width: 360, height: 800 });
@@ -243,7 +241,6 @@ try {
       .evaluate(el => el.open),
     true,
   );
-  assert.equal(await plain.locator('[data-background-toggle]').isVisible(), false);
   await noJs.close();
   assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior), 'auto');
   assert.equal(resolveSiteUrl(''), undefined);
@@ -257,63 +254,42 @@ try {
   });
 
   await page.goto(origin);
-  assert.equal(await page.locator('[data-background-canvas]').getAttribute('data-state'), 'reduced');
-  assert.equal(await page.locator('[data-background-toggle]').isVisible(), false);
-  const stillFrame = await page.locator('canvas').evaluate(el => el.toDataURL());
-  await page.mouse.move(250, 100);
-  await page.waitForTimeout(100);
-  assert.equal(
-    await page.locator('canvas').evaluate(el => el.toDataURL()),
-    stillFrame,
-    'Reduced motion must stay static',
-  );
+  assert.equal(await page.locator('[data-spotlight]').isVisible(), false, 'Reduced motion hides the spotlight');
+  assert.equal(await page.locator('.hero-journey').getAttribute('href'), '/journey/');
+  assert.equal(await page.locator('[data-journey-map]').count(), 0, 'Home must not ship the Journey markup');
   const animated = await browser.newContext({
     reducedMotion: 'no-preference',
     viewport: { width: 1440, height: 1000 },
   });
   animated.setDefaultTimeout(10000);
-  await animated.addInitScript(() => sessionStorage.setItem('portfolio-mode', 'interactive'));
   const motionPage = await animated.newPage();
   motionPage.on('pageerror', error => errors.push(error.message));
   await motionPage.goto(origin, { waitUntil: 'networkidle' });
-  const canvas = motionPage.locator('[data-background-canvas]');
-  const toggle = motionPage.locator('[data-background-toggle]');
-  assert.equal(await canvas.getAttribute('data-state'), 'running');
-  const firstFrame = await canvas.evaluate(el => el.toDataURL());
+  const spotlight = motionPage.locator('[data-spotlight]');
   await motionPage.mouse.move(710, 390);
-  await motionPage.waitForTimeout(180);
-  assert.notEqual(await canvas.evaluate(el => el.toDataURL()), firstFrame, 'Background should animate');
-  assert(
-    await canvas.evaluate(el => el.getContext('2d').getImageData(710, 390, 1, 1).data[3] > 0),
-    'Pointer glow should be drawn',
-  );
+  await motionPage.waitForFunction(() => document.querySelector('[data-spotlight]').dataset.active === 'true');
+  assert.equal(await spotlight.evaluate(el => el.style.getPropertyValue('--spot-x')), '710px');
+  assert.equal(await spotlight.evaluate(el => getComputedStyle(el).pointerEvents), 'none');
   await motionPage.screenshot({ path: 'artifacts/dark-animated-desktop.png' });
-  await toggle.click();
-  assert.equal(await canvas.getAttribute('data-state'), 'paused');
-  assert.equal(await toggle.getAttribute('aria-pressed'), 'true');
-  const pausedFrame = await canvas.evaluate(el => el.toDataURL());
-  await motionPage.mouse.move(900, 700);
-  await motionPage.waitForTimeout(120);
-  assert.equal(await canvas.evaluate(el => el.toDataURL()), pausedFrame, 'Paused background must not react');
-  await toggle.click();
-  assert.equal(await canvas.getAttribute('data-state'), 'running');
   await motionPage.emulateMedia({ reducedMotion: 'reduce' });
-  await motionPage.waitForFunction(
-    () => document.querySelector('[data-background-canvas]')?.getAttribute('data-state') === 'reduced',
-  );
-  assert.equal(await toggle.isVisible(), false);
+  assert.equal(await spotlight.isVisible(), false);
   await motionPage.emulateMedia({ reducedMotion: 'no-preference' });
-  await motionPage.waitForFunction(
-    () => document.querySelector('[data-background-canvas]')?.getAttribute('data-state') === 'running',
-  );
-  await toggle.click();
-  await motionPage.emulateMedia({ reducedMotion: 'reduce' });
-  await motionPage.waitForFunction(
-    () => document.querySelector('[data-background-canvas]')?.getAttribute('data-state') === 'reduced',
-  );
-  assert.equal(await motionPage.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(9, 13, 11)');
+  assert.equal(await motionPage.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(9, 9, 11)');
   assert.equal(await motionPage.evaluate(() => getComputedStyle(document.body).cursor), 'auto');
-  await motionPage.setViewportSize({ width: 1440, height: 1000 });
+  // Navigasi menandai seksi yang sedang dibaca.
+  await motionPage.evaluate(() => document.querySelector('#about').scrollIntoView({ block: 'start' }));
+  // Scroll halus melewati #work dulu; tunggu sampai penanda berhenti di #about.
+  await motionPage.waitForFunction(
+    () => document.querySelector('#main-nav a[aria-current]')?.getAttribute('href') === '/#about',
+  );
+  assert.equal(await motionPage.locator('#main-nav a[aria-current]').count(), 1);
+  // Karakter timeline berjalan saat scroll dan titik pengalaman yang dilewati menyala.
+  await motionPage.evaluate(() => document.querySelector('.timeline-entry').scrollIntoView({ block: 'center' }));
+  await motionPage.waitForFunction(() => document.querySelector('.timeline-entry[data-active="true"]'));
+  await motionPage.mouse.wheel(0, 120);
+  await motionPage.waitForFunction(() => document.querySelector('[data-timeline-walker]').dataset.walking === 'true');
+  await motionPage.waitForFunction(() => document.querySelector('[data-timeline-walker]').dataset.walking === 'false');
+  assert.ok(await motionPage.locator('[data-timeline-walker]').isVisible());
   await motionPage.locator('#credentials').scrollIntoViewIfNeeded();
   await motionPage.evaluate(async () => {
     await Promise.all(
@@ -325,9 +301,15 @@ try {
   });
   await motionPage.screenshot({ path: 'artifacts/certificates-desktop.png' });
   await animated.close();
+  const touch = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+  const touchPage = await touch.newPage();
+  await touchPage.goto(origin);
+  assert.equal(await touchPage.locator('[data-spotlight]').isVisible(), false, 'Touch screens get no spotlight');
+  await touch.close();
   assert.deepEqual(errors, []);
   results.push({
-    check: 'Dark theme, animated pointer background, pause/resume, live reduced-motion preference, native cursor',
+    check:
+      'Dark theme, mouse-only spotlight, reduced motion, active navigation, timeline walker, native cursor, Journey off the home page',
     pass: true,
   });
   await writeFile(

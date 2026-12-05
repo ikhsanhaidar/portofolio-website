@@ -659,7 +659,6 @@ export const portfolio = {
   journey: {
     title: 'AI Engineer Journey',
     intro: 'Welcome to my AI Engineering journey.',
-    prompt: 'Choose how you want to explore.',
     checkpoints: [
       {
         id: 'home',
@@ -796,8 +795,9 @@ export const portfolio = {
     moreWork: 'A few more explorations',
     focus: 'Technical focus',
     elsewhere: 'Elsewhere',
-    pauseBackground: 'Pause background',
-    resumeBackground: 'Resume background',
+    playJourney: 'Play the interactive journey',
+    backToPortfolio: 'Back to portfolio',
+    journeyNoScript: 'The interactive journey could not load. Everything it shows is also in the portfolio.',
     evidence: 'Certificates & learning records',
     evidenceToggle: 'View evidence',
     suppliedBadge: 'View learning badge',

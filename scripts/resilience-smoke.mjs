@@ -32,10 +32,9 @@ try {
     if (message.type() === 'error') errors.push(message.text());
   });
   await page2.goto(origin, { waitUntil: 'networkidle' });
-  assert.equal(await page2.locator('html').getAttribute('data-portfolio-mode'), 'normal');
   assert(await page2.locator('.hero h1').isVisible());
   assert.deepEqual(errors, [], 'sessionStorage diblokir: tidak boleh ada error halaman');
-  console.log('PASS: sessionStorage blocked — falls back to normal mode without errors.');
+  console.log('PASS: sessionStorage blocked — page renders without errors.');
   await blocked.close();
 } finally {
   await browser.close();

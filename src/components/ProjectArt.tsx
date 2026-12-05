@@ -23,8 +23,8 @@ function ArtGraphic({ art }: { art: Project['art'] }) {
           <circle cx="470" cy="220" r="8" />
           <circle cx="555" cy="220" r="8" />
         </g>
-        <circle cx="340" cy="170" r="30" fill="#7de1ad" />
-        <path d="m329 170 8 8 15-17" stroke="#102a20" strokeWidth="3" />
+        <circle cx="340" cy="170" r="30" fill="currentColor" />
+        <path d="m329 170 8 8 15-17" stroke="var(--surface)" strokeWidth="3" />
       </svg>
     );
   if (art === 'rag')
@@ -36,9 +36,9 @@ function ArtGraphic({ art }: { art: Project['art'] }) {
           <path d="M0 170h640M350 0v340" />
         </g>
         <g stroke="currentColor" strokeWidth="1.5">
-          <path d="M144 63h136l34 35v161H144z" fill="#30283f" />
-          <path d="M172 90h136l34 35v161H172z" fill="#3e3450" />
-          <path d="M205 120h118l33 34v148H205z" fill="#514564" />
+          <path d="M144 63h136l34 35v161H144z" fill="currentColor" fillOpacity=".08" />
+          <path d="M172 90h136l34 35v161H172z" fill="currentColor" fillOpacity=".12" />
+          <path d="M205 120h118l33 34v148H205z" fill="currentColor" fillOpacity=".16" />
           <path d="M229 172h98m-98 23h98m-98 23h75m-75 23h88m-88 23h48" opacity=".5" />
           <path d="M370 175h72m-13-10 13 10-13 10" />
           <circle cx="488" cy="175" r="39" />
@@ -54,7 +54,7 @@ function ArtGraphic({ art }: { art: Project['art'] }) {
           <circle cx="320" cy="170" r="140" />
         </g>
         <g stroke="currentColor" strokeWidth="1.5">
-          <path d="M240 272C195 167 287 85 424 48c0 134-49 237-184 224Z" fill="#394c27" />
+          <path d="M240 272C195 167 287 85 424 48c0 134-49 237-184 224Z" fill="currentColor" fillOpacity=".12" />
           <path d="M223 300 404 68M251 256l-12-84m31 56 76 5m-52-36-8-84m31 57 61 1m-37-35-2-48" />
           <path d="M192 116V77h39m171 0h39v39M192 239v39h39m171 0h39v-39" strokeDasharray="3 4" />
         </g>

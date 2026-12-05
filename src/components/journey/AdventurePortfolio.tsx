@@ -1,25 +1,18 @@
 import { portfolio as p } from '../../data/portfolio';
-import InteractiveIntro from './InteractiveIntro';
 import PixelCharacter from './PixelCharacter';
 import JourneyCheckpoint from './JourneyCheckpoint';
 import ExplorationControls from './ExplorationControls';
-import NormalPortfolioToggle from './NormalPortfolioToggle';
+import BackToPortfolio from './BackToPortfolio';
 import JourneyPanelContent from './JourneyPanelContent';
 import JourneyController from './JourneyController';
 
-/** Seluruh markup Journey dirender di server dan tersembunyi; JourneyController menghidupkannya di browser. */
+/** Halaman /journey: markup dirender di server dan tersembunyi; JourneyController menampilkannya setelah JavaScript siap. */
 export default function AdventurePortfolio() {
   return (
     <>
-      <InteractiveIntro />
-      <div className="journey-launch container" data-journey-launch="" hidden>
-        <span>
-          <span className="journey-indicator" aria-hidden="true"></span>Follow the story behind the work.
-        </span>
-        <button type="button" data-start-journey="">
-          Explore AI Engineer Journey <span aria-hidden="true">→</span>
-        </button>
-      </div>
+      <p className="journey-fallback container" data-journey-fallback="">
+        {p.labels.journeyNoScript} <a href="/">{p.labels.backToPortfolio}</a>
+      </p>
       <section
         className="adventure container"
         id="exploration"
@@ -30,12 +23,12 @@ export default function AdventurePortfolio() {
         <div className="adventure-heading">
           <div>
             <p className="eyebrow">An interactive introduction</p>
-            <h2 id="adventure-title">
+            <h1 id="adventure-title">
               {p.journey.title}
               <span>.</span>
-            </h2>
+            </h1>
           </div>
-          <NormalPortfolioToggle />
+          <BackToPortfolio />
         </div>
         <div className="journey-console">
           <div className="console-topline">
@@ -93,9 +86,7 @@ export default function AdventurePortfolio() {
             </button>
           ))}
         </nav>
-        <p className="journey-footer-note">
-          Your portfolio, your pace. All sections are also available below and through the main navigation.
-        </p>
+        <p className="journey-footer-note">Your portfolio, your pace. Every stop is also on the main portfolio page.</p>
         <p className="sr-only" role="status" aria-live="polite" data-journey-announcement=""></p>
       </section>
       <dialog className="journey-panel" data-journey-panel="" aria-labelledby="journey-panel-title">
@@ -120,7 +111,7 @@ export default function AdventurePortfolio() {
           <a className="text-link" href="/#home" data-panel-section="" data-normal-section="">
             View this section in portfolio ↗
           </a>
-          <NormalPortfolioToggle />
+          <BackToPortfolio />
         </div>
       </dialog>
       <JourneyController />

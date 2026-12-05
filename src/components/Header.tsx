@@ -2,9 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { portfolio as p } from '../data/portfolio';
-import Icon, { type IconName } from './Icon';
-
-const icons: IconName[] = ['briefcase', 'user', 'route', 'mail'];
 
 /**
  * Tanpa JavaScript, HTML server membiarkan navigasi terbuka (aria-expanded="true").
@@ -13,6 +10,7 @@ const icons: IconName[] = ['briefcase', 'user', 'route', 'mail'];
 export default function Header() {
   const [enhanced, setEnhanced] = useState(false);
   const [open, setOpen] = useState(false);
+  const [current, setCurrent] = useState<string | null>(null);
   const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -30,6 +28,20 @@ export default function Header() {
     };
     const desktop = window.matchMedia('(min-width: 769px)');
     const onBreakpoint = () => setOpen(false);
+    // Tandai seksi yang sedang dibaca: seksi yang melewati pita tengah layar menjadi aktif.
+    const sections = p.nav
+      .map(item => document.getElementById(item.href.split('#')[1]))
+      .filter((section): section is HTMLElement => Boolean(section));
+    const observer = new IntersectionObserver(
+      entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setCurrent(entry.target.id);
+          else setCurrent(previous => (previous === entry.target.id ? null : previous));
+        }
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    sections.forEach(section => observer.observe(section));
     document.addEventListener('keydown', onKeyDown);
     document.addEventListener('click', onDocumentClick);
     desktop.addEventListener('change', onBreakpoint);
@@ -37,6 +49,7 @@ export default function Header() {
       document.removeEventListener('keydown', onKeyDown);
       document.removeEventListener('click', onDocumentClick);
       desktop.removeEventListener('change', onBreakpoint);
+      observer.disconnect();
     };
   }, []);
 
@@ -80,9 +93,13 @@ export default function Header() {
           }}
         >
           {p.nav.map((item, i) => (
-            <a key={item.href} href={item.href} className={i === p.nav.length - 1 ? 'nav-contact' : undefined}>
-              <Icon name={icons[i]} size={15} />
-              <span>{item.label}</span>
+            <a
+              key={item.href}
+              href={item.href}
+              className={i === p.nav.length - 1 ? 'nav-contact' : undefined}
+              aria-current={current && item.href.endsWith(`#${current}`) ? 'location' : undefined}
+            >
+              {item.label}
             </a>
           ))}
         </nav>

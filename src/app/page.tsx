@@ -9,7 +9,7 @@ import SectionHeading from '../components/SectionHeading';
 import ProjectArt from '../components/ProjectArt';
 import OrganizationLogo from '../components/OrganizationLogo';
 import CredentialCard from '../components/CredentialCard';
-import AdventurePortfolio from '../components/journey/AdventurePortfolio';
+import TimelineWalker from '../components/TimelineWalker';
 
 function Hero() {
   const portrait = publicAsset(p.profile.portrait.src);
@@ -88,17 +88,13 @@ function Hero() {
             </span>
           </div>
         </div>
-        <figcaption>
-          {p.profile.portraitNote}
-          <svg viewBox="0 0 70 35" width="70" height="35" aria-hidden="true">
-            <path d="M3 9q30 40 61 0m-11 0h12v12" fill="none" stroke="currentColor" strokeWidth="1.3" />
-          </svg>
-        </figcaption>
+        <figcaption>{p.profile.portraitNote}</figcaption>
       </figure>
       <div className="hero-bottom">
         <span>{p.profile.identity}</span>
-        <a href="#work" aria-label={p.labels.explore}>
-          ↓
+        <a className="hero-journey" href="/journey/">
+          {p.labels.playJourney}
+          <Arrow />
         </a>
       </div>
     </section>
@@ -113,7 +109,7 @@ function Work() {
       <SectionHeading section={p.sections.work} />
       <div className="featured-projects">
         {featured.map((project, i) => (
-          <article key={project.slug} className={cx('featured-project', i % 2 === 1 && 'reverse')}>
+          <article key={project.slug} className="featured-project">
             <a
               className="project-art-link"
               href={`/projects/${project.slug}/`}
@@ -123,10 +119,7 @@ function Work() {
             </a>
             <div className="project-copy">
               <p className="project-category">
-                <span className="project-category-icon">
-                  <Icon name={project.icon} size={19} />
-                </span>
-                <span>{String(i + 1).padStart(2, '0')}</span>
+                <span className="project-index">{String(i + 1).padStart(2, '0')}</span>
                 {project.category}
               </p>
               <h3>
@@ -159,34 +152,23 @@ function Work() {
         </div>
         {additional.map(project => (
           <article key={project.slug} className="compact-project">
-            <div className="compact-project-title">
-              <span className="compact-icon">
-                <Icon name={project.icon} size={24} />
-              </span>
-              <div>
-                <p className="project-category">{project.category}</p>
-                <h4>
-                  {project.detailPage ? (
-                    <a href={`/projects/${project.slug}/`}>{project.shortTitle}</a>
-                  ) : (
-                    project.shortTitle
-                  )}
-                </h4>
-              </div>
-            </div>
-            <p>{project.summary}</p>
-            {project.detailPage ? (
+            <p className="project-category">{project.category}</p>
+            <h4>
+              {project.detailPage ? (
+                <a href={`/projects/${project.slug}/`}>{project.shortTitle}</a>
+              ) : (
+                project.shortTitle
+              )}
+            </h4>
+            <p className="compact-summary">{project.summary}</p>
+            {project.detailPage && (
               <a
-                className="circle-link"
+                className="compact-link"
                 href={`/projects/${project.slug}/`}
                 aria-label={`${p.labels.details}: ${project.title}`}
               >
                 <Arrow diagonal />
               </a>
-            ) : (
-              <span className="compact-static" aria-hidden="true">
-                ↳
-              </span>
             )}
           </article>
         ))}
@@ -206,10 +188,7 @@ function About() {
               <p key={paragraph}>{paragraph}</p>
             ))}
             <div className="language-list">
-              <span className="eyebrow">
-                <Icon name="globe" size={16} />
-                {p.labels.languages}
-              </span>
+              <span className="eyebrow">{p.labels.languages}</span>
               {p.profile.languages.map(language => (
                 <span key={language.name}>
                   {language.name}
@@ -220,11 +199,9 @@ function About() {
           </div>
           <aside className="focus-list" id="skills">
             <h3 className="eyebrow">{p.labels.focus}</h3>
-            {p.about.focus.map(focus => (
+            {p.about.focus.map((focus, i) => (
               <div key={focus.title}>
-                <span className="focus-index">
-                  <Icon name={focus.icon} size={23} />
-                </span>
+                <span className="focus-index">{String(i + 1).padStart(2, '0')}</span>
                 <h4>{focus.title}</h4>
                 <p>{focus.description}</p>
               </div>
@@ -241,6 +218,7 @@ function Experience() {
     <section className="container section journey-section" id="journey">
       <SectionHeading section={p.sections.journey} />
       <div className="timeline">
+        <TimelineWalker />
         {p.experiences
           .filter(experience => experience.visible)
           .map(experience => {
@@ -284,53 +262,42 @@ function Education() {
     <section className="container section education-section" id="education">
       <SectionHeading section={p.sections.education} />
       <div className="education-grid">
-        <div className="degree">
-          <div className="degree-top">
+        <article className="degree">
+          <div className="record-meta">
             <span className="entry-type">{p.labels.degreeStatus}</span>
-            <span className="degree-symbol">
-              <Icon name="graduation" size={34} />
-            </span>
+            <p>{p.education.period}</p>
           </div>
-          <h3>{p.education.institution}</h3>
-          <p className="degree-name">{p.education.degree}</p>
-          <p className="muted">{p.education.period}</p>
-          <div className="gpa">
-            <span>
-              {p.education.gpa}
-              <small>{p.education.gpaScale}</small>
-            </span>
-            <span>{p.labels.gpa}</span>
+          <div className="record-body">
+            <h3>{p.education.institution}</h3>
+            <p className="degree-name">{p.education.degree}</p>
+            <div className="gpa">
+              <span>
+                {p.education.gpa}
+                <small>{p.education.gpaScale}</small>
+              </span>
+              <span>{p.labels.gpa}</span>
+            </div>
+            <p className="eyebrow">{p.labels.coursework}</p>
+            <ul className="coursework">
+              {p.education.coursework.map(course => (
+                <li key={course}>{course}</li>
+              ))}
+            </ul>
           </div>
-          <p className="eyebrow">{p.labels.coursework}</p>
-          <ul className="coursework">
-            {p.education.coursework.map(course => (
-              <li key={course}>{course}</li>
-            ))}
-          </ul>
-        </div>
-        <div className="learning">
-          <div className="training">
-            <span className="training-icon">
-              <OrganizationLogo name="asah" />
-            </span>
+        </article>
+        <article className="training">
+          <div className="record-meta">
+            <OrganizationLogo name="asah" />
+          </div>
+          <div className="record-body">
             <p className="eyebrow">{p.education.training.status}</p>
             <h3>{p.education.training.title}</h3>
-            <p>{p.education.training.path}</p>
-            <div className="training-art" aria-hidden="true">
-              <Icon name="brain" size={38} />
-              <span></span>
-              <Icon name="network" size={38} />
-              <span></span>
-              <Icon name="code" size={38} />
-            </div>
+            <p className="degree-name">{p.education.training.path}</p>
           </div>
-        </div>
+        </article>
       </div>
       <div className="credentials-section" id="credentials">
-        <h3 className="credential-heading">
-          <Icon name="badge" size={25} />
-          {p.education.credentialsLabel}
-        </h3>
+        <h3 className="credential-heading">{p.education.credentialsLabel}</h3>
         <div className="credentials-grid">
           {p.credentials
             .filter(credential => credential.visible)
@@ -353,15 +320,12 @@ function Research() {
         <SectionHeading section={p.sections.research} />
         {p.publication.visible && (
           <article className="publication">
-            <div className="publication-aside">
-              <span className="publication-symbol">
-                <Icon name="book" size={42} />
-              </span>
+            <div className="record-meta publication-aside">
               <p className="eyebrow">{p.publication.label}</p>
               <p>{p.publication.journal}</p>
               <span className="publication-issue">{p.publication.issue}</span>
             </div>
-            <div>
+            <div className="record-body">
               <h3 lang="id">{p.publication.title}</h3>
               <p className="publication-subtitle">{p.publication.subtitle}</p>
               <p>{p.publication.description}</p>
@@ -388,20 +352,21 @@ function Research() {
           </article>
         )}
         <article className="thesis-card">
-          <p className="eyebrow">{p.thesis.label}</p>
-          <h3>{p.thesis.title}</h3>
-          <p>{p.thesis.description}</p>
-          <a className="text-link" href={p.thesis.href}>
-            {p.labels.exploreThesis}
-            <Arrow diagonal />
-          </a>
+          <div className="record-meta">
+            <p className="eyebrow">{p.thesis.label}</p>
+          </div>
+          <div className="record-body">
+            <h3>{p.thesis.title}</h3>
+            <p>{p.thesis.description}</p>
+            <a className="text-link" href={p.thesis.href}>
+              {p.labels.exploreThesis}
+              <Arrow diagonal />
+            </a>
+          </div>
         </article>
         <div className="writing">
           <div>
-            <h3>
-              <Icon name="book" size={24} />
-              {p.writing.title}
-            </h3>
+            <h3>{p.writing.title}</h3>
             <p>{p.writing.description}</p>
           </div>
           <a className="text-link" href={p.contact.medium}>
@@ -428,9 +393,6 @@ function Contact() {
     <section className="contact-section" id="contact">
       <div className="container">
         <p className="eyebrow">
-          <span className="section-icon">
-            <Icon name="mail" size={20} />
-          </span>
           <span className="section-number">{p.sections.contact.number}</span>
           {p.sections.contact.label}
         </p>
@@ -444,8 +406,7 @@ function Contact() {
                 {p.labels.email}
                 <Arrow diagonal />
               </a>
-              <a className="contact-link" href={p.contact.linkedin}>
-                <Icon name="linkedin" size={18} />
+              <a className="text-link" href={p.contact.linkedin}>
                 {p.labels.linkedin}
                 <Arrow diagonal />
               </a>
@@ -480,7 +441,6 @@ function Contact() {
 export default function Home() {
   return (
     <>
-      <AdventurePortfolio />
       <Hero />
       <Work />
       <About />

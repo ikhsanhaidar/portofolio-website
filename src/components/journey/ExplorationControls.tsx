@@ -17,7 +17,6 @@ export default function ExplorationControls() {
       <span className="journey-status" data-visited-status="">
         0 / 6 EXPLORED
       </span>
-      <span className="journey-motion-control" data-journey-motion-slot=""></span>
     </div>
   );
 }

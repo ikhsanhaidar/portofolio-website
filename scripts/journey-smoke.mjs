@@ -60,38 +60,17 @@ try {
     });
     page = await context.newPage();
     observe(page);
-    await page.goto(origin, { waitUntil: 'networkidle' });
-    const intro = page.locator('[data-journey-intro]'),
-      adventure = page.locator('[data-adventure]'),
+    await page.goto(`${origin}/journey/`, { waitUntil: 'networkidle' });
+    const adventure = page.locator('[data-adventure]'),
       panel = page.locator('[data-journey-panel]'),
       map = page.locator('[data-journey-map]');
-    assert(await intro.isVisible());
-    assert(await page.getByRole('heading', { name: p.journey.intro }).isVisible());
-    await audit(`Intro ${width}`);
-    await page.screenshot({ path: `artifacts/journey-intro-${width}.png` });
-    await intro.locator('[data-direct-portfolio]').click();
-    assert(!(await adventure.isVisible()));
-    assert(!(await intro.isVisible()));
-    assert.equal(await page.locator('html').getAttribute('data-portfolio-mode'), 'normal');
-    assert.equal(await page.locator('[data-background-canvas]').getAttribute('data-state'), 'paused');
-    assert(!(await page.locator('[data-background-toggle]').isVisible()));
-    const staticFrame = await page.locator('canvas').evaluate(el => el.toDataURL());
-    await page.mouse.move(150, 150);
-    await page.waitForTimeout(100);
-    assert.equal(await page.locator('canvas').evaluate(el => el.toDataURL()), staticFrame);
-    await page.reload();
-    assert(!(await intro.isVisible()), 'Remember the normal-mode choice');
-    assert(await page.locator('.hero h1').isVisible());
-    await audit(`Normal ${width}`);
-    await page.screenshot({ path: `artifacts/journey-normal-${width}.png` });
-    record(`Opening choice, static normal mode, and persistence at ${width}px`);
-    await page.locator('[data-journey-launch] [data-start-journey]').click();
     assert(await adventure.isVisible());
-    assert(await map.evaluate(el => el === document.activeElement));
+    assert(await page.getByRole('heading', { level: 1, name: p.journey.title }).isVisible());
     assert.equal(await page.locator('.checkpoint-landmark').count(), 6, 'All six landmarks survive rendering');
-    assert.equal(await page.locator('[data-background-canvas]').getAttribute('data-state'), 'running');
     await audit(`Map ${width}`);
     await page.screenshot({ path: `artifacts/journey-map-${width}.png` });
+    record(`Standalone /journey page renders the map at ${width}px`);
+    await map.focus();
     await map.press('ArrowRight');
     assert.equal(await page.locator('[data-journey-player]').getAttribute('data-walking'), 'true');
     await page.waitForFunction(() => document.querySelector('[data-adventure]').dataset.checkpoint === 'experience');
@@ -158,17 +137,18 @@ try {
     await map.press('ArrowRight');
     assert.equal(await adventure.getAttribute('data-checkpoint'), 'contact');
     await page.locator('[data-enter-checkpoint]').click();
-    await panel.locator('[data-normal-portfolio]').click();
-    assert(!(await adventure.isVisible()));
-    assert(!(await panel.isVisible()));
-    record(`All six data-backed panels, mouse, touch swipe, and Back button at ${width}px`);
-    await page.locator('[data-journey-launch] [data-start-journey]').click();
+    await panel.locator('.journey-normal').click();
+    await page.waitForURL(url => new URL(url).pathname === '/');
+    assert(await page.locator('.hero h1').isVisible());
+    record(`All six data-backed panels, mouse, touch swipe, and Back link at ${width}px`);
+    await page.locator('.hero-journey').click();
+    await page.waitForURL(url => new URL(url).pathname === '/journey/');
     if (width === 360) await page.locator('[data-menu-toggle]').click();
     await page.locator('#main-nav a[href="/#work"]').click();
-    assert(!(await adventure.isVisible()));
-    assert.equal(new URL(page.url()).hash, '#work');
+    await page.waitForURL(url => new URL(url).hash === '#work');
+    assert.equal(new URL(page.url()).pathname, '/');
     // Reduced motion still allows checkpoint navigation, with no walking frames.
-    await page.locator('[data-journey-launch] [data-start-journey]').click();
+    await page.goto(`${origin}/journey/`, { waitUntil: 'networkidle' });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await map.focus();
     await map.press('ArrowRight');
@@ -193,24 +173,15 @@ try {
     record(`Header navigation, reduced motion, all images, unique IDs at ${width}px`);
     await context.close();
   }
-  const skipContext = await browser.newContext();
-  page = await skipContext.newPage();
+  const homeContext = await browser.newContext();
+  page = await homeContext.newPage();
   observe(page);
-  await page.goto(origin);
-  await page.locator('[data-journey-intro] [data-normal-portfolio]').click();
-  assert(!(await page.locator('[data-journey-intro]').isVisible()));
+  await page.goto(origin, { waitUntil: 'networkidle' });
+  assert.equal(await page.locator('dialog[open]').count(), 0, 'No opening dialog on the home page');
   assert(await page.locator('.hero h1').isVisible());
-  await page.evaluate(() => sessionStorage.clear());
-  await page.reload();
-  // Intro dibuka oleh journey.ts setelah hidrasi; tunggu dulu agar Escape benar-benar menguji penutupannya.
-  await page.locator('[data-journey-intro]').waitFor({ state: 'visible' });
-  await page.keyboard.press('Escape');
-  assert(!(await page.locator('[data-journey-intro]').isVisible()));
-  await page.evaluate(() => sessionStorage.clear());
-  await page.goto(`${origin}/#research`);
-  assert(!(await page.locator('[data-journey-intro]').isVisible()), 'Deep links bypass the intro');
-  record('Skip button, intro Escape, and direct section URLs');
-  await skipContext.close();
+  assert.equal(await page.locator('[data-journey-map]').count(), 0);
+  record('Home page opens directly on the portfolio, without Journey markup');
+  await homeContext.close();
   for (const failure of ['disabled', 'blocked-bundle', 'storage-unavailable']) {
     const context = await browser.newContext({
       javaScriptEnabled: failure !== 'disabled',
@@ -230,11 +201,8 @@ try {
         }),
       );
     await page.goto(origin);
-    if (failure === 'storage-unavailable') {
-      await page.locator('[data-journey-intro] [data-direct-portfolio]').click();
-    }
     assert(await page.locator('.hero h1').isVisible());
-    assert(!(await page.locator('[data-journey-intro]').isVisible()));
+    assert.equal(await page.locator('dialog[open]').count(), 0);
     assert.equal(await page.locator('.featured-project').count(), 3);
     await page.locator('[data-credential-evidence]').first().locator('summary').click();
     assert(
@@ -244,6 +212,14 @@ try {
         .evaluate(el => el.open),
     );
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+    await page.goto(`${origin}/journey/`);
+    const enhanced = failure === 'storage-unavailable';
+    assert.equal(await page.locator('[data-adventure]').isVisible(), enhanced);
+    assert.equal(
+      await page.locator('[data-journey-fallback]').isVisible(),
+      !enhanced,
+      'Fallback link without the bundle',
+    );
     await context.close();
     record(`Progressive fallback: ${failure}`);
   }

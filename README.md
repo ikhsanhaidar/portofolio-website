@@ -1,6 +1,6 @@
 # Portfolio Mohamad Ikhsan Haidar
 
-Portfolio statis dengan Next.js (App Router, static export), React, TypeScript, dan CSS. Situs ini dimigrasikan dari Astro pada Desember 2026 dengan tampilan dan perilaku yang sama; lihat `docs/superpowers/specs/2026-12-05-nextjs-migration-design.md`. Tema gelap memakai aksen hijau, ikon SVG lokal, serta latar jaringan partikel yang merespons cursor. Homepage memuat tiga proyek unggulan, tiga proyek tambahan, profil, pengalaman, pendidikan, bukti kredensial belajar, jurnal, Medium, dan kontak. Lima proyek memiliki halaman detail tersendiri; MLOps hanya menampilkan ringkasan yang sudah didukung informasi. Tersedia halaman 404 nyata.
+Portfolio statis dengan Next.js (App Router, static export), React, TypeScript, dan CSS. Situs ini dimigrasikan dari Astro pada Desember 2026 dengan tampilan dan perilaku yang sama; lihat `docs/superpowers/specs/2026-12-05-nextjs-migration-design.md`. Tema gelap bergaya Swiss (netral zinc, satu aksen biru, font Inter) dengan ikon SVG lokal dan spotlight halus yang mengikuti cursor; panduan lengkapnya ada di `DESIGN.md`. Homepage memuat tiga proyek unggulan, tiga proyek tambahan, profil, pengalaman, pendidikan, bukti kredensial belajar, jurnal, Medium, dan kontak. Lima proyek memiliki halaman detail tersendiri; MLOps hanya menampilkan ringkasan yang sudah didukung informasi. Tersedia halaman 404 nyata.
 
 **Status: live di [https://www.ikhsanhaidar.my.id/](https://www.ikhsanhaidar.my.id/)**, di-deploy dengan Vercel dari repository GitHub `ikhsanhaidar/portofolio-website` (branch `main`).
 
@@ -37,15 +37,14 @@ Versi utama terpilih: Next.js **16.5.0**, React **19.3.1**, TypeScript **6.0.3**
 | `src/app/projects/[slug]/page.tsx` | Rute detail statis via `generateStaticParams` |
 | `src/app/not-found.tsx` | Halaman 404 (diekspor sebagai `404.html`) |
 | `src/app/robots.ts`, `src/app/sitemap.ts` | Robots dan sitemap dari `SITE_URL` |
-| `src/components/` | Navigasi (Client Component), footer, heading, ilustrasi SVG original, latar canvas |
+| `src/components/` | Navigasi dengan penanda seksi aktif dan spotlight cursor (Client Component), footer, heading, ilustrasi SVG original |
 | `src/lib/metadata.ts` | Metadata per halaman (robots, canonical, Open Graph) |
 | `src/lib/structured-data.ts` | JSON-LD Person/WebSite |
 | `src/lib/projects.ts` | Daftar proyek berhalaman detail dan proyek berikutnya |
 | `src/styles/components.css` | Gaya yang dulu ter-scope di komponen Astro |
 | `src/styles/global.css` | Sistem visual dan breakpoint responsif |
-| `src/components/journey/` | Intro, karakter SVG pixel, checkpoint, kontrol, panel data, toggle mode; `JourneyController` memasang perilaku di browser |
+| `src/components/journey/` | Halaman `/journey`: karakter SVG pixel, checkpoint, kontrol, panel data; `JourneyController` memasang perilaku di browser |
 | `src/scripts/journey.ts` | Gerak, kamera responsif, keyboard/touch, dialog, preferensi mode; mengembalikan fungsi pembersih |
-| `src/scripts/background.ts` | Animasi jaringan partikel canvas |
 | `src/styles/journey.css` | Gaya lapisan eksplorasi, dialog, dan media proyek |
 | `scripts/prepare-project-media.mjs` | Lima screenshot implementasi dan sembilan logo asli |
 | `src/lib/assets.ts` | Pengecekan aset lokal saat build |
@@ -63,7 +62,7 @@ Versi utama terpilih: Next.js **16.5.0**, React **19.3.1**, TypeScript **6.0.3**
 | `portfolio-document/` | Generator PDF portofolio, terpisah dari website |
 | `docs/` | Catatan riwayat (sumber konten, desain, verifikasi) dan rencana migrasi |
 
-Font DM Sans dan Instrument Serif disajikan lokal melalui paket Fontsource; lisensi SIL Open Font License disertakan dalam `public/licenses/`. Build tidak mengambil konten dari Medium, GitHub, atau API lain. JavaScript browser menangani menu, lapisan AI Engineer Journey, dan animasi canvas ringan; galeri bukti memakai elemen details HTML yang juga berfungsi tanpa JavaScript. Tombol “Pause background” menghentikan gerak dan interaksi cursor. Preferensi reduced motion menampilkan latar statis; jumlah partikel dibatasi, rendering maksimal 30 fps, dan animasi berhenti saat tab tersembunyi. Cursor sistem tetap digunakan. Hanya menu, latar canvas, dan Journey yang menjadi Client Component; sisanya Server Component yang dirender saat build. Tidak ada database, server runtime, analytics, chatbot, atau formulir kontak. Tombol email membuka aplikasi email pengguna.
+Font Inter disajikan lokal melalui paket Fontsource; lisensi SIL Open Font License disertakan dalam `public/licenses/`. Build tidak mengambil konten dari Medium, GitHub, atau API lain. JavaScript browser menangani menu (termasuk penanda seksi aktif), spotlight cursor, dan halaman AI Engineer Journey; galeri bukti memakai elemen details HTML yang juga berfungsi tanpa JavaScript. Spotlight hanya aktif untuk mouse dan tidak tampil di layar sentuh atau saat reduced motion. Cursor sistem tetap digunakan. Hanya menu, spotlight, dan Journey yang menjadi Client Component; sisanya Server Component yang dirender saat build. Tidak ada database, server runtime, analytics, chatbot, atau formulir kontak. Tombol email membuka aplikasi email pengguna.
 
 ## Aset dan konten
 
@@ -126,8 +125,8 @@ Alat tambahan: `node scripts/capture-preview.mjs` mengambil lima screenshot view
 
 ## AI Engineer Journey
 
-Pada kunjungan pertama homepage tanpa hash, dialog menawarkan **Explore interactively** atau **View portfolio directly**. Mode pilihan disimpan dalam sessionStorage per tab; kegagalan penyimpanan ditangani. Tautan langsung ke section melewati intro. Mode normal menghentikan animasi background. Pengunjung dapat memulai lagi melalui tombol **Explore AI Engineer Journey** di atas hero.
+Journey adalah halaman opsional di `/journey/`, dibuka dari tautan **Play the interactive journey** di bawah hero. Beranda tidak memuat markup atau skrip Journey dan tidak menampilkan dialog pembuka. Tanpa JavaScript, halaman Journey menampilkan pesan dan tautan kembali ke portofolio.
 
-Enam checkpoint adalah Home, Experience, Projects, Research, Skills, dan Contact. ArrowLeft/ArrowRight menggerakkan karakter ke checkpoint berikutnya; Enter membuka panel, Escape menutupnya. Tombol panah, klik checkpoint, navigasi cepat, dan swipe mendukung mouse/touch. Saat reduced motion aktif, perpindahan langsung tanpa animasi. Gerak berhenti ketika tab tersembunyi. Back/Skip dan navigasi header mengembalikan pengunjung ke konten normal. Semua konten utama dirender statis dan tetap berfungsi jika bundle JavaScript gagal.
+Enam checkpoint adalah Home, Experience, Projects, Research, Skills, dan Contact. ArrowLeft/ArrowRight menggerakkan karakter ke checkpoint berikutnya; Enter membuka panel, Escape menutupnya. Tombol panah, klik checkpoint, navigasi cepat, dan swipe mendukung mouse/touch. Saat reduced motion aktif, perpindahan langsung tanpa animasi. Gerak berhenti ketika tab tersembunyi. Tautan **Back to portfolio**, tautan panel ke seksi terkait, dan navigasi header membawa pengunjung ke beranda. Semua konten utama dirender statis dan tetap berfungsi jika bundle JavaScript gagal.
 
-Data panel berasal dari `portfolio.ts`, bukan salinan terpisah atau API. Tidak ada library game, physics engine, atau aset manusia generatif. Markup Journey dirender di server dan tersembunyi; `JourneyController` (Client Component) memanggil `initializeJourney()` di `useEffect` dan mengembalikan fungsi pembersihnya, sehingga React Strict Mode tidak memasang listener ganda. `npm run smoke:journey` memeriksa interaksi, dialog, fallback, keyboard, touch, dan aksesibilitas pada 360/1440 px; hasil JSON ada di `artifacts/journey-results.json`.
+Data panel berasal dari `portfolio.ts`, bukan salinan terpisah atau API. Tidak ada library game, physics engine, atau aset manusia generatif. Markup Journey dirender di server dan tersembunyi; `JourneyController` (Client Component) memanggil `initializeJourney()` di `useEffect` dan mengembalikan fungsi pembersihnya, sehingga React Strict Mode tidak memasang listener ganda. `npm run smoke:journey` memeriksa interaksi, panel, fallback, keyboard, touch, dan aksesibilitas pada 360/1440 px; hasil JSON ada di `artifacts/journey-results.json`.

@@ -1,34 +1,20 @@
-/** Progressive enhancement only: the normal portfolio is always server-rendered. */
+/** Menghidupkan peta di halaman /journey; tanpa JavaScript halaman itu hanya menampilkan tautan ke portofolio. */
 export function initializeJourney(): () => void {
-  const intro = document.querySelector<HTMLDialogElement>('[data-journey-intro]');
   const adventure = document.querySelector<HTMLElement>('[data-adventure]');
   const panel = document.querySelector<HTMLDialogElement>('[data-journey-panel]');
   const map = document.querySelector<HTMLElement>('[data-journey-map]');
   const world = document.querySelector<HTMLElement>('[data-journey-world]');
   const player = document.querySelector<HTMLElement>('[data-journey-player]');
-  const launch = document.querySelector<HTMLElement>('[data-journey-launch]');
   const enter = document.querySelector<HTMLButtonElement>('[data-enter-checkpoint]');
   const stops = [...document.querySelectorAll<HTMLButtonElement>('[data-checkpoint]')];
-  if (
-    !intro ||
-    !adventure ||
-    !panel ||
-    !map ||
-    !world ||
-    !player ||
-    !launch ||
-    !enter ||
-    stops.length !== 6 ||
-    !intro.showModal
-  )
+  if (!adventure || !panel || !map || !world || !player || !enter || stops.length !== 6 || !panel.showModal)
     return () => {};
   // Semua listener terikat ke satu sinyal agar fungsi pembersih (dipanggil React saat unmount/Strict Mode) melepas semuanya.
   const controller = new AbortController();
   const { signal } = controller;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const visited = new Set<number>();
-  let active = false,
-    current = 0,
+  let current = 0,
     destination = 0,
     x = 60,
     width = 1060,
@@ -40,15 +26,6 @@ export function initializeJourney(): () => void {
   const setText = (selector: string, value: string) => {
     const el = document.querySelector(selector);
     if (el) el.textContent = value;
-  };
-  const mode = (value: 'normal' | 'interactive') => {
-    document.documentElement.dataset.portfolioMode = value;
-    try {
-      sessionStorage.setItem('portfolio-mode', value);
-    } catch {
-      /* Storage can be unavailable. */
-    }
-    document.dispatchEvent(new Event('portfolio-mode-change'));
   };
   const draw = () => {
     const camera = Math.max(0, Math.min(width - map.clientWidth, x - map.clientWidth / 2));
@@ -84,7 +61,7 @@ export function initializeJourney(): () => void {
   };
   const tick = (time: number) => {
     frame = 0;
-    if (!active || document.hidden) {
+    if (document.hidden) {
       stopAnimation();
       return;
     }
@@ -101,7 +78,7 @@ export function initializeJourney(): () => void {
     frame = requestAnimationFrame(tick);
   };
   const walkTo = (index: number) => {
-    if (!active || panel.open) return;
+    if (panel.open) return;
     destination = Math.max(0, Math.min(stops.length - 1, index));
     stopAnimation();
     if (reduced.matches || Math.abs(point(destination) - x) < 2) {
@@ -127,36 +104,8 @@ export function initializeJourney(): () => void {
   const closePanel = () => {
     if (panel.open) panel.close();
   };
-  const normal = (href = '/#home') => {
-    active = false;
-    stopAnimation();
-    mode('normal');
-    intro.close('normal');
-    closePanel();
-    adventure.hidden = true;
-    launch.hidden = false;
-    const target =
-      document.querySelector<HTMLElement>(href.replace(/^\//, '')) || document.querySelector<HTMLElement>('#home');
-    if (target) {
-      target.setAttribute('tabindex', '-1');
-      target.focus({ preventScroll: true });
-      target.scrollIntoView({ behavior: 'instant', block: 'start' });
-    }
-  };
-  const start = () => {
-    active = true;
-    mode('interactive');
-    intro.close('interactive');
-    launch.hidden = true;
-    adventure.hidden = false;
-    const motionToggle = document.querySelector('[data-background-toggle]');
-    if (motionToggle) adventure.querySelector('[data-journey-motion-slot]')?.append(motionToggle);
-    resize();
-    adventure.scrollIntoView({ behavior: 'instant', block: 'start' });
-    map.focus({ preventScroll: true });
-  };
   const open = () => {
-    if (!active || enter.disabled || panel.open) return;
+    if (enter.disabled || panel.open) return;
     returnFocus = document.activeElement as HTMLElement;
     const data = stops[current].dataset;
     setText('#journey-panel-title', data.title!);
@@ -176,45 +125,31 @@ export function initializeJourney(): () => void {
     });
   };
   // Bind every escape route before showing any enhanced UI.
-  for (const dialog of [intro, panel])
-    dialog.addEventListener(
-      'keydown',
-      event => {
-        if (event.key !== 'Tab') return;
-        const focusable = [
-          ...dialog.querySelectorAll<HTMLElement>(
-            'a[href], button:not(:disabled), input, select, textarea, [tabindex="0"]',
-          ),
-        ].filter(el => !el.closest('[hidden]') && el.getClientRects().length > 0);
-        const first = focusable[0],
-          last = focusable.at(-1);
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last?.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first?.focus();
-        }
-      },
-      { signal },
-    );
-  document.querySelectorAll('[data-start-journey]').forEach(el => el.addEventListener('click', start, { signal }));
-  document
-    .querySelectorAll('[data-normal-portfolio]')
-    .forEach(el => el.addEventListener('click', () => normal(), { signal }));
-  intro.querySelector('[data-direct-portfolio]')!.addEventListener('click', () => normal(), { signal });
-  intro.addEventListener(
-    'cancel',
+  panel.addEventListener(
+    'keydown',
     event => {
-      event.preventDefault();
-      normal();
+      if (event.key !== 'Tab') return;
+      const focusable = [
+        ...panel.querySelectorAll<HTMLElement>(
+          'a[href], button:not(:disabled), input, select, textarea, [tabindex="0"]',
+        ),
+      ].filter(el => !el.closest('[hidden]') && el.getClientRects().length > 0);
+      const first = focusable[0],
+        last = focusable.at(-1);
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
     },
     { signal },
   );
   panel.addEventListener(
     'close',
     () => {
-      if (active) (returnFocus?.isConnected ? returnFocus : map).focus({ preventScroll: true });
+      (returnFocus?.isConnected ? returnFocus : map).focus({ preventScroll: true });
     },
     { signal },
   );
@@ -242,7 +177,7 @@ export function initializeJourney(): () => void {
   adventure.addEventListener(
     'keydown',
     event => {
-      if (!active || panel.open || (event.target as HTMLElement).closest('a, input, textarea, select')) return;
+      if (panel.open || (event.target as HTMLElement).closest('a, input, textarea, select')) return;
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
         event.preventDefault();
         if (!event.repeat || !frame) walkTo(destination + (event.key === 'ArrowLeft' ? -1 : 1));
@@ -286,62 +221,32 @@ export function initializeJourney(): () => void {
     },
     { signal },
   );
-  document.addEventListener(
-    'click',
-    event => {
-      const anchor = (event.target as Element).closest<HTMLAnchorElement>('a[href]');
-      if (!anchor || !active) return;
-      const url = new URL(anchor.href, location.href);
-      if (url.origin === location.origin && url.pathname === '/' && url.hash && url.hash !== '#exploration') {
-        event.preventDefault();
-        normal(url.hash);
-        history.replaceState(null, '', url.hash);
-      }
-    },
-    { signal },
-  );
-  window.addEventListener(
-    'hashchange',
-    () => {
-      if (active && location.hash && location.hash !== '#exploration') normal(location.hash);
-    },
-    { signal },
-  );
   const resizeObserver = new ResizeObserver(() => {
-    if (active) resize();
+    resize();
   });
   resizeObserver.observe(map);
   reduced.addEventListener(
     'change',
     () => {
-      if (active && reduced.matches) arrive();
+      if (reduced.matches) arrive();
     },
     { signal },
   );
   document.addEventListener(
     'visibilitychange',
     () => {
-      if (active && document.hidden) arrive();
+      if (document.hidden) arrive();
     },
     { signal },
   );
   window.addEventListener('pagehide', stopAnimation, { signal });
-  launch.hidden = false;
-  let saved: string | null = null;
-  try {
-    saved = sessionStorage.getItem('portfolio-mode');
-  } catch {
-    /* Use the opening choice without persistent storage. */
-  }
-  if (location.hash) {
-    mode('normal');
-  } else if (saved === 'interactive') start();
-  else if (!saved) intro.showModal();
+  document.querySelector<HTMLElement>('[data-journey-fallback]')?.setAttribute('hidden', '');
+  adventure.hidden = false;
+  resize();
   return () => {
     controller.abort();
     resizeObserver.disconnect();
     stopAnimation();
     if (panel.open) panel.close();
-    if (intro.open) intro.close();
   };
 }

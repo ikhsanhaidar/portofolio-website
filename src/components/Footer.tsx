@@ -11,14 +11,8 @@ export default function Footer() {
         <p>{p.footer.note}</p>
       </div>
       <div className="footer-links">
-        <a href={p.contact.github}>
-          <Icon name="github" size={16} />
-          {p.labels.github}
-        </a>
-        <a href={p.contact.medium}>
-          <Icon name="book" size={16} />
-          {p.labels.medium}
-        </a>
+        <a href={p.contact.github}>{p.labels.github}</a>
+        <a href={p.contact.medium}>{p.labels.medium}</a>
         <a href="#top">
           {p.labels.backTop}
           <Icon name="up" size={15} />
