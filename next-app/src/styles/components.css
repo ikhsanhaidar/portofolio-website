@@ -16,3 +16,12 @@
 .ambient-toggle[aria-pressed='true'] [data-play-icon] { display: initial; }
 .ambient-toggle[hidden], .ambient-scene [hidden] { display: none !important; }
 @media (max-width: 600px) { .ambient-toggle { bottom: .75rem; right: .75rem; min-height: 44px; } }
+
+/* PixelCharacter */
+.pixel-character { display: block; width: 60px; height: 80px; filter: drop-shadow(0 5px 12px #0008); }
+.pixel-character svg { width: 100%; height: 100%; }
+.pixel-large { width: 108px; height: 144px; }
+[data-walking='true'] .pixel-leg-left { animation: walk .22s steps(2) infinite alternate; }
+[data-walking='true'] .pixel-leg-right { animation: walk .22s steps(2) infinite alternate-reverse; }
+@keyframes walk { to { transform: translateY(-2px); } }
+@media (prefers-reduced-motion: reduce) { .pixel-leg-left, .pixel-leg-right { animation: none !important; } }

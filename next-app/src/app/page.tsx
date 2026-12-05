@@ -9,6 +9,7 @@ import SectionHeading from '../components/SectionHeading';
 import ProjectArt from '../components/ProjectArt';
 import OrganizationLogo from '../components/OrganizationLogo';
 import CredentialCard from '../components/CredentialCard';
+import AdventurePortfolio from '../components/journey/AdventurePortfolio';
 
 function Hero() {
   const portrait = publicAsset(p.profile.portrait.src);
@@ -109,6 +110,7 @@ function Contact() {
 
 export default function Home() {
   return <>
+    <AdventurePortfolio />
     <Hero />
     <Work />
     <About />
