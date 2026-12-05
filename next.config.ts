@@ -5,8 +5,6 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   devIndicators: false,
-  // Selama hidup berdampingan dengan Astro, ada dua lockfile; tetapkan root ke folder ini.
-  turbopack: { root: process.cwd() },
 };
 
 export default nextConfig;

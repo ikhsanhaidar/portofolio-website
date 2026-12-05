@@ -1,8 +1,0 @@
-node_modules/
-.next/
-out/
-# Dibuat ulang dari ../public oleh scripts/sync-public.mjs (hindari duplikasi biner di git).
-public/
-next-env.d.ts
-*.tsbuildinfo
-artifacts/
