@@ -77,24 +77,22 @@ CV dipublikasikan tanpa perubahan isi; PDF akan tetap memuat kontak yang sudah a
 
 Tanpa `SITE_URL`, HTML memiliki `noindex, nofollow`, robots melarang pengindeksan, dan tidak ada canonical, sitemap, atau URL absolut Open Graph. Dengan nilai yang valid, build menghasilkan canonical, social-image URL, JSON-LD WebSite, robots, dan `sitemap.xml`. Domain localhost, contoh, IP, path tambahan, query, atau fragmen ditolak. Halaman 404 tetap noindex dan tidak masuk sitemap.
 
-Untuk deployment preview branch Cloudflare, biarkan `SITE_URL` **kosong pada environment Preview**; isi hanya environment Production. Jangan memasukkan URL preview atau domain tebakan ke data publik. Setelah alamat akhir tersedia, rebuild agar metadata aktif.
+Untuk deployment preview Vercel, biarkan `SITE_URL` **kosong pada environment Preview**; isi hanya environment Production. Jangan memasukkan URL preview atau domain tebakan ke data publik. Setelah alamat akhir tersedia, redeploy agar metadata aktif.
 
-## Hosting gratis: Cloudflare Pages
+## Hosting gratis: Vercel
 
-> Jika repository terhubung ke **Cloudflare Workers Builds** (bukan Pages), `wrangler.jsonc` menyajikan `out/` sebagai aset statis. Atur build command `npm run build` dan deploy command `npx wrangler deploy`; nama Worker di `wrangler.jsonc` harus sama dengan nama Worker di dashboard.
-
-Situs ini adalah ekspor statis Next.js (`out/`), jadi Cloudflare Pages cukup menyajikan file statis; tidak diperlukan adapter Cloudflare, OpenNext, atau Workers. Panduan Pages untuk framework statis berlaku. Label dashboard dan batas layanan dapat berubah; periksa dokumentasi Cloudflare saat menerbitkan.
+Situs ini adalah ekspor statis Next.js (`output: 'export'` → `out/`). Vercel mendeteksi Next.js dan menyajikan hasil ekspor statis tanpa adapter atau fungsi server. `vercel.json` menetapkan framework `nextjs` dan build command `npm run build`, sehingga `prepare-assets` dan `postbuild` (hapus sitemap bila `SITE_URL` kosong) tetap berjalan. Label dashboard dan batas layanan dapat berubah; periksa dokumentasi Vercel saat menerbitkan.
 
 Langkah berikut dikerjakan sendiri oleh pemilik akun ketika siap menerbitkan:
 
-1. Buat repository GitHub/GitLab dan unggah source beserta lockfile. Jangan sertakan `inputs`, `.env`, `node_modules`, atau `artifacts`. Tidak perlu mengunggah `out` atau `.next` untuk Git integration.
-2. Login ke Cloudflare; buka **Workers & Pages → Create application → Pages → Import an existing Git repository**. Hubungkan akun dan pilih repository. Label dashboard dapat berubah.
-3. Pilih branch produksi, misalnya `main`. Gunakan build command **`npm run build`** dan build output directory **`out`**. Root directory adalah root repository.
-4. Pakai build image v3 dan set **`NODE_VERSION=24.21.0`** sesuai versi lokal. `.node-version` juga tersedia. Jangan set `NODE_ENV=production` jika menyebabkan devDependencies untuk build diabaikan. [Konfigurasi build image](https://developers.cloudflare.com/pages/configuration/build-image/)
-5. Tentukan nama proyek. Cloudflare menetapkan alamat berdasarkan nama proyek dengan akhiran **`.pages.dev`**. Setelah alamat produksi benar-benar diketahui, isi `SITE_URL` pada environment **Production**, lalu lakukan deploy/rebuild. Jika deployment pertama dilakukan dengan nilai kosong, situs berfungsi tetapi belum diindeks.
-6. Setelah **Save and Deploy**, periksa homepage, salah satu `/projects/.../`, URL yang tidak ada (404), menu mobile, email, dan CV jika tersedia. Push berikutnya ke branch produksi memicu build otomatis. Autentikasi dan koneksi akun harus Anda lakukan sendiri.
+1. Pastikan source beserta lockfile sudah ada di GitHub. Jangan sertakan `inputs`, `.env`, `node_modules`, `artifacts`, `out`, atau `.next`.
+2. Login ke Vercel dengan GitHub; pilih **Add New → Project → Import** repository ini. Hubungkan akun sendiri.
+3. Framework Preset **Next.js**, Root Directory root repository. Build command sudah diatur `vercel.json`; biarkan Output Directory default.
+4. Versi Node diambil dari `engines` di `package.json` (24.x). Jika dashboard menampilkan pilihan **Node.js Version**, pilih 24.x. Jangan set `NODE_ENV=production` jika menyebabkan devDependencies untuk build diabaikan.
+5. Deploy pertama boleh tanpa `SITE_URL`: situs berfungsi tetapi belum diindeks. Setelah alamat produksi pasti (mis. `https://<nama-proyek>.vercel.app` atau domain sendiri), buka **Settings → Environment Variables**, tambah `SITE_URL` dengan centang **Production** saja, lalu **Redeploy**.
+6. Periksa homepage, salah satu `/projects/.../`, URL yang tidak ada (404), menu mobile, email, dan CV jika tersedia. Push berikutnya ke branch produksi memicu deploy otomatis; branch lain mendapat preview deployment.
 
-Paket Pages Free saat pemeriksaan menyediakan 500 build/bulan, satu build sekaligus, hingga 20.000 file, serta batas 25 MiB per file. Batasi ukuran PDF di bawah batas tersebut. Tidak memerlukan pembelian domain untuk menggunakan subdomain Pages. Ketentuan layanan dapat berubah. [Batas resmi Pages](https://developers.cloudflare.com/pages/platform/limits/)
+Paket Hobby gratis ditujukan untuk penggunaan pribadi non-komersial, cocok untuk portfolio. Subdomain `.vercel.app` gratis; domain sendiri dapat ditambahkan di **Settings → Domains**. Ketentuan layanan dapat berubah. [Batas resmi Vercel](https://vercel.com/docs/limits)
 
 `out` juga dapat dipakai di host statis lain yang mendukung folder `index.html` dan `404.html`. Jangan menambahkan rewrite semua URL ke homepage: rute detail sudah memiliki HTML sendiri dan URL tidak dikenal harus tetap 404.
 

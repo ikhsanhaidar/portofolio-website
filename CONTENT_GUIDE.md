@@ -70,7 +70,7 @@ Semua metadata tetap berada dalam `src/data/portfolio.ts`:
 3. Tambahkan referensi `certificateFiles.namaBukti` ke array `evidence` dalam kelompok `credentials` yang tepat. Jangan menghubungkan bukti berbeda program hanya karena penerbitnya mirip.
 4. PDF: pada Windows jalankan `powershell -ExecutionPolicy Bypass -File scripts/render-certificate-previews.ps1` dari root proyek untuk membuat PNG halaman pertama di `artifacts/certificate-previews/`. Skrip memakai API PDF bawaan Windows. Pada sistem lain, ekspor halaman pertama secara lokal ke lokasi/nama yang sama. Atur `previewRotation` bila sumber PDF menyimpan halaman terputar (tujuh sertifikat IBM saat ini memakai 90 derajat).
 5. Jalankan `npm run assets`. Dokumen asli disalin tanpa modifikasi ke `public/documents/certificates/`; preview WebP dibuat dalam `public/images/certificates/`. Gambar JPG/PNG tidak memerlukan render PDF terlebih dahulu.
-6. Commit **salinan publik** dan file konten. Thumbnail yang sudah ada tetap dipakai pada build hosting tanpa folder certificate/artifacts, sehingga tidak memerlukan renderer PDF atau PowerShell di Cloudflare.
+6. Commit **salinan publik** dan file konten. Thumbnail yang sudah ada tetap dipakai pada build hosting tanpa folder certificate/artifacts, sehingga tidak memerlukan renderer PDF atau PowerShell di Vercel.
 
 File asli yang hilang menyebabkan tautan bukti disembunyikan; thumbnail yang hilang digantikan ikon badge. `verificationUrl` tetap dapat diisi URL resmi jika tersedia. Field `image` mendukung bukti gambar tunggal untuk entri lama; untuk bukti baru, gunakan array `evidence`.
 
@@ -104,9 +104,9 @@ Tautan profil sudah tersedia di `contact.medium`. Untuk artikel tertentu, edit `
 
 ## Mengatur URL situs
 
-Salin `.env.example` menjadi `.env` untuk lokal, atau isi environment variable `SITE_URL` pada hosting. Gunakan origin HTTPS produksi nyata yang sudah ditetapkan, tanpa subpath, query, atau fragmen. Di Cloudflare Pages, isi hanya environment Production; biarkan Preview kosong. Build ulang setelah mengubahnya.
+Salin `.env.example` menjadi `.env` untuk lokal, atau isi environment variable `SITE_URL` pada hosting. Gunakan origin HTTPS produksi nyata yang sudah ditetapkan, tanpa subpath, query, atau fragmen. Di Vercel, centang hanya environment Production; biarkan Preview kosong. Build ulang setelah mengubahnya.
 
-Tanpa URL: halaman tetap berfungsi, tidak ada canonical/sitemap/URL Open Graph absolut, dan indexing dimatikan. Dengan URL: metadata dan sitemap dibuat otomatis. Jangan mengisi domain contoh hanya agar sitemap muncul. README menjelaskan penetapan alamat `.pages.dev` dan langkah deployment mandiri.
+Tanpa URL: halaman tetap berfungsi, tidak ada canonical/sitemap/URL Open Graph absolut, dan indexing dimatikan. Dengan URL: metadata dan sitemap dibuat otomatis. Jangan mengisi domain contoh hanya agar sitemap muncul. README menjelaskan penetapan alamat `.vercel.app` dan langkah deployment mandiri.
 
 ## Checklist informasi yang masih perlu disuplai
 
@@ -118,7 +118,7 @@ Tanpa URL: halaman tetap berfungsi, tidak ada canonical/sitemap/URL Open Graph a
 - [x] 28 berkas bukti sudah ditambahkan, termasuk museum/BEM dan public speaking.
 - [x] Entri PIJAK dihapus sesuai permintaan pemilik.
 - [ ] URL publik artikel Medium.
-- [ ] Alamat `.pages.dev` produksi untuk `SITE_URL`.
+- [ ] Alamat `.vercel.app` (atau domain sendiri) produksi untuk `SITE_URL`.
 
 Tidak satu pun item kosong ini menghalangi build. Semuanya memiliki fallback, nilai null, atau kontrol visibilitas yang sesuai.
 
