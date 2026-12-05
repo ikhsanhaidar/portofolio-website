@@ -728,9 +728,9 @@ export const portfolio = {
     opportunityArea: 'Bekasi, Jakarta, and surrounding areas, Indonesia',
     portrait: {
       src: '/images/portrait.webp',
-      alt: 'Mohamad Ikhsan Haidar wearing a dark suit and white shirt against a warm neutral wall.',
-      width: 828,
-      height: 1600,
+      alt: 'Mohamad Ikhsan Haidar smiling in a brown shirt and beige trousers on a garden lawn.',
+      width: 960,
+      height: 1280,
     } satisfies Asset,
     cv: '/documents/mohamad-ikhsan-haidar-cv.pdf',
     portraitNote: 'Curious by nature. An engineer in the making.',

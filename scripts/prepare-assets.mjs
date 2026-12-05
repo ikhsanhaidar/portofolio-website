@@ -12,6 +12,7 @@ await mkdir('public/documents', { recursive: true });
 await mkdir('public/licenses', { recursive: true });
 
 const portrait = [
+  'inputs/portrait.webp',
   'inputs/portrait.jpg',
   'inputs/portrait.png',
   'inputs/WhatsApp Image 2025-09-25 at 13.24.04_9772e9ee.jpg',
@@ -21,7 +22,7 @@ if (portrait) {
   await sharp(portrait)
     .rotate()
     .resize({ width: 960, withoutEnlargement: true })
-    .webp({ quality: 85 })
+    .webp({ quality: 75, effort: 6 })
     .toFile(`public${portfolio.profile.portrait.src}`);
   console.log('Portrait optimized; original preserved in inputs/.');
 }
