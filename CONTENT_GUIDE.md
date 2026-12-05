@@ -106,7 +106,7 @@ Tautan profil sudah tersedia di `contact.medium`. Untuk artikel tertentu, edit `
 
 Salin `.env.example` menjadi `.env` untuk lokal, atau isi environment variable `SITE_URL` pada hosting. Gunakan origin HTTPS produksi nyata yang sudah ditetapkan, tanpa subpath, query, atau fragmen. Di Vercel, centang hanya environment Production; biarkan Preview kosong. Build ulang setelah mengubahnya.
 
-Tanpa URL: halaman tetap berfungsi, tidak ada canonical/sitemap/URL Open Graph absolut, dan indexing dimatikan. Dengan URL: metadata dan sitemap dibuat otomatis. Jangan mengisi domain contoh hanya agar sitemap muncul. README menjelaskan penetapan alamat `.vercel.app` dan langkah deployment mandiri.
+Tanpa URL: halaman tetap berfungsi, tidak ada canonical/sitemap/URL Open Graph absolut, dan indexing dimatikan. Dengan URL: metadata dan sitemap dibuat otomatis. Jangan mengisi domain contoh hanya agar sitemap muncul. Alamat produksi saat ini: `https://www.ikhsanhaidar.my.id`. README menjelaskan konfigurasi domain dan langkah deployment Vercel.
 
 ## Checklist informasi yang masih perlu disuplai
 
@@ -118,7 +118,7 @@ Tanpa URL: halaman tetap berfungsi, tidak ada canonical/sitemap/URL Open Graph a
 - [x] 28 berkas bukti sudah ditambahkan, termasuk museum/BEM dan public speaking.
 - [x] Entri PIJAK dihapus sesuai permintaan pemilik.
 - [ ] URL publik artikel Medium.
-- [ ] Alamat `.vercel.app` (atau domain sendiri) produksi untuk `SITE_URL`.
+- [x] Alamat produksi `https://www.ikhsanhaidar.my.id` untuk `SITE_URL` (domain sendiri di Vercel).
 
 Tidak satu pun item kosong ini menghalangi build. Semuanya memiliki fallback, nilai null, atau kontrol visibilitas yang sesuai.
 

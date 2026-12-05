@@ -2,7 +2,7 @@
 
 Portfolio statis dengan Next.js (App Router, static export), React, TypeScript, dan CSS. Situs ini dimigrasikan dari Astro pada Desember 2026 dengan tampilan dan perilaku yang sama; lihat `docs/superpowers/specs/2026-12-05-nextjs-migration-design.md`. Tema gelap memakai aksen hijau, ikon SVG lokal, serta latar jaringan partikel yang merespons cursor. Homepage memuat tiga proyek unggulan, tiga proyek tambahan, profil, pengalaman, pendidikan, bukti kredensial belajar, jurnal, Medium, dan kontak. Lima proyek memiliki halaman detail tersendiri; MLOps hanya menampilkan ringkasan yang sudah didukung informasi. Tersedia halaman 404 nyata.
 
-**Status: implementasi lokal, belum dipublikasikan.** Tidak ada repository remote yang dibuat, push, atau deployment yang dilakukan.
+**Status: live di [https://www.ikhsanhaidar.my.id/](https://www.ikhsanhaidar.my.id/)**, di-deploy dengan Vercel dari repository GitHub `ikhsanhaidar/portofolio-website` (branch `main`).
 
 ## Menjalankan lokal
 
@@ -80,6 +80,16 @@ CV dipublikasikan tanpa perubahan isi; PDF akan tetap memuat kontak yang sudah a
 Tanpa `SITE_URL`, HTML memiliki `noindex, nofollow`, robots melarang pengindeksan, dan tidak ada canonical, sitemap, atau URL absolut Open Graph. Dengan nilai yang valid, build menghasilkan canonical, social-image URL, JSON-LD WebSite, robots, dan `sitemap.xml`. Domain localhost, contoh, IP, path tambahan, query, atau fragmen ditolak. Halaman 404 tetap noindex dan tidak masuk sitemap.
 
 Untuk deployment preview Vercel, biarkan `SITE_URL` **kosong pada environment Preview**; isi hanya environment Production. Jangan memasukkan URL preview atau domain tebakan ke data publik. Setelah alamat akhir tersedia, redeploy agar metadata aktif.
+
+Konfigurasi produksi saat ini:
+
+| Domain | Peran |
+| --- | --- |
+| `www.ikhsanhaidar.my.id` | Domain utama Production; nilai `SITE_URL` (`https://www.ikhsanhaidar.my.id`, hanya environment Production) |
+| `ikhsanhaidar.my.id` | Redirect 308 ke `www` |
+| `portofolio-website-silk-xi.vercel.app` | Alamat bawaan Vercel untuk deployment yang sama; canonical menunjuk ke `www` |
+
+Sitemap: `https://www.ikhsanhaidar.my.id/sitemap.xml`.
 
 ## Hosting gratis: Vercel
 
