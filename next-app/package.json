@@ -1,0 +1,33 @@
+{
+  "name": "ikhsan-haidar-portfolio-next",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.21.0 <25",
+    "npm": ">=11"
+  },
+  "scripts": {
+    "predev": "node scripts/sync-public.mjs",
+    "dev": "next dev -H 127.0.0.1",
+    "prebuild": "node scripts/sync-public.mjs",
+    "build": "next build",
+    "preview": "serve out -l 4321",
+    "check": "tsc --noEmit",
+    "test": "node --test \"src/**/*.test.*\""
+  },
+  "dependencies": {
+    "@fontsource/dm-sans": "5.3.0",
+    "@fontsource/instrument-serif": "5.3.0",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "serve": "14.2.8",
+    "typescript": "6.0.3"
+  }
+}
