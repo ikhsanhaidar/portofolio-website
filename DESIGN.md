@@ -1,139 +1,112 @@
 # DESIGN.md — Portfolio Mohamad Ikhsan Haidar
 
-Acuan tampilan untuk pemilik dan agen AI yang mengubah UI. Format sembilan bagian mengikuti struktur DESIGN.md (`VoltAgent/awesome-design-md`). Keputusan desain mengikuti skill **ui-ux-pro-max** (`ui-ux-pro-max:design`): tipe produk _Portfolio/Personal_, gaya **Minimalism & Swiss Style** varian gelap, pola halaman _Portfolio Grid_ (Hero → Proyek → About → Kontak, latar netral, aksen minimal).
-
-Redesign dikerjakan dalam enam tahap dan semuanya sudah diterapkan; perubahan baru harus mengikuti dokumen ini.
-
-| Tahap | Isi | Status |
-| --- | --- | --- |
-| 1 | Fondasi: token warna, font Inter, dokumen ini | Selesai |
-| 2 | Header sticky, hero, spotlight cursor, navigasi aktif, Journey pindah ke `/journey` | Selesai |
-| 3 | Judul seksi, proyek unggulan, daftar ringkas, halaman detail proyek | Selesai |
-| 4 | About dan Experience, karakter piksel berjalan di timeline saat scroll | Selesai |
-| 5 | Pendidikan, kredensial, riset | Selesai |
-| 6 | Kontak, footer, gaya halaman `/journey`, gambar pratinjau sosial | Selesai |
+Acuan tampilan untuk pemilik dan agen AI yang mengubah UI. Format sembilan bagian mengikuti struktur DESIGN.md (`VoltAgent/awesome-design-md`). Sistem ini adalah redesain bergaya portofolio minimalis monokrom (spec: `docs/superpowers/specs/2026-12-05-danu-style-redesign-design.md`). Angka geometri dan waktu diukur dari situs acuan dan disimpan di `artifacts/reference/measurements.json`; nilai yang dipakai kode ada di `src/styles/global.css`.
 
 ## 1. Tema visual dan suasana
 
-- Gelap, netral, presisi: latar hampir hitam zinc, teks putih, grid tegas, banyak ruang kosong. Kesan yang dituju: insinyur AI yang serius dan rapi, bukan studio yang mencolok.
-- Karya dan bukti (proyek, sertifikat, publikasi) lebih penting daripada dekorasi. Gambar proyek boleh berwarna; antarmuka di sekitarnya monokrom.
-- Foto asli pemilik di hero. Tidak ada ilustrasi atau foto manusia hasil generasi.
-- Interaksi halus saja: transisi 150–250ms, reveal saat scroll 300–400ms dengan geser 12px, semuanya mati di `prefers-reduced-motion`.
-- Mode Journey (permainan piksel) tetap ada sebagai pengalaman opsional di `/journey/`. Palet game-nya turunan palet situs: permukaan zinc dan sorotan biru (`--journey-accent`).
+- Putih dan hitam saja, tipografi besar, banyak ruang kosong. Nama hero raksasa ("Ikhsan / Haidar") adalah elemen visual utama; gambar proyek adalah satu-satunya warna di halaman.
+- Mode terang bawaan; mode gelap membalik `--bg` dan `--ink`. Pilihan disimpan di `localStorage` (`theme`).
+- Gerak: intro loader tiga panel, teks naik dari topeng, transisi halaman panel penuh, parallax gambar, scroll halus Lenis. Semua mati di `prefers-reduced-motion` dan saat JS tidak jalan.
+- Foto asli pemilik di `/about/`. Tidak ada ilustrasi atau foto manusia hasil generasi.
 
 ## 2. Palet warna dan peran
 
-| Token | Nilai | Peran | Kontras di `--paper` |
-| --- | --- | --- | --- |
-| `--paper` | `#09090b` | Latar halaman | — |
-| `--band` | `#0e0e10` | Latar seksi yang dibedakan (About, Research) | — |
-| `--surface` | `#151518` | Kartu, panel, tag | — |
-| `--surface-2` | `#1f1f23` | Hover dan elemen terangkat (badge, hitungan) | — |
-| `--line` | `#27272a` | Border kartu dan pemisah | dekoratif |
-| `--line-strong` | `#3f3f46` | Border yang perlu lebih terlihat | dekoratif |
-| `--line-control` | `#71717a` | Border yang menjadi penanda kontrol (tombol Contact, panah proyek, Back to portfolio) | 4.1:1 |
-| `--ink` | `#fafafa` | Judul dan teks utama | 19.1:1 |
-| `--ink-soft` | `#d4d4d8` | Paragraf penekanan, ikon | 13.5:1 |
-| `--muted` | `#a1a1aa` | Teks sekunder, metadata, eyebrow | 7.8:1 |
-| `--accent` | `#2563eb` | Latar tombol utama, seleksi | putih di atasnya 5.2:1 |
-| `--accent-hover` | `#1d4ed8` | Hover tombol utama | putih di atasnya 6.7:1 |
-| `--accent-text` | `#60a5fa` | Tautan saat hover, kata sorotan hero, cincin fokus | 7.8:1 |
-| `--on-accent` | `#ffffff` | Teks di atas `--accent` | — |
-| `--success` | `#22c55e` | Hanya titik status "Open to opportunities" | 8.7:1 |
-| `--image-backdrop` | `#f4f4f5` | Latar terang logo organisasi dan thumbnail sertifikat | — |
+| Token              | Terang             | Gelap                    | Peran                                                   |
+| ------------------ | ------------------ | ------------------------ | ------------------------------------------------------- |
+| `--bg`             | `#ffffff`          | `#010101`                | Latar halaman                                           |
+| `--ink`            | `#010101`          | `#ffffff`                | Teks utama, panel loader/transisi, seleksi              |
+| `--muted`          | `#6b6b6b`          | `#9a9a9a`                | Label sekunder, metadata, "GRID / LIST" tidak aktif     |
+| `--line`           | `rgb(1 1 1 / 12%)` | `rgb(255 255 255 / 16%)` | Pemisah dekoratif                                       |
+| `--image-backdrop` | `#f4f4f5`          | `#f4f4f5`                | Latar kotak gambar/logo/sertifikat (sama di kedua tema) |
+| `--surface-2`      | `#1f1f23`          | `#2a2a2f`                | Latar logo putih dan elemen terangkat                   |
 
-- Satu aksen: biru. Tidak ada warna kategori (ungu, emas, hijau) di antarmuka; ikon dan label kategori memakai `--muted` atau `--ink-soft`.
-- Semua warna di `global.css` dan `components.css` lewat token; tidak ada hex mentah di aturan komponen. `journey.css` memakai hex turunan zinc/biru untuk kedalaman dunia game; jangan menambah warna di luar dua keluarga itu.
-- Teks wajib ≥ 4.5:1 terhadap latarnya. Border yang menandai kontrol memakai `--line-control` (≥ 3:1); saat hover berubah `--accent-text`.
+- Tidak ada aksen warna dan tidak ada warna kategori. Header memakai `#ffffff` dengan `mix-blend-mode: difference` sehingga selalu berlawanan dengan latar.
+- **Aturan kontras:** teks wajib ≥ 4.5:1 terhadap latarnya, diperiksa axe di `npm run smoke` (terang di semua halaman, gelap di `/` dan `/about/`). Abu-abu pada situs acuan lebih terang dan tidak lolos 4.5:1, jadi `--muted` sengaja lebih gelap (`#6b6b6b` di putih, `#9a9a9a` di hitam). Jangan menerangkan `--muted` agar mirip acuan.
+- Semua warna lewat token; tidak ada hex mentah baru di komponen. Pengecualian: `#ffffff` header dan label `(view)` (dasar `mix-blend-mode: difference`) serta ink tetap `#010101` pada `.project-frame`, karena bingkai itu selalu berlatar `--image-backdrop` terang di kedua tema.
 
 ## 3. Aturan tipografi
 
-- Satu keluarga: **Inter Variable** (lokal via `@fontsource-variable/inter`), lewat `--sans`.
-- Body 16px, line-height 1.65. Tidak ada teks di bawah 12px.
+- Satu keluarga: **Inter Variable** (lokal, `@fontsource-variable/inter`) lewat `--sans`. Body 16px, line-height 1.4, weight judul 500.
+- Tidak ada teks di bawah 12px. Label (header, footer, GRID/LIST) huruf kapital.
 
-| Token | Ukuran | Pemakaian |
-| --- | --- | --- |
-| `--text-xs` | 12px | Label, tag, metadata (minimum di seluruh situs) |
-| `--text-sm` | 14px | Deskripsi kartu, tautan teks, tombol |
-| `--text-base` | 16px | Paragraf |
-| `--text-lg` | 20px | Judul kartu, lead paragraph |
-| `--text-xl` | 28px | Judul proyek dan subjudul |
-| `--text-2xl` | `clamp(30px, 3.2vw, 45px)` | Judul seksi |
-| `--text-display` | `clamp(40px, 5vw, 68px)` | Judul hero (weight 600, tracking -0.035em) |
+| Token         | Nilai                    | Pemakaian                              |
+| ------------- | ------------------------ | -------------------------------------- |
+| `--text-xs`   | 12px                     | Label kecil                            |
+| `--text-sm`   | 14px                     | Footer, meta                           |
+| `--text-base` | 16px                     | Body, header                           |
+| `--text-lg`   | 18px                     | Paragraf pembuka                       |
+| `--text-xl`   | 24px                     | Judul daftar                           |
+| `--text-hero` | 12vw (19.3vw di ≤ 640px) | Nama hero dan tautan "About" di footer |
 
-- Judul weight 600, tracking negatif sekitar -0.03em hanya untuk `--text-xl` ke atas; label dan body tanpa tracking.
-- Hierarki dari ukuran dan weight, bukan warna.
-- Jangan menambah keluarga font baru.
+- Hero: `line-height` 0.85 (0.9 di ≤ 640px), `letter-spacing` -0.06em. Angka ≤ 640px adalah hasil ukur, bukan angka spec awal.
+- Jangan menambah keluarga font atau ukuran baru tanpa alasan.
 
 ## 4. Gaya komponen
 
-- **Header**: sticky, latar `--paper` solid, border bawah `--line`, tinggi 72px (64px di mobile). Tautan menu `--muted`; tautan seksi yang sedang dibaca memakai `aria-current="location"`, warna `--ink`, dan garis bawah `--accent-text`. "Contact" berbentuk tombol bergaris.
-- **Tombol utama** (`.button-dark`, `.button-light`): latar `--accent`, teks `--on-accent`, hover `--accent-hover`, tinggi 48px, teks `--text-sm`, radius 4px, tanpa efek melompat.
-- **Tautan teks** (`.text-link`): weight 500, garis bawah 1px, hover `--accent-text`, panah diagonal `↗` untuk tautan keluar.
-- **Tag teknologi** (`.tags li`): tanpa latar, border `--line`, radius 4px, teks `--text-xs` `--ink-soft`, ikon `--muted`.
-- **Kartu**: latar `--surface`, border 1px `--line`, radius 12px, tanpa bayangan. Pendidikan, kredensial, dan riset tidak memakai kartu, melainkan baris bergaris (lihat di bawah).
-- **Baris bergaris** (`.degree`, `.training`, `.publication`, `.thesis-card`): kolom meta kiri `.record-meta` (220px, sama dengan timeline) + isi `.record-body` (maks 720px), dipisah garis atas `--line`. Judul `--text-xl` weight 600; paragraf tanpa class berwarna `--muted`. IPK ditulis 40px tabular di antara dua garis; mata kuliah berupa tag.
-- **Kredensial**: baris tiga kolom (logo 90 × 54px, judul + penerbit + tanggal, ringkasan + "View evidence"). Galeri bukti terbuka di kolom kanan sebagai grid thumbnail `auto-fill` 168px. Kredensial tanpa logo memakai ikon di kotak `--surface` berukuran sama.
-- **Logo organisasi**: kotak `--image-backdrop` 90 × 54px, radius 4px (`.logo-dark` memakai `--surface-2`).
-- **Eyebrow seksi**: nomor (`01`–`06`, `--ink`) + garis 24px `--line-strong` + label `--muted`; tanpa ikon kotak. Judul seksi `--text-2xl`, weight 600, tracking -0.03em.
-- **Proyek unggulan**: grid gambar 7/12 + teks 5/12, tidak bergantian; gambar rasio 2:1, `object-position: center top`, zoom 1.02 saat hover (hanya tanpa reduced motion). Kategori diawali nomor urut.
-- **Daftar proyek ringkas**: baris tabel (kategori, judul, ringkasan, tombol panah 44px) dipisah garis `--line`; di ≤ 768px bertumpuk dengan panah di kanan.
-- **Halaman detail proyek**: judul `clamp(36px, 4.4vw, 60px)`; sidebar teknologi sticky; metrik angka 40px tabular; tautan proyek berikutnya berubah `--accent-text` saat hover.
-- **About**: grid 7/12 (cerita) + 5/12 (fokus teknis). Paragraf pertama `--text-lg` `--ink`, sisanya `--muted`. Fokus teknis berupa daftar bernomor `01`–`03` dipisah garis `--line`; bahasa di bawah cerita, tanpa ikon.
-- **Timeline pengalaman**: kolom tanggal 220px, garis vertikal 1px `--line` di tengah jarak kolom, titik 9px per entri. Titik entri yang sedang di tengah layar (`data-active`) menyala `--accent-text`.
-- **Karakter timeline** (`TimelineWalker.tsx`): karakter piksel 30 × 40px menempel (sticky) di tengah layar sepanjang garis; kaki bergerak hanya saat halaman di-scroll (`data-walking`) dan diam di `prefers-reduced-motion`.
-- **Kontak**: grid 7/12 + 5/12. Judul `--text-display`, paragraf `--text-lg` `--ink-soft`, tombol email utama + tautan teks LinkedIn, alamat email `--muted`. Ketersediaan berupa baris bergaris dengan titik `--success`.
-- **Footer**: nama + catatan di kiri, tautan teks `--muted` (GitHub, Medium, Back to top) di kanan, baris hak cipta di bawah garis `--line`.
-- **Gambar pratinjau sosial** (`scripts/prepare-assets.mjs`): latar `--paper`, garis `--line`, judul putih dengan baris terakhir `--accent-text`, logo MiH dalam kotak bergaris.
-- **Logo MiH**: monogram milik pemilik (sumber asli `inputs/logo-mih-original.png`, tidak ikut deploy), digambar ulang sebagai vektor di `src/lib/brand-mark.ts`, satu-satunya sumber bentuknya. Huruf `--ink` (`currentColor`), titik i `--accent-text`; hijau limau versi asli diganti biru agar tetap satu aksen. Header memakai `BrandMark` setinggi 22px di samping nama; `prepare-assets.mjs` membuat `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, dan logo di gambar pratinjau sosial dari data yang sama. Jangan mengubah sudut 30° atau proporsinya.
-- Ikon: hanya dari `src/components/Icon.tsx` (`IconName`), garis tipis, tanpa emoji. Logo hanya dari `organizationLogos` (`LogoName`).
+- **Header** (`Header.tsx`): fixed, tinggi `--header-h` (36.8px; 34.2px ≤ 1024; 31.6px ≤ 640), dua kolom: merek di kiri (logo MiH + "PORTFOLIO"), INDEX di awal kolom kanan, ABOUT di ujung kanan. Saat hover/fokus atau setelah scroll, "PORTFOLIO" naik dan nama masuk dari bawah (`data-swap`, 0.6s). Tautan aktif bergaris bawah (`aria-current="page"`). Tanpa menu hamburger.
+- **Footer** (`Footer.tsx`): tautan besar "About →" (ukuran hero) di kolom kanan kecuali di `/about/`; garis bawah tumbuh 0.5s saat hover. Baris bawah: "CONNECT" + daftar tautan dipisah koma di kiri; ©tahun dan tombol tema (`data-theme-toggle`, label tetap "Dark mode", status lewat `aria-pressed`) di kanan.
+- **Beranda** (`home.css`, `WorkIndex.tsx`): hero dua kolom (nama, lalu bio + "©26"), toggle GRID / LIST (`data-view-toggle`, pilihan di `localStorage` `work-view`), daftar proyek bernomor `(01)`. Mode grid: baris dengan meta di kiri dan gambar di kanan; mode list: judul dan kategori satu baris. Kartu bertanda `data-cursor="view"` memunculkan kursor "(view)".
+- **About** (`about.css`): dua kolom. Kiri: potret ~200×250, ajakan kontak di bawah. Kanan: bio, lalu judul muted huruf kapital dengan subgrid dua kolom (keahlian, Credits, Contact), lalu Experience, Education, Credentials, Research dengan gaya judul yang sama. Jangkar: `ABOUT_ANCHORS` di data.
+- **Proyek** (`project.css`): tiga kolom 5fr/4fr/5fr, jarak 48px. Kiri: judul, TYPE dan LINK, ringkasan dan bagian narasi. Tengah: mockup laptop penuh tanpa padding, lalu screenshot halaman penuh (`gallery`) di bingkai `--image-backdrop` berpadding 10%, berjarak 10px. Diagram `ProjectArt` dihapus 2026-12-06. Kanan: sorotan bernomor `(1)`, metrik, teknologi, lalu "NEXT" dan judul proyek berikutnya. ≤ 1024px dua kolom; ≤ 640px satu kolom.
+- **Playground** (`story.css`, `StoryPlayer.tsx`, `/story/`): cerita foto satu layar penuh (100svh), tanpa footer. Baris tengah (top 41%; 45% ≤ 640px): `(01)` di `--pad`, judul kapital di 25.5% (50% ≤ 640px), `NEXT` di kanan (di bawah judul ≤ 640px). Paragraf kanan bawah, lebar maks 26em; kredit foto 12px kiri bawah. Teks selalu putih di atas `#010101` dan foto hitam-putih gelap + scrim 12% (kontras ≥ 4.5:1 di kedua tema). Delapan bab di `story.chapters`; NEXT di bab terakhir kembali ke 01. Tautan masuk: "Playground ↗" di samping potret `/about/`.
+- **Logo MiH**: vektor di `src/lib/brand-mark.ts` (satu-satunya sumber bentuk). Header memakainya apa adanya; `prepare-assets.mjs` membuat `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` (latar `#010101`, monogram `#ffffff`) dan `social-preview.png/svg` (latar `#ffffff`, teks `#010101`, nama dua baris proporsi hero, logo di sudut). Jangan mengubah sudut 30° atau proporsinya.
+- Ikon hanya dari `src/components/Icon.tsx`. Logo organisasi hanya dari `organizationLogos`.
 
-Radius: 4px untuk kontrol, 12px untuk kartu dan dialog, 50% untuk titik. Jangan menambah nilai radius lain.
+### Motion (nilai dari kode)
+
+| Komponen                            | Perilaku                                                                                                                                                                                                                                                                              | Durasi / easing                                                                                            |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `Loader`                            | Teks muncul per huruf, lalu tiga panel keluar (tengah ke kanan, atas ke atas, bawah ke bawah)                                                                                                                                                                                         | huruf 0.3s stagger 0.02 `power3.out/in`; panel 1s `power3.inOut`. Hanya sekali per sesi (`sessionStorage`) |
+| `MaskText`                          | Tiap baris naik dari `yPercent: 100` ke 0                                                                                                                                                                                                                                             | 1s, stagger 0.08, `power3.out`; menunggu intro selesai                                                     |
+| `PageTransition` / `TransitionLink` | Panel `--ink` menutup dari bawah, lalu membuka ke atas di halaman baru (`clip-path`)                                                                                                                                                                                                  | 600ms, `cubic-bezier(0.76, 0, 0.24, 1)` (`EASE_EXPO`)                                                      |
+| `SmoothScroll`                      | Lenis, mati di reduced motion                                                                                                                                                                                                                                                         | `lerp: 0.1`                                                                                                |
+| `ParallaxImage`                     | Gambar 115% di bingkai, `yPercent` -6.5 ke 6.5 mengikuti scroll                                                                                                                                                                                                                       | scrub, `ease: 'none'`                                                                                      |
+| `ViewCursor`                        | Label "(view)" mengikuti pointer                                                                                                                                                                                                                                                      | `quickTo` 0.4s, skala/opasitas 0.35s `power3.out`; tidak tampil di layar sentuh                            |
+| `WorkIndex`                         | Baris naik hanya saat pengunjung beralih ke mode LIST (bukan saat dimuat)                                                                                                                                                                                                             | 0.8s stagger 0.05 `power3.out`                                                                             |
+| `StoryPlayer` (`/story/`)           | Teks bab keluar ke `yPercent: -100`, bab baru naik dari 100; foto berganti lewat shader WebGL1 sendiri (`src/lib/story-gl.ts`: tepi bergelombang menyapu kanan ke kiri, foto melengkung). NEXT / tombol → maju; klik saat transisi diabaikan. Tanpa WebGL: `<img>` crossfade CSS 0.8s | keluar 0.5s `power3.in`; masuk 0.9s stagger 0.06 `power3.out`; shader 1.3s `power2.inOut` mulai di 0.1s    |
+| Header/footer                       | Tukar merek 0.6s; garis bawah footer 0.5s                                                                                                                                                                                                                                             | `--ease-expo`                                                                                              |
 
 ## 5. Prinsip layout
 
-- Lebar konten `--page-width` 1192px; `.container` = `min(1192px, 100% - 112px)`. Jarak vertikal seksi 112px.
-- Urutan beranda: Hero → Selected work → About → Experience → Education & credentials → Research & writing → Contact.
-- Proyek adalah bukti utama dan mendapat ruang terbesar. Bagian lain tidak boleh lebih panjang dari bagian proyek.
-- Kredensial ringkas: daftar baris; gambar sertifikat hanya muncul setelah galeri "View evidence" dibuka. Di ≤ 768px ringkasan pindah ke bawah judul; di ≤ 560px satu kolom dan galeri dua kolom.
-- Latar polos `--paper` dengan spotlight cursor (`Spotlight.tsx`): gradien radial 560px berwarna `--accent` 9% yang mengikuti mouse. Tidak tampil di layar sentuh, pointer kasar, atau reduced motion.
-- Mode Journey ada di halaman terpisah `/journey/`, dibuka dari tautan di bawah hero; beranda tidak memuat markup Journey dan tidak menampilkan dialog pembuka.
+- Grid edge-to-edge: padding samping `--pad` 16px (10px ≤ 640px), jarak kolom `--gutter` 8px (56px ≤ 640px). Tidak ada lebar maksimum container.
+- Halaman: `/` (hero + indeks proyek), `/about/`, `/projects/<slug>/`, `/story/` (Playground), `/404.html`. Seksi lama beranda (journey, research, skills, contact) sudah pindah ke `/about/`. Game piksel `/journey/` dihapus pada 2026-12-06 dan diganti Playground `/story/`.
+- Proyek adalah bukti utama; gambar proyek boleh berwarna.
+- Tanpa JS semua konten terlihat: loader `display: none`, teks mask tidak tersembunyi. `html[data-motion]` baru menyembunyikan teks.
 
 ## 6. Kedalaman dan elevasi
 
-- Kedalaman dari border tipis dan perbedaan kecerahan permukaan (`--paper` → `--surface` → `--surface-2`), bukan bayangan.
-- Bayangan hanya untuk elemen yang mengambang (panel Journey).
-- Tanpa glow, glassmorphism, gradien mencolok, atau bayangan berwarna.
+- Tidak ada bayangan, gradien, glow, atau glassmorphism. Pengecualian: scrim hitam 12% rata di `/story/` untuk kontras teks di atas foto. Pemisah dengan garis tipis `--line` atau ruang kosong.
+- Lapisan fixed: loader (z 10000), panel transisi (9999), header (50). Header memakai blend difference.
 
 ## 7. Do's and don'ts
 
 Do:
 
-- Pakai token warna dan ukuran; tambahkan token di `:root` bila benar-benar perlu nilai baru.
-- Ambil semua teks pengunjung dan label dari `src/data/portfolio.ts`.
-- Pertahankan nama class dan atribut `data-*`; smoke test bergantung padanya.
-- Hormati `prefers-reduced-motion`; fokus keyboard selalu terlihat (`--accent-text`).
-- Pastikan perubahan visual lolos `npm run smoke` (360/768/1440px, axe), `smoke:journey`, dan `smoke:resilience`.
+- Pakai token; ambil teks pengunjung dari `src/data/portfolio.ts` (bahasa Inggris), komentar dan dokumen repo berbahasa Indonesia.
+- Pertahankan class dan atribut `data-*` yang dipakai smoke: `data-theme` (html), `data-js`, `data-motion`, `data-intro-done`, `data-hydrated`, `data-loader`, `data-loader-panel`, `data-page-transition`, `data-busy`, `data-header`, `data-scrolled`, `data-swap`, `data-theme-toggle`, `data-view`, `data-view-toggle`, `data-cursor="view"`, `data-view-cursor`, `data-sticky`, `data-certificate-link`, `data-credential-evidence`, `data-story`, `data-chapter`, `data-active`, `data-gl`.
+- Hormati `prefers-reduced-motion`; fokus keyboard selalu terlihat.
+- **Tidak menyalin:** jangan menyalin kode, CSS, teks, atau gambar danu.is-a.dev. Hanya angka geometri dan waktu terukur yang dipakai; screenshot acuan hanya di `artifacts/`, tidak pernah di `public/` atau `src/`.
 
 Don't:
 
-- Teks di bawah 12px, label huruf kapital semua, atau emoji sebagai ikon.
-- Aksen kedua atau warna kategori di halaman normal.
-- Hex mentah baru, radius baru, atau keluarga font baru.
-- Meniru identitas visual merek atau portofolio lain; referensi hanya untuk teknik.
-- Klaim kemampuan atau metrik yang tidak didukung sumber di `docs/CONTENT_SOURCES.md`.
+- Teks di bawah 12px, aksen atau warna baru, hex mentah baru, keluarga font baru, emoji sebagai ikon.
+- Klaim kemampuan atau metrik yang tidak didukung `docs/CONTENT_SOURCES.md`.
+- Dependensi baru (hanya `gsap` dan `lenis` sebagai tambahan).
 
 ## 8. Perilaku responsif
 
-- Breakpoint: 1100px, 768px (menu jadi tombol), 560px. Jangan menambah breakpoint lain tanpa alasan kuat.
-- ≤ 1100px: kolom tanggal timeline 180px. ≤ 768px: proyek unggulan, About, dan sebagian besar grid menjadi satu kolom; kolom tanggal 140px.
-- ≤ 560px: timeline satu kolom dengan garis dan karakter di tepi kiri (16px); tombol dan aksi melebar penuh.
-- Target sentuh minimum 44px di mobile. Tidak boleh ada overflow horizontal di 360px.
-- Mode Journey: kontrol keyboard, mouse, dan swipe; di ≤ 768px panel mengisi layar dengan margin 10px.
+- Breakpoint: 1024px dan 640px. Jangan menambah lainnya tanpa alasan kuat.
+- ≤ 1024px: tinggi header 34.2px, halaman proyek dua kolom. ≤ 640px: hero 19.3vw / leading 0.9, padding 10px, jarak kolom 56px, proyek satu kolom, header dua kolom (`auto 1fr`).
+- Tidak boleh ada overflow horizontal di 360px; axe 0 pelanggaran di 360/768/1440.
+- Layar sentuh: tanpa kursor "(view)". Reduced motion: tanpa Lenis, loader, mask, dan transisi panel.
 
 ## 9. Panduan prompt untuk agen
 
-- Sebelum mengubah UI, baca file ini dan `src/data/portfolio.ts`. Ubah konten di data, bukan di komponen.
-- Untuk keputusan desain baru, cari dulu di skill ui-ux-pro-max (`--domain ux`, `style`, `typography`) dan sesuaikan dengan bagian 1–6.
-- Gaya global ada di `src/styles/global.css`, Journey di `journey.css`, komponen kecil di `components.css`.
-- Setelah mengubah: `npm run format`, `npm run check`, `npm test`, `npm run build`, lalu `npm run preview` dan ketiga smoke test.
+- Sebelum mengubah UI, baca file ini dan `src/data/portfolio.ts`. Ubah konten di data, bukan di komponen. Untuk Next.js, baca `node_modules/next/dist/docs/` dulu (versi 16.5, ada perubahan API).
+- Skrip init tema ada di `src/lib/theme.ts` (inline, jalan sebelum paint): mengisi `data-theme`, `data-js`, `data-motion`, `data-intro-done`. Bila `data-hydrated` tidak muncul 1.5s setelah load, `data-js` dan `data-motion` dicabut agar konten tetap terlihat.
+- Jebakan GSAP yang sudah pernah terjadi:
+  - `MaskText`: GSAP membaca `translateY(100%)` CSS sebagai `y` piksel. Pakai `gsap.set(inner, { y: 0, yPercent: 100 })` dan buat tween pemutar lewat `self.add(...)` agar tidak ikut ter-revert context lain.
+  - `Loader`: panggil `finish` lewat `onComplete: () => ctx.ignore(finish)`. Tanpa itu context MaskText bersarang ke context Loader dan tween hero terbunuh saat unmount. Loader mengisi `data-intro-done` sebelum mengirim `INTRO_DONE_EVENT`.
+  - Smoke memverifikasi lewat `masksRevealed()` (setiap `.mask-inner` harus mencapai puncak barisnya), bukan sekadar string transform.
+- Gaya: `src/styles/global.css` (token, header, footer, loader), `home.css`, `about.css`, `project.css`, `story.css`, `components.css`.
+- Setelah mengubah: `npm run format`, `npm run check`, `npm test`, `npm run build`, lalu `npm run preview` dan `npm run smoke`, `npm run smoke:resilience`.

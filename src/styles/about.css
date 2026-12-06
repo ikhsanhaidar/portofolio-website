@@ -1,0 +1,242 @@
+/* Halaman About: dua kolom seperti beranda; kolom kiri menempel, kolom kanan berisi isi. */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: var(--gutter);
+}
+.about-side {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 97px 0 140px;
+}
+.about-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.about-portrait {
+  width: 200px;
+  aspect-ratio: 4 / 5;
+  flex: none;
+  background: var(--surface-2);
+}
+.about-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.about-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-base);
+}
+.about-link .arrow {
+  width: 14px;
+  height: 14px;
+}
+.about-link:hover {
+  color: var(--muted);
+}
+.about-playground {
+  line-height: 1.4;
+}
+.about-cta {
+  max-width: 14em;
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.17;
+  letter-spacing: -0.03em;
+}
+.about-main {
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+  padding: 97px 0 40px;
+}
+.about-bio {
+  display: grid;
+  gap: 16px;
+  font-size: var(--text-lg);
+  line-height: 1.3;
+}
+.about-identity {
+  color: var(--muted);
+  font-size: var(--text-base);
+}
+.about-heading {
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: var(--text-base);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+.about-groups {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px var(--gutter);
+}
+.about-group li {
+  line-height: 1.3;
+}
+.about-muted {
+  color: var(--muted);
+}
+.about-rows {
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+.about-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gutter);
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.3;
+}
+.about-row-meta {
+  display: grid;
+  align-content: start;
+}
+.about-row-body {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+.about-row h3 {
+  font-weight: 500;
+  font-size: var(--text-base);
+}
+.about-row-title {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.about-row-title .organization-logo {
+  width: 54px;
+  height: 34px;
+  padding: 4px;
+}
+.about-inline-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+.writing-entry {
+  display: grid;
+  gap: 2px;
+}
+.credits li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 6px;
+}
+.about-availability {
+  margin-top: 12px;
+}
+
+/* Kredensial: CredentialCard sebagai baris teks dua kolom. */
+.credential-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gutter);
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.3;
+}
+.credential-icon {
+  display: none;
+}
+.credential-card h3 {
+  font-size: var(--text-base);
+  font-weight: 500;
+}
+.credential-card-header p,
+.credential-summary {
+  color: var(--muted);
+}
+.credential-body {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.credential-evidence summary {
+  display: flex;
+  gap: 8px;
+  cursor: pointer;
+  list-style: none;
+}
+.credential-evidence summary::-webkit-details-marker {
+  display: none;
+}
+.evidence-count {
+  margin-left: 6px;
+  color: var(--muted);
+}
+.evidence-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.evidence-item {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  font-size: var(--text-sm);
+}
+.evidence-thumbnail {
+  background: var(--image-backdrop);
+  border: 1px solid var(--line);
+}
+.evidence-thumbnail img {
+  width: 100%;
+  height: auto;
+}
+.evidence-title {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+.evidence-title .arrow {
+  width: 12px;
+  height: 12px;
+}
+.evidence-meta,
+.evidence-note {
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+  .about-side {
+    display: contents;
+  }
+  .about-top {
+    padding-top: 60px;
+  }
+  .about-portrait {
+    width: 120px;
+  }
+  .about-main {
+    padding-top: 40px;
+    gap: 56px;
+  }
+  .about-cta {
+    margin: 56px 0 24px;
+    font-size: 28px;
+    order: 3;
+  }
+  .about-row,
+  .credential-card {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}

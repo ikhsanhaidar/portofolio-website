@@ -8,6 +8,7 @@ try {
   await page.screenshot({ path: 'artifacts/hero-desktop.png' });
   await page.locator('#work').scrollIntoViewIfNeeded();
   await page.screenshot({ path: 'artifacts/work-desktop.png' });
+  await page.goto('http://127.0.0.1:4321/about/', { waitUntil: 'networkidle' });
   await page.locator('#credentials').evaluate(el => el.scrollIntoView({ block: 'start' }));
   await page.evaluate(async () => {
     await Promise.all(

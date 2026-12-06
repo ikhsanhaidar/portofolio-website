@@ -18,7 +18,7 @@ export default function CredentialCard({ credential, index }: { credential: Cred
         )}
       </span>
       <div className="credential-card-header">
-        <h4>{credential.title}</h4>
+        <h3>{credential.title}</h3>
         {credential.issuer && <p>{credential.issuer}</p>}
         {credential.date && <p className="credential-date">{credential.date}</p>}
       </div>

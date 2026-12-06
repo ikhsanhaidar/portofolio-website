@@ -5,6 +5,7 @@ import { portfolio } from '../src/data/portfolio.ts';
 import { brandMark, brandMarkSvg } from '../src/lib/brand-mark.ts';
 import './prepare-certificates.mjs';
 import './prepare-project-media.mjs';
+import './prepare-story-media.mjs';
 
 await mkdir('inputs', { recursive: true });
 await mkdir('public/images', { recursive: true });
@@ -36,23 +37,23 @@ await copyFile('node_modules/@fontsource-variable/inter/LICENSE', 'public/licens
 const escape = s =>
   s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c]);
 const p = portfolio.profile;
+// Gambar sosial monokrom: latar #ffffff, teks #010101, nama hero dua baris (weight 500, tracking -0.06em, leading 0.85).
+const heroSize = 190;
+const heroLeading = heroSize * 0.85;
+const markWidth = 96;
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-<rect width="1200" height="630" fill="#09090b"/>
-<path d="M870 0v630M0 535h1200" stroke="#27272a"/>
-<rect x="938" y="170" width="184" height="184" fill="none" stroke="#3f3f46"/>
-<rect x="938" y="170" width="24" height="4" fill="#2563eb"/>
-${brandMarkSvg({ ink: '#fafafa', accent: '#60a5fa', x: 960, y: 262 - (140 * brandMark.height) / brandMark.width / 2, width: 140 })}
-<text x="70" y="90" font-family="Inter,Arial,sans-serif" font-size="22" fill="#a1a1aa">${escape(p.name)}</text>
-<g font-family="Inter,Arial,sans-serif" font-weight="bold" font-size="64" letter-spacing="-2" fill="#fafafa"><text x="70" y="240">${escape(p.headline[0])}</text><text x="70" y="327">${escape(p.headline[1])}</text><text x="70" y="414" fill="#60a5fa">${escape(p.headline[2])}</text></g>
-<text x="70" y="587" font-family="Inter,Arial,sans-serif" font-size="18" fill="#a1a1aa">${escape(p.identity)}</text>
+<rect width="1200" height="630" fill="#ffffff"/>
+${brandMarkSvg({ ink: '#010101', accent: '#010101', x: 1200 - 48 - markWidth, y: 44, width: markWidth })}
+<g font-family="Inter,Arial,sans-serif" font-weight="500" font-size="${heroSize}" letter-spacing="${(-0.06 * heroSize).toFixed(1)}" fill="#010101"><text x="44" y="${(630 - 120 - heroLeading).toFixed(1)}">${escape(p.heroName[0])}</text><text x="44" y="${630 - 120}">${escape(p.heroName[1])}</text></g>
+<text x="48" y="590" font-family="Inter,Arial,sans-serif" font-weight="500" font-size="20" fill="#6b6b6b">${escape(p.identity)}</text>
 </svg>`;
 await sharp(Buffer.from(svg)).png().toFile(`public${portfolio.meta.socialImage}`);
 await writeFile('public/images/social-preview.svg', svg);
-// Favicon dan ikon dari monogram: latar --paper, huruf putih, titik --accent-text.
+// Favicon dan ikon dari monogram: latar #010101, huruf dan titik #ffffff (accent = ink).
 const icon = (size, radius, pad) => {
   const width = size - pad * 2;
   const y = (size - (width * brandMark.height) / brandMark.width) / 2;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><rect width="${size}" height="${size}" rx="${radius}" fill="#09090b"/>${brandMarkSvg({ ink: '#fafafa', accent: '#60a5fa', x: pad, y, width })}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><rect width="${size}" height="${size}" rx="${radius}" fill="#010101"/>${brandMarkSvg({ ink: '#ffffff', accent: '#ffffff', x: pad, y, width })}</svg>`;
 };
 await writeFile('public/favicon.svg', icon(64, 14, 10));
 await sharp(Buffer.from(icon(64, 14, 10)))

@@ -7,12 +7,17 @@ import type { IconName } from '../components/Icon';
 
 export type Asset = { src: string; alt: string; width: number; height: number };
 export type Metric = { value: string; label: string; context?: string };
+/** Screenshot halaman penuh di halaman detail; `source` relatif terhadap folder project/ (di-ignore git). */
+export type GalleryImage = Asset & { source: string };
 export type Project = {
-  coverSource?: string;
+  /** Screenshot (relatif project/) yang ditempel ke layar foto laptop untuk `cover`. */
+  screenSource?: string;
   slug: string;
   title: string;
   shortTitle: string;
   category: string;
+  /** Status proyek di halaman detail (Demo, Completed, Academic project, Coursework). */
+  status: string;
   summary: string;
   /** Ikon untuk daftar proyek di beranda. */
   icon: IconName;
@@ -21,11 +26,9 @@ export type Project = {
   detailPage: boolean;
   repositoryUrl: string | null;
   demoUrl: string | null;
+  /** Mockup laptop 4:3, dibuat scripts/prepare-project-media.mjs dari `screenSource`. */
   cover: Asset | null;
-  art: 'support' | 'rag' | 'agri' | 'pest' | 'museum' | 'workflow';
-  artLabel: string;
-  artCaption: string;
-  artSteps: string[];
+  gallery: GalleryImage[];
   stack: string[];
   overview: string[];
   approach: string[];
@@ -66,13 +69,18 @@ export type WritingEntry = {
   visible: boolean;
   date: string | null;
 };
-export type JourneyCheckpoint = {
-  id: string;
+export type StoryChapter = {
   title: string;
-  description: string;
-  href: string;
-  icon: IconName;
-  landmark: string;
+  body: string | null;
+  image: {
+    /** Nama file sumber di story/ (di-ignore git); versi web dibuat oleh prepare-story-media.mjs. */
+    source: string;
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+    credit: { name: string; url: string };
+  };
 };
 export type FocusArea = { title: string; icon: IconName; description: string };
 export type Experience = {
@@ -358,6 +366,7 @@ export const organizationLogos = {
     alt: 'Museum Catur Indonesia',
     dark: true,
   },
+  nawatara: { source: 'logo-nawatara.png', src: '/images/logos/nawatara.webp', alt: 'NawaTara Tech' },
   osis: { source: 'logo-MAS-Alfalahpng.jpeg', src: '/images/logos/osis.webp', alt: 'MAS Al-Falah' },
   ospaa: {
     source: 'logo-pondok-pesantren-al-quran-alfalahjpeg.jpeg',
@@ -372,8 +381,9 @@ export type LogoName = keyof typeof organizationLogos;
 const projects: Project[] = [
   {
     slug: 'supportops-ai',
+    status: 'Demo',
     icon: 'shield',
-    coverSource: 'SupportOps-AI.png',
+    screenSource: 'screens/supportops-ai/screen.png',
     title: 'SupportOps AI',
     shortTitle: 'SupportOps AI',
     category: 'Applied AI · Backend integration',
@@ -386,14 +396,40 @@ const projects: Project[] = [
     demoUrl: null,
     cover: {
       src: '/images/projects/supportops-ai.webp',
-      alt: 'Supportops Ai — supplied application screenshot',
-      width: 1920,
-      height: 869,
+      alt: 'SupportOps AI agent desk on a laptop: ticket queue, ticket detail, and a policy-grounded draft.',
+      width: 1600,
+      height: 1200,
     },
-    art: 'support',
-    artLabel: 'Support / systems',
-    artCaption: 'Local intelligence. Human oversight.',
-    artSteps: ['Ticket', 'Retrieve', 'Draft', 'Review'],
+    gallery: [
+      {
+        source: 'screens/supportops-ai/01-login.png',
+        src: '/images/projects/supportops-ai/01.webp',
+        alt: 'Sign-in page with demo shortcuts for the customer, agent, and administrator roles.',
+        width: 1440,
+        height: 900,
+      },
+      {
+        source: 'screens/supportops-ai/02-customer.png',
+        src: '/images/projects/supportops-ai/02.webp',
+        alt: 'Customer portal for creating a ticket and tracking its status.',
+        width: 1440,
+        height: 902,
+      },
+      {
+        source: 'screens/supportops-ai/03-agent.png',
+        src: '/images/projects/supportops-ai/03.webp',
+        alt: 'Agent desk with a cancellation ticket, an Ollama draft reply, and the retrieved policy sources.',
+        width: 1440,
+        height: 1515,
+      },
+      {
+        source: 'screens/supportops-ai/04-admin.png',
+        src: '/images/projects/supportops-ai/04.webp',
+        alt: 'Administrator view with an order-cancellation request waiting for approval.',
+        width: 1440,
+        height: 1053,
+      },
+    ],
     stack: ['React', 'TypeScript', 'FastAPI', 'SQLAlchemy', 'SQLite', 'scikit-learn', 'Ollama', 'Docker'],
     overview: [
       'An Indonesian-language local customer-support application that connects ticket classification, policy retrieval, and response drafting to an administrator-approved cancellation workflow.',
@@ -423,8 +459,9 @@ const projects: Project[] = [
   },
   {
     slug: 'hr-policy-rag-assistant',
+    status: 'Completed',
     icon: 'network',
-    coverSource: 'HR-Policy-RAG-Assistant.png',
+    screenSource: 'HR-Policy-RAG-Assistant.png',
     title: 'HR Policy RAG Assistant',
     shortTitle: 'HR Policy RAG Assistant',
     category: 'Retrieval-augmented generation',
@@ -437,14 +474,19 @@ const projects: Project[] = [
     demoUrl: null,
     cover: {
       src: '/images/projects/hr-policy-rag-assistant.webp',
-      alt: 'Hr Policy Rag Assistant — supplied application screenshot',
-      width: 1862,
-      height: 929,
+      alt: 'HR Policy RAG Assistant on a laptop: a policy question answered with cited sources.',
+      width: 1600,
+      height: 1200,
     },
-    art: 'rag',
-    artLabel: 'Documents / knowledge',
-    artCaption: 'An answer starts with a source.',
-    artSteps: ['Documents', 'Retrieve', 'Answer'],
+    gallery: [
+      {
+        source: 'HR-Policy-RAG-Assistant.png',
+        src: '/images/projects/hr-policy-rag-assistant/01.webp',
+        alt: 'Streamlit chat answering an annual-leave question, with the cited policy chunks and similarity scores expanded.',
+        width: 1600,
+        height: 798,
+      },
+    ],
     stack: ['Python', 'FastAPI', 'Streamlit', 'PyMuPDF', 'EmbeddingGemma', 'Qdrant', 'Ollama', 'Qwen 2.5'],
     overview: [
       'A completed local application for Indonesian-language question answering grounded in HR policy documents. It connects document ingestion, semantic retrieval, local language-model generation, and source references.',
@@ -473,8 +515,9 @@ const projects: Project[] = [
   },
   {
     slug: 'agriscan-ai',
+    status: 'Academic project',
     icon: 'leaf',
-    coverSource: 'AgriScan-AI.png',
+    screenSource: 'screens/agriscan-ai/screen.png',
     title: 'AgriScan AI — Corn Leaf Disease Detection',
     shortTitle: 'AgriScan AI',
     category: 'Computer vision · Academic project',
@@ -487,14 +530,26 @@ const projects: Project[] = [
     demoUrl: null,
     cover: {
       src: '/images/projects/agriscan-ai.webp',
-      alt: 'Agriscan Ai — supplied application screenshot',
-      width: 1915,
-      height: 2918,
+      alt: 'AgriScan AI home page on a laptop.',
+      width: 1600,
+      height: 1200,
     },
-    art: 'agri',
-    artLabel: 'Vision / agriculture',
-    artCaption: 'Image patterns meet environmental context.',
-    artSteps: ['Leaf image', 'CNN + rules', 'Assessment'],
+    gallery: [
+      {
+        source: 'screens/agriscan-ai/01-home.png',
+        src: '/images/projects/agriscan-ai/01.webp',
+        alt: 'Home page with leaf-image upload, environmental inputs, and the hybrid system overview.',
+        width: 1440,
+        height: 2307,
+      },
+      {
+        source: 'screens/agriscan-ai/02-result.png',
+        src: '/images/projects/agriscan-ai/02.webp',
+        alt: 'Analysis of a corn leaf with rust symptoms: classified as Karat (rust), CNN and hybrid confidence, class probabilities, expert-rule notes, and treatment recommendations.',
+        width: 1440,
+        height: 3396,
+      },
+    ],
     stack: ['Python', 'TensorFlow / Keras', 'OpenCV', 'Flask'],
     overview: [
       'An academic project combining CNN image classification with a rule-based expert system to support corn leaf disease assessment and management recommendations.',
@@ -527,8 +582,9 @@ const projects: Project[] = [
   },
   {
     slug: 'pestguard',
+    status: 'Academic project',
     icon: 'scan',
-    coverSource: 'pestguard.png',
+    screenSource: 'pestguard.png',
     title: 'PestGuard — AI Pest Detection',
     shortTitle: 'PestGuard',
     category: 'Computer vision · Academic project',
@@ -541,14 +597,26 @@ const projects: Project[] = [
     demoUrl: null,
     cover: {
       src: '/images/projects/pestguard.webp',
-      alt: 'Pestguard — supplied application screenshot',
-      width: 917,
-      height: 730,
+      alt: 'PestGuard pest detection page on a laptop, with results from four models.',
+      width: 1600,
+      height: 1200,
     },
-    art: 'pest',
-    artLabel: 'Vision / classification',
-    artCaption: 'Exploring patterns in mustard leaves.',
-    artSteps: ['Images', 'Classification', 'Evaluation'],
+    gallery: [
+      {
+        source: 'pestguard.png',
+        src: '/images/projects/pestguard/01.webp',
+        alt: 'Pest detection page with an analyzed mustard leaf and results from four models.',
+        width: 917,
+        height: 730,
+      },
+      {
+        source: 'screens/pestguard/02-analysis.png',
+        src: '/images/projects/pestguard/02.webp',
+        alt: 'Image analysis page before upload, with model selection.',
+        width: 1440,
+        height: 900,
+      },
+    ],
     stack: ['Python', 'TensorFlow', 'Flask'],
     overview: [
       'An academic mustard-leaf pest classification project using a public/Kaggle dataset. AI tools assisted development.',
@@ -574,8 +642,9 @@ const projects: Project[] = [
   },
   {
     slug: 'museum-catur',
+    status: 'Academic project',
     icon: 'building',
-    coverSource: 'MuseumCatur.png',
+    screenSource: 'MuseumCatur.png',
     title: 'Museum Catur Indonesia — Event Registration & Payment',
     shortTitle: 'Museum Catur Indonesia',
     category: 'Web development · UI/UX',
@@ -588,14 +657,19 @@ const projects: Project[] = [
     demoUrl: null,
     cover: {
       src: '/images/projects/museum-catur.webp',
-      alt: 'Museum Catur — supplied application screenshot',
-      width: 1918,
-      height: 866,
+      alt: 'Museum Catur Indonesia website on a laptop.',
+      width: 1600,
+      height: 1200,
     },
-    art: 'museum',
-    artLabel: 'Interfaces / experiences',
-    artCaption: 'From registration to payment.',
-    artSteps: ['Registration', 'Midtrans Snap', 'Payment'],
+    gallery: [
+      {
+        source: 'MuseumCatur.png',
+        src: '/images/projects/museum-catur/01.webp',
+        alt: 'Museum Catur Indonesia website hero section.',
+        width: 1600,
+        height: 722,
+      },
+    ],
     stack: ['PHP', 'CodeIgniter 3', 'MySQL', 'Midtrans', 'Bootstrap', 'jQuery'],
     overview: ['A contribution to an online event registration and payment application for Museum Catur Indonesia.'],
     approach: [
@@ -620,21 +694,20 @@ const projects: Project[] = [
   },
   {
     slug: 'machine-learning-workflow',
+    status: 'Coursework',
     icon: 'layers',
     title: 'MLOps / Machine Learning Workflow',
     shortTitle: 'Machine Learning Workflow',
     category: 'Coursework · Machine learning',
     summary: 'A coursework project covering preprocessing, model training, experiment tracking, and CI workflows.',
     featured: false,
-    visible: true,
+    // Disembunyikan 2026-12-06: belum ada tautan repo atau halaman detail.
+    visible: false,
     detailPage: false,
     repositoryUrl: null,
     demoUrl: null,
     cover: null,
-    art: 'workflow',
-    artLabel: '',
-    artCaption: '',
-    artSteps: [],
+    gallery: [],
     stack: ['Python', 'MLflow', 'DagsHub', 'GitHub Actions', 'Docker'],
     overview: [],
     approach: [],
@@ -647,6 +720,17 @@ const projects: Project[] = [
   },
 ];
 
+/** Anchor halaman /about/ yang boleh ditautkan dari tempat lain. */
+export const ABOUT_ANCHORS = [
+  'profile',
+  'skills',
+  'experience',
+  'education',
+  'credentials',
+  'research',
+  'contact',
+] as const;
+
 export const portfolio = {
   meta: {
     title: 'Mohamad Ikhsan Haidar — Aspiring AI Engineer',
@@ -656,72 +740,28 @@ export const portfolio = {
     socialAlt: 'Mohamad Ikhsan Haidar. Building practical AI, from models to applications.',
     language: 'en',
   },
-  journey: {
-    title: 'AI Engineer Journey',
-    intro: 'Welcome to my AI Engineering journey.',
-    checkpoints: [
-      {
-        id: 'home',
-        title: 'Home',
-        description: 'The person, the curiosity, and the direction ahead.',
-        href: '/#home',
-        icon: 'user',
-        landmark: 'Start here',
-      },
-      {
-        id: 'experience',
-        title: 'Experience',
-        description: 'Leadership, volunteer work, and professional development',
-        href: '/#journey',
-        icon: 'users',
-        landmark: 'People & impact',
-      },
-      {
-        id: 'projects',
-        title: 'Projects',
-        description: 'From an idea to a working AI application.',
-        href: '/#work',
-        icon: 'code',
-        landmark: 'The build lab',
-      },
-      {
-        id: 'research',
-        title: 'Research',
-        description: 'Asking better questions. Testing the answers.',
-        href: '/#research',
-        icon: 'book',
-        landmark: 'Research notes',
-      },
-      {
-        id: 'skills',
-        title: 'Skills',
-        description: 'Models, retrieval, software, and continuous learning.',
-        href: '/#skills',
-        icon: 'cpu',
-        landmark: 'The toolkit',
-      },
-      {
-        id: 'contact',
-        title: 'Contact',
-        description: 'A conversation could be the next chapter.',
-        href: '/#contact',
-        icon: 'mail',
-        landmark: 'What’s next?',
-      },
-    ] satisfies JourneyCheckpoint[],
-  },
   nav: [
-    { label: 'Work', href: '/#work' },
-    { label: 'About', href: '/#about' },
-    { label: 'Journey', href: '/#journey' },
-    { label: 'Contact', href: '/#contact' },
+    { label: 'Index', href: '/' },
+    { label: 'About', href: '/about/' },
   ],
+  intro: { loaderText: 'Portfolio of Mohamad Ikhsan Haidar' },
+  credits: [
+    { label: 'Design inspired by', name: 'danu.is-a.dev', url: 'https://danu.is-a.dev/' },
+    { label: 'Built with', name: 'Next.js', url: 'https://nextjs.org/' },
+    { label: 'Animated with', name: 'GSAP', url: 'https://gsap.com/' },
+    { label: 'Smooth scroll by', name: 'Lenis', url: 'https://lenis.darkroom.engineering/' },
+    { label: 'Typeface', name: 'Inter by Rasmus Andersson', url: 'https://rsms.me/inter/' },
+    { label: 'Story photography via', name: 'Unsplash', url: 'https://unsplash.com/' },
+    { label: 'Laptop mockup photo by', name: 'Devin Pickell', url: 'https://unsplash.com/@nextiva' },
+  ] satisfies { label: string; name: string; url: string }[],
   profile: {
     name: 'Mohamad Ikhsan Haidar',
     brand: 'ikhsan haidar',
     initials: 'ih',
     identity: 'Informatics Engineering Student · Aspiring AI Engineer',
-    headline: ['Building practical AI,', 'from models', 'to applications.'],
+    heroName: ['Ikhsan', 'Haidar'],
+    intro:
+      'Informatics student and aspiring AI engineer based in Bekasi, Indonesia. Currently interning at NawaTara; open to opportunities from February 2027.',
     introduction:
       'I’m Ikhsan, an Informatics Engineering student connecting machine learning with software people can use.',
     location: 'Bekasi, Indonesia',
@@ -742,8 +782,8 @@ export const portfolio = {
   },
   availability: {
     visible: true,
-    label: 'Open to opportunities',
-    schedule: 'Available to start immediately · Flexible schedule',
+    label: 'Currently interning at NawaTara',
+    schedule: 'Open to opportunities from February 2027',
     opportunities: 'Internships · Part-time / freelance · Collaboration',
     modes: 'Remote · Hybrid · On-site',
     // Perkiraan pribadi, tidak dirender dalam situs/JSON-LD.
@@ -758,29 +798,41 @@ export const portfolio = {
     description: 'Have an internship, a project, or an idea to explore? I’d love to hear from you.',
   },
   labels: {
-    home: 'Go to homepage',
+    portfolio: 'Portfolio',
+    grid: 'Grid',
+    list: 'List',
+    darkMode: 'Dark mode',
+    view: '(view)',
+    next: 'Next',
+    type: 'Type',
+    status: 'Status',
+    link: 'Link',
+    contributions: 'Contributions',
+    credits: 'Credits',
+    connect: 'Connect',
+    playground: 'Playground',
+    nextChapter: 'Next chapter',
+    photo: 'Photo',
+    aboutLink: 'About',
     skip: 'Skip to content',
     navigation: 'Main navigation',
-    menu: 'Menu',
-    closeMenu: 'Close menu',
     explore: 'Explore my work',
     cv: 'Download CV',
-    details: 'Explore project',
+    cvShort: 'CV',
+    emailShort: 'Email',
     repository: 'View repository',
     demo: 'View demo',
     github: 'GitHub',
     medium: 'Medium',
     linkedin: 'LinkedIn',
-    email: 'Send an email',
     back: 'Back to selected work',
-    backTop: 'Back to top',
     overview: 'Overview',
     approach: 'Approach',
     highlights: 'Implementation highlights',
     technology: 'Technology',
     evaluation: 'Evaluation context',
     limitations: 'Limitations',
-    nextProject: 'Next project',
+    results: 'Results',
     verify: 'View credential',
     certificate: 'View certificate',
     degreeStatus: 'In progress',
@@ -790,14 +842,9 @@ export const portfolio = {
     readPublication: 'Read journal article',
     doi: 'View DOI',
     authors: 'Co-authored by',
-    exploreThesis: 'Explore the thesis project',
-    artDescription: 'Original conceptual artwork',
     moreWork: 'A few more explorations',
     focus: 'Technical focus',
     elsewhere: 'Elsewhere',
-    playJourney: 'Play the interactive journey',
-    backToPortfolio: 'Back to portfolio',
-    journeyNoScript: 'The interactive journey could not load. Everything it shows is also in the portfolio.',
     evidence: 'Certificates & learning records',
     evidenceToggle: 'View evidence',
     suppliedBadge: 'View learning badge',
@@ -813,12 +860,113 @@ export const portfolio = {
       description: 'A closer look at what I’m building, how it works, and what I’m learning along the way.',
     },
     about: { number: '02', label: 'A little about me', title: 'Curiosity is the starting point.' },
-    journey: { number: '03', label: 'Experience & leadership', title: 'Learning beyond the code.' },
+    experience: { number: '03', label: 'Experience & leadership', title: 'Learning beyond the code.' },
     education: { number: '04', label: 'Education & learning', title: 'Building the foundations.' },
     research: { number: '05', label: 'Research & writing', title: 'Making room for reflection.' },
     contact: { number: '06', label: 'Let’s connect' },
   },
   projects,
+  story: {
+    title: 'From Curiosity to Code',
+    chapters: [
+      {
+        title: 'It started with a question',
+        body: 'How does a machine learn to recognize what it sees, or answer what it is asked? That curiosity is where this started, and it still shapes the work I choose.',
+        image: {
+          source: '01.jpg',
+          src: '/images/story/01.webp',
+          alt: 'A desk with a laptop and a lamp in a dark room at night.',
+          width: 2400,
+          height: 1603,
+          credit: { name: 'Bunny Lau', url: 'https://unsplash.com/@bunnystudio' },
+        },
+      },
+      {
+        title: 'Learning the foundations',
+        body: 'I study Informatics Engineering at Universitas Bina Insani, with coursework in artificial intelligence and machine learning. Alongside it, the ASAH Next-Gen AI Engineer path by Dicoding keeps the fundamentals moving.',
+        image: {
+          source: '02.jpg',
+          src: '/images/story/02.webp',
+          alt: 'A laptop, a mug, and notebooks on a dark desk, seen from above.',
+          width: 2400,
+          height: 1352,
+          credit: { name: 'Dhony Koswara', url: 'https://unsplash.com/@dhony24' },
+        },
+      },
+      {
+        title: 'Teaching machines to see',
+        body: 'AgriScan classifies corn leaf images and adds environmental context to support disease assessment. PestGuard identifies pests on mustard leaves. In both, the model is one part; data, evaluation, and reporting matter just as much.',
+        image: {
+          source: '03.jpg',
+          src: '/images/story/03.webp',
+          alt: 'Close-up of tall corn leaves.',
+          width: 2400,
+          height: 1602,
+          credit: { name: 'Lucas van Oort', url: 'https://unsplash.com/@switch_dtp_fotografie' },
+        },
+      },
+      {
+        title: 'Answers grounded in documents',
+        body: 'HR Policy RAG Assistant applies retrieval-augmented generation to HR policy questions: Indonesian-language answers grounded in policy documents, with source references and room to say “I don’t know.”',
+        image: {
+          source: '04.jpg',
+          src: '/images/story/04.webp',
+          alt: 'Stacks of paper documents tied into bundles.',
+          width: 2400,
+          height: 1800,
+          credit: { name: 'Sear Greyson', url: 'https://unsplash.com/@seargreyson' },
+        },
+      },
+      {
+        title: 'People stay in control',
+        body: 'SupportOps AI connects ticket classification, policy retrieval, and response drafting. Sensitive actions such as order cancellations still wait for an administrator’s approval. AI assists; people decide.',
+        image: {
+          source: '05.jpg',
+          src: '/images/story/05.webp',
+          alt: 'Hands typing on a laptop keyboard.',
+          width: 2400,
+          height: 1600,
+          credit: { name: 'Kaitlyn Baker', url: 'https://unsplash.com/@kaitlynbaker' },
+        },
+      },
+      {
+        title: 'Beyond the code',
+        body: 'Onboarding new members at BEM Universitas Bina Insani and guiding visitors through technology at Museum Catur Indonesia gave me practice in communication, coordination, and leadership.',
+        image: {
+          source: '06.jpg',
+          src: '/images/story/06.webp',
+          alt: 'People around a wooden table taking notes during a discussion.',
+          width: 2400,
+          height: 1600,
+          credit: { name: 'Dylan Gillis', url: 'https://unsplash.com/@mainermedia' },
+        },
+      },
+      {
+        title: 'Building for real clients',
+        body: 'At NawaTara I build Next.js features to client requirements: the ikamo.id alumni platform from start to finish, and modules such as asset management with maps for Le easy ERP. Testing roles and business flows keeps me thinking about the people who use them.',
+        image: {
+          source: '07.jpg',
+          src: '/images/story/07.webp',
+          alt: 'Lines of JavaScript code on a monitor in a dark room.',
+          width: 2400,
+          height: 1600,
+          credit: { name: 'Pankaj Patel', url: 'https://unsplash.com/@pankajpatel' },
+        },
+      },
+      {
+        title: 'Still learning. Still building.',
+        body: null,
+        image: {
+          source: '08.jpg',
+          src: '/images/story/08.webp',
+          alt: 'An empty road stretching toward the horizon under a cloudy sky.',
+          width: 2400,
+          height: 1600,
+          credit: { name: 'Ashim D’Silva', url: 'https://unsplash.com/@randomlies' },
+        },
+      },
+    ] satisfies StoryChapter[],
+  },
   about: {
     paragraphs: [
       'I’m Mohamad Ikhsan Haidar, an Informatics Engineering student at Universitas Bina Insani working toward a career in AI Engineering. My projects span computer vision, document-grounded assistants, and AI-supported application workflows.',
@@ -835,11 +983,28 @@ export const portfolio = {
       {
         title: 'Software & workflows',
         icon: 'terminal',
-        description: 'FastAPI, Flask, React, TypeScript, SQL, Docker',
+        description: 'FastAPI, Flask, React, Next.js, TypeScript, PostgreSQL, SQL, Docker',
+      },
+      {
+        title: 'Quality assurance',
+        icon: 'shield',
+        description: 'Black-box testing, Role & permission testing, Business-flow testing, Bug reporting',
       },
     ] satisfies FocusArea[],
   },
   experiences: [
+    {
+      visible: true,
+      featured: true,
+      type: 'Internship',
+      role: 'Software Engineer Intern',
+      organization: 'PT Nawasena Nusantara Teknologi (NawaTara) · Bekasi · Hybrid',
+      logo: 'nawatara',
+      period: 'October 2026 – Present',
+      description:
+        'Building and extending Next.js web applications to client requirements. Developed ikamo.id, the IKAMO POLMAN Bandung alumni platform, from start to finish, and built features for Le easy ERP (dawa.leeasy.id, erp-id.leeasy.id), including a freelancer and salary-expense feature and an asset management feature with map integration, both deployed. Also performed black-box, business-flow, and role/permission testing on dawa-control.leeasy.id and reported bugs to the development team. Currently building an AI-assisted QA automation tool for the team.',
+      certificate: null as string | null,
+    },
     {
       visible: true,
       featured: true,
@@ -1010,12 +1175,11 @@ export const portfolio = {
       ownerNotes: 'Tampilkan sebagai learning badge saja; tidak menjadi bukti sertifikasi pribadi.',
     },
   ]),
+  // Skripsi belum berjudul publik: jangan menambah judul atau menautkannya ke proyek mana pun.
   thesis: {
-    title: 'HR Policy RAG Assistant for HRD Policies',
     label: 'Undergraduate thesis',
-    description:
-      'Thesis work exploring retrieval-augmented generation for answering questions about HRD policies, with document-grounded answers and source references.',
-    href: '/projects/hr-policy-rag-assistant/',
+    status: 'In progress',
+    description: 'Thesis work in applied AI, currently in the proposal stage.',
   },
   publication: {
     visible: true,

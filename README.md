@@ -1,6 +1,6 @@
 # Portfolio Mohamad Ikhsan Haidar
 
-Portfolio statis dengan Next.js (App Router, static export), React, TypeScript, dan CSS. Situs ini dimigrasikan dari Astro pada Desember 2026 dengan tampilan dan perilaku yang sama; lihat `docs/superpowers/specs/2026-12-05-nextjs-migration-design.md`. Tema gelap bergaya Swiss (netral zinc, satu aksen biru, font Inter) dengan ikon SVG lokal dan spotlight halus yang mengikuti cursor; panduan lengkapnya ada di `DESIGN.md`. Homepage memuat tiga proyek unggulan, tiga proyek tambahan, profil, pengalaman, pendidikan, bukti kredensial belajar, jurnal, Medium, dan kontak. Lima proyek memiliki halaman detail tersendiri; MLOps hanya menampilkan ringkasan yang sudah didukung informasi. Tersedia halaman 404 nyata.
+Portfolio statis dengan Next.js (App Router, static export), React, TypeScript, dan CSS. Situs ini dimigrasikan dari Astro pada Desember 2026 dengan tampilan dan perilaku yang sama; lihat `docs/superpowers/specs/2026-12-05-nextjs-migration-design.md`. Tampilan monokrom putih/hitam dengan tema gelap opsional (font Inter, GSAP dan Lenis untuk gerak); panduan lengkapnya ada di `DESIGN.md`. Beranda memuat hero dan indeks proyek (GRID/LIST); `/about/` memuat profil, keahlian, pengalaman, pendidikan, bukti kredensial, riset, dan kontak. Lima proyek memiliki halaman detail tersendiri; MLOps hanya menampilkan ringkasan yang sudah didukung informasi. Tersedia halaman 404 nyata.
 
 **Status: live di [https://www.ikhsanhaidar.my.id/](https://www.ikhsanhaidar.my.id/)**, di-deploy dengan Vercel dari repository GitHub `ikhsanhaidar/portofolio-website` (branch `main`).
 
@@ -29,40 +29,40 @@ Versi utama terpilih: Next.js **16.5.0**, React **19.3.1**, TypeScript **6.0.3**
 
 ## Struktur
 
-| Lokasi | Fungsi |
-| --- | --- |
-| `src/data/portfolio.ts` | Semua konten, label UI, aset, tautan, narasi, dan catatan pemilik |
-| `src/app/layout.tsx` | Font, metadata dasar, JSON-LD, skrip mode sebelum render, struktur halaman |
-| `src/app/page.tsx` | Homepage |
-| `src/app/projects/[slug]/page.tsx` | Rute detail statis via `generateStaticParams` |
-| `src/app/not-found.tsx` | Halaman 404 (diekspor sebagai `404.html`) |
-| `src/app/robots.ts`, `src/app/sitemap.ts` | Robots dan sitemap dari `SITE_URL` |
-| `src/components/` | Navigasi dengan penanda seksi aktif dan spotlight cursor (Client Component), footer, heading, ilustrasi SVG original |
-| `src/lib/metadata.ts` | Metadata per halaman (robots, canonical, Open Graph) |
-| `src/lib/structured-data.ts` | JSON-LD Person/WebSite |
-| `src/lib/projects.ts` | Daftar proyek berhalaman detail dan proyek berikutnya |
-| `src/styles/components.css` | Gaya yang dulu ter-scope di komponen Astro |
-| `src/styles/global.css` | Sistem visual dan breakpoint responsif |
-| `src/components/journey/` | Halaman `/journey`: karakter SVG pixel, checkpoint, kontrol, panel data; `JourneyController` memasang perilaku di browser |
-| `src/scripts/journey.ts` | Gerak, kamera responsif, keyboard/touch, dialog, preferensi mode; mengembalikan fungsi pembersih |
-| `src/styles/journey.css` | Gaya lapisan eksplorasi, dialog, dan media proyek |
-| `scripts/prepare-project-media.mjs` | Lima screenshot implementasi dan sembilan logo asli |
-| `src/lib/assets.ts` | Pengecekan aset lokal saat build |
-| `src/lib/site-url.mjs` | Validasi origin produksi |
-| `scripts/prepare-assets.mjs` | Optimasi foto, salinan CV, preview sosial, lisensi font |
-| `scripts/prepare-certificates.mjs` | Salinan asli sertifikat dan thumbnail WebP berdasarkan manifest |
-| `scripts/render-certificate-previews.ps1` | Opsional di Windows: render halaman pertama PDF menjadi preview lokal |
-| `scripts/prune-export.mjs` | Menghapus sitemap dari `out/` bila `SITE_URL` kosong |
-| `scripts/compare-builds.mjs` | Membandingkan dua hasil build statis per rute (dipakai saat migrasi) |
-| `scripts/check-site-url.sh` | Memastikan `SITE_URL` placeholder menggagalkan build |
-| `inputs/` | Aset asli pribadi, diabaikan Git dan tidak diterbitkan |
-| `certificate/` | Sertifikat sumber, diabaikan Git; hanya salinan terpilih masuk public |
-| `public/` | Hanya aset yang memang akan dipublikasikan |
-| `artifacts/` | Screenshot hasil `npm run smoke`, preview sertifikat, dan salinan pypdf untuk `check-pdf.py`; diabaikan Git |
-| `portfolio-document/` | Generator PDF portofolio, terpisah dari website |
-| `docs/` | Catatan riwayat (sumber konten, desain, verifikasi) dan rencana migrasi |
+| Lokasi                                    | Fungsi                                                                                                                                                                                          |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/data/portfolio.ts`                   | Semua konten, label UI, aset, tautan, narasi, dan catatan pemilik                                                                                                                               |
+| `src/app/layout.tsx`                      | Font, metadata dasar, JSON-LD, skrip mode sebelum render, struktur halaman                                                                                                                      |
+| `src/app/page.tsx`                        | Index: nama, intro, indeks karya GRID/LIST                                                                                                                                                      |
+| `src/app/about/page.tsx`                  | About: profil, skill, pengalaman, pendidikan, kredensial, riset, credits, kontak                                                                                                                |
+| `src/app/projects/[slug]/page.tsx`        | Rute detail statis via `generateStaticParams`                                                                                                                                                   |
+| `src/app/not-found.tsx`                   | Halaman 404 (diekspor sebagai `404.html`)                                                                                                                                                       |
+| `src/app/robots.ts`, `src/app/sitemap.ts` | Robots dan sitemap dari `SITE_URL`                                                                                                                                                              |
+| `src/components/`                         | Header, footer, toggle tema, indeks karya GRID/LIST, kolom sticky, komponen motion (`motion/`: loader, mask reveal, transisi halaman, Lenis, parallax, cursor "(view)"), ilustrasi SVG original |
+| `src/lib/metadata.ts`                     | Metadata per halaman (robots, canonical, Open Graph)                                                                                                                                            |
+| `src/lib/structured-data.ts`              | JSON-LD Person/WebSite                                                                                                                                                                          |
+| `src/lib/projects.ts`                     | Daftar proyek berhalaman detail dan proyek berikutnya                                                                                                                                           |
+| `src/styles/components.css`               | Gaya yang dulu ter-scope di komponen Astro                                                                                                                                                      |
+| `src/styles/global.css`                   | Sistem visual dan breakpoint responsif                                                                                                                                                          |
+| `scripts/prepare-project-media.mjs`       | Mockup laptop per proyek, screenshot galeri halaman detail, dan logo organisasi                                                                                                                 |
+| `src/app/story/page.tsx`                  | Playground: cerita foto delapan bab (`story.chapters`), transisi WebGL di `src/lib/story-gl.ts`                                                                                                 |
+| `scripts/prepare-story-media.mjs`         | Foto Playground dari `story/` (diabaikan Git) menjadi WebP hitam-putih gelap di `public/images/story/`                                                                                          |
+| `src/lib/assets.ts`                       | Pengecekan aset lokal saat build                                                                                                                                                                |
+| `src/lib/site-url.mjs`                    | Validasi origin produksi                                                                                                                                                                        |
+| `scripts/prepare-assets.mjs`              | Optimasi foto, salinan CV, preview sosial, lisensi font                                                                                                                                         |
+| `scripts/prepare-certificates.mjs`        | Salinan asli sertifikat dan thumbnail WebP berdasarkan manifest                                                                                                                                 |
+| `scripts/render-certificate-previews.ps1` | Opsional di Windows: render halaman pertama PDF menjadi preview lokal                                                                                                                           |
+| `scripts/prune-export.mjs`                | Menghapus sitemap dari `out/` bila `SITE_URL` kosong                                                                                                                                            |
+| `scripts/compare-builds.mjs`              | Membandingkan dua hasil build statis per rute (dipakai saat migrasi)                                                                                                                            |
+| `scripts/check-site-url.sh`               | Memastikan `SITE_URL` placeholder menggagalkan build                                                                                                                                            |
+| `inputs/`                                 | Aset asli pribadi, diabaikan Git dan tidak diterbitkan                                                                                                                                          |
+| `certificate/`                            | Sertifikat sumber, diabaikan Git; hanya salinan terpilih masuk public                                                                                                                           |
+| `public/`                                 | Hanya aset yang memang akan dipublikasikan                                                                                                                                                      |
+| `artifacts/`                              | Screenshot hasil `npm run smoke`, preview sertifikat, dan salinan pypdf untuk `check-pdf.py`; diabaikan Git                                                                                     |
+| `portfolio-document/`                     | Generator PDF portofolio, terpisah dari website                                                                                                                                                 |
+| `docs/`                                   | Catatan riwayat (sumber konten, desain, verifikasi) dan rencana migrasi                                                                                                                         |
 
-Font Inter disajikan lokal melalui paket Fontsource; lisensi SIL Open Font License disertakan dalam `public/licenses/`. Build tidak mengambil konten dari Medium, GitHub, atau API lain. JavaScript browser menangani menu (termasuk penanda seksi aktif), spotlight cursor, dan halaman AI Engineer Journey; galeri bukti memakai elemen details HTML yang juga berfungsi tanpa JavaScript. Spotlight hanya aktif untuk mouse dan tidak tampil di layar sentuh atau saat reduced motion. Cursor sistem tetap digunakan. Hanya menu, spotlight, dan Journey yang menjadi Client Component; sisanya Server Component yang dirender saat build. Tidak ada database, server runtime, analytics, chatbot, atau formulir kontak. Tombol email membuka aplikasi email pengguna.
+Font Inter disajikan lokal melalui paket Fontsource; lisensi SIL Open Font License disertakan dalam `public/licenses/`. Build tidak mengambil konten dari Medium, GitHub, atau API lain. JavaScript browser menangani motion (GSAP + Lenis), toggle tema, dan toggle GRID/LIST; galeri bukti memakai elemen details HTML yang juga berfungsi tanpa JavaScript. Motion mati saat reduced motion, cursor "(view)" tidak tampil di layar sentuh, dan pada pointer halus cursor sistem disembunyikan di atas kartu proyek selama label "(view)" tampil. Client Component hanya header, footer, toggle tema, indeks karya, kolom sticky, dan komponen di `src/components/motion/`; sisanya Server Component yang dirender saat build. Tidak ada database, server runtime, analytics, chatbot, atau formulir kontak. Tombol email membuka aplikasi email pengguna.
 
 ## Aset dan konten
 
@@ -82,11 +82,11 @@ Untuk deployment preview Vercel, biarkan `SITE_URL` **kosong pada environment Pr
 
 Konfigurasi produksi saat ini:
 
-| Domain | Peran |
-| --- | --- |
-| `www.ikhsanhaidar.my.id` | Domain utama Production; nilai `SITE_URL` (`https://www.ikhsanhaidar.my.id`, hanya environment Production) |
-| `ikhsanhaidar.my.id` | Redirect 308 ke `www` |
-| `portofolio-website-silk-xi.vercel.app` | Alamat bawaan Vercel untuk deployment yang sama; canonical menunjuk ke `www` |
+| Domain                                  | Peran                                                                                                      |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `www.ikhsanhaidar.my.id`                | Domain utama Production; nilai `SITE_URL` (`https://www.ikhsanhaidar.my.id`, hanya environment Production) |
+| `ikhsanhaidar.my.id`                    | Redirect 308 ke `www`                                                                                      |
+| `portofolio-website-silk-xi.vercel.app` | Alamat bawaan Vercel untuk deployment yang sama; canonical menunjuk ke `www`                               |
 
 Sitemap: `https://www.ikhsanhaidar.my.id/sitemap.xml`.
 
@@ -101,7 +101,7 @@ Langkah berikut dikerjakan sendiri oleh pemilik akun ketika siap menerbitkan:
 3. Framework Preset **Next.js**, Root Directory root repository. Build command sudah diatur `vercel.json`; biarkan Output Directory default.
 4. Versi Node diambil dari `engines` di `package.json` (24.x). Jika dashboard menampilkan pilihan **Node.js Version**, pilih 24.x. Jangan set `NODE_ENV=production` jika menyebabkan devDependencies untuk build diabaikan.
 5. Deploy pertama boleh tanpa `SITE_URL`: situs berfungsi tetapi belum diindeks. Setelah alamat produksi pasti (mis. `https://<nama-proyek>.vercel.app` atau domain sendiri), buka **Settings → Environment Variables**, tambah `SITE_URL` dengan centang **Production** saja, lalu **Redeploy**.
-6. Periksa homepage, salah satu `/projects/.../`, URL yang tidak ada (404), menu mobile, email, dan CV jika tersedia. Push berikutnya ke branch produksi memicu deploy otomatis; branch lain mendapat preview deployment.
+6. Periksa homepage, salah satu `/projects/.../`, URL yang tidak ada (404), navigasi header di layar sempit, email, dan CV jika tersedia. Push berikutnya ke branch produksi memicu deploy otomatis; branch lain mendapat preview deployment.
 
 Paket Hobby gratis ditujukan untuk penggunaan pribadi non-komersial, cocok untuk portfolio. Subdomain `.vercel.app` gratis; domain sendiri dapat ditambahkan di **Settings → Domains**. Ketentuan layanan dapat berubah. [Batas resmi Vercel](https://vercel.com/docs/limits)
 
@@ -113,20 +113,11 @@ Dengan Google Chrome terpasang dan preview aktif, jalankan di terminal kedua:
 
 ```powershell
 npm run smoke
-npm run smoke:journey
 npm run smoke:resilience
 ```
 
 Smoke check memakai Playwright dan axe-core. Untuk Edge, gunakan `$env:BROWSER_CHANNEL='msedge'` sebelum perintah; untuk Chromium yang bukan Chrome (misalnya di container) set `CHROMIUM_PATH` ke file executable-nya; untuk port berbeda set `SMOKE_URL` ke origin preview lokal. Tidak diperlukan download browser tambahan bila Chrome/Edge tersedia. `smoke:resilience` memeriksa situs tanpa JavaScript dan saat sessionStorage diblokir.
 
-Output mencakup screenshot pada 360/768/1440, pengecekan rute, tautan lokal, gambar, menu keyboard, fallback aset, konten tanpa JavaScript, reduced motion, metadata, dan audit aksesibilitas otomatis. Hasil ada di `artifacts/smoke-results.json`. Audit otomatis bukan sertifikasi aksesibilitas. [VERIFICATION.md](VERIFICATION.md) mencatat hasil yang benar-benar dijalankan.
+Output mencakup screenshot pada 360/768/1440, pengecekan rute, tautan lokal, gambar, navigasi keyboard, fallback aset, konten tanpa JavaScript, reduced motion, metadata, dan audit aksesibilitas otomatis. Hasil ada di `artifacts/smoke-results.json`. Audit otomatis bukan sertifikasi aksesibilitas. [VERIFICATION.md](VERIFICATION.md) mencatat hasil yang benar-benar dijalankan.
 
 Alat tambahan: `node scripts/capture-preview.mjs` mengambil lima screenshot viewport, termasuk galeri sertifikat, dari localhost:4321; `node scripts/inspect-reference.mjs` membuka referensi publik dan merekam observasi desain. Kedua skrip memakai Chrome headless dan tidak diperlukan untuk build/deployment.
-
-## AI Engineer Journey
-
-Journey adalah halaman opsional di `/journey/`, dibuka dari tautan **Play the interactive journey** di bawah hero. Beranda tidak memuat markup atau skrip Journey dan tidak menampilkan dialog pembuka. Tanpa JavaScript, halaman Journey menampilkan pesan dan tautan kembali ke portofolio.
-
-Enam checkpoint adalah Home, Experience, Projects, Research, Skills, dan Contact. ArrowLeft/ArrowRight menggerakkan karakter ke checkpoint berikutnya; Enter membuka panel, Escape menutupnya. Tombol panah, klik checkpoint, navigasi cepat, dan swipe mendukung mouse/touch. Saat reduced motion aktif, perpindahan langsung tanpa animasi. Gerak berhenti ketika tab tersembunyi. Tautan **Back to portfolio**, tautan panel ke seksi terkait, dan navigasi header membawa pengunjung ke beranda. Semua konten utama dirender statis dan tetap berfungsi jika bundle JavaScript gagal.
-
-Data panel berasal dari `portfolio.ts`, bukan salinan terpisah atau API. Tidak ada library game, physics engine, atau aset manusia generatif. Markup Journey dirender di server dan tersembunyi; `JourneyController` (Client Component) memanggil `initializeJourney()` di `useEffect` dan mengembalikan fungsi pembersihnya, sehingga React Strict Mode tidak memasang listener ganda. `npm run smoke:journey` memeriksa interaksi, panel, fallback, keyboard, touch, dan aksesibilitas pada 360/1440 px; hasil JSON ada di `artifacts/journey-results.json`.

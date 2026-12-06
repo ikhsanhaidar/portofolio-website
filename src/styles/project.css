@@ -1,0 +1,168 @@
+/* Halaman detail proyek: tiga kolom 5fr 4fr 5fr; kolom kiri dan kanan menempel hanya bila muat di viewport. */
+.project-page {
+  display: grid;
+  grid-template-columns: 5fr 4fr 5fr;
+  gap: 48px;
+  align-items: start;
+  padding: 80px var(--pad) 80px;
+}
+.project-info,
+.project-aside {
+  display: grid;
+  gap: 32px;
+  top: var(--header-h);
+  min-width: 0;
+}
+.project-info[data-sticky='true'],
+.project-aside[data-sticky='true'] {
+  position: sticky;
+}
+.project-title {
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.17;
+  letter-spacing: -0.03em;
+}
+.project-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px var(--gutter);
+}
+.project-info h2,
+.project-aside h2,
+.project-meta dt {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: var(--text-base);
+  font-weight: 400;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.project-meta dd {
+  line-height: 1.4;
+}
+.project-links {
+  display: grid;
+  gap: 2px;
+  justify-items: start;
+}
+.project-links a,
+.project-next-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.project-links .arrow,
+.project-next-label .arrow {
+  width: 14px;
+  height: 14px;
+}
+.project-links a:hover,
+.project-next:hover .project-next-title {
+  color: var(--muted);
+}
+.project-summary {
+  font-size: var(--text-lg);
+  line-height: 1.3;
+}
+.project-section {
+  display: grid;
+  gap: 12px;
+  line-height: 1.4;
+}
+.project-section h2 {
+  margin-bottom: 0;
+}
+.project-media {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.project-frame {
+  display: grid;
+  place-items: center;
+  padding: 10%;
+  background: var(--image-backdrop);
+  color: #010101;
+}
+.project-frame-mockup {
+  padding: 0;
+}
+.project-aside {
+  gap: 40px;
+}
+.project-highlights {
+  counter-reset: highlight;
+  display: grid;
+  gap: 12px;
+}
+.project-highlights li {
+  display: grid;
+  grid-template-columns: 50px 1fr;
+  line-height: 1.4;
+  counter-increment: highlight;
+}
+.project-highlights li::before {
+  content: '(' counter(highlight) ')';
+  color: var(--muted);
+}
+.project-metrics {
+  display: grid;
+  gap: 12px;
+}
+.project-metrics dd {
+  line-height: 1.4;
+}
+.project-metrics .metric-context {
+  color: var(--muted);
+}
+.project-tech {
+  display: grid;
+  gap: 6px;
+}
+.project-tech li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.4;
+}
+.project-next {
+  display: grid;
+  gap: 4px;
+}
+.project-next-label {
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.project-next-title {
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.17;
+  letter-spacing: -0.03em;
+}
+@media (max-width: 1024px) {
+  .project-page {
+    grid-template-columns: 1fr 1fr;
+  }
+  .project-aside {
+    grid-column: 1 / -1;
+  }
+  .project-info[data-sticky='true'],
+  .project-aside[data-sticky='true'] {
+    position: static;
+  }
+}
+@media (max-width: 640px) {
+  .project-page {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+.project-page dd {
+  margin: 0;
+}
+.project-frame > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}

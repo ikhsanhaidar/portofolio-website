@@ -1,0 +1,191 @@
+/* Playground /story/: cerita foto satu layar.
+   Tanpa JS: bab tampil berurutan, tiap bab setinggi layar (bisa di-scroll).
+   Dengan JS (html[data-js]): satu bab aktif di atas satu layar; StoryPlayer mengganti bab.
+   Warna tetap putih di atas foto gelap di kedua tema (foto diproses ≤ #78 + scrim 12%). */
+.story-page {
+  background: #010101;
+  color: #ffffff;
+}
+.story {
+  position: relative;
+  isolation: isolate;
+}
+.story :focus-visible {
+  outline-color: #ffffff;
+}
+.story-chapters {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.story-chapter {
+  position: relative;
+  height: 100svh;
+  min-height: 520px;
+  overflow: hidden;
+}
+.story-img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.story-canvas {
+  display: none;
+}
+.story-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: rgb(0 0 0 / 0.12);
+}
+.story-line {
+  display: block;
+  overflow: hidden;
+}
+.story-line-inner {
+  display: block;
+}
+.story-number,
+.story-title,
+.story-next {
+  position: absolute;
+  top: 41%;
+  z-index: 3;
+  margin: 0;
+  font-size: clamp(16px, 1.45vw, 21px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.story-number {
+  left: var(--pad);
+}
+.story-title {
+  left: 25.5%;
+  right: 12%;
+  text-transform: uppercase;
+}
+.story-body {
+  position: absolute;
+  bottom: 48px;
+  left: 50%;
+  z-index: 3;
+  width: min(26em, calc(50% - var(--pad)));
+  margin: 0;
+  font-size: clamp(16px, 1.45vw, 21px);
+  line-height: 1.38;
+  letter-spacing: -0.01em;
+}
+.story-credit {
+  position: absolute;
+  bottom: 16px;
+  left: var(--pad);
+  z-index: 3;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.story-credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.story-next {
+  right: var(--pad);
+  display: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: 14px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.story-next:hover .story-next-inner,
+.story-next:focus-visible .story-next-inner {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Satu layar dengan JS. */
+html[data-js] .story {
+  height: 100svh;
+  min-height: 520px;
+  overflow: hidden;
+}
+html[data-js] .story-chapter {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  min-height: 0;
+  visibility: hidden;
+}
+html[data-js] .story-chapter[data-active] {
+  visibility: visible;
+}
+/* Tanpa WebGL: foto crossfade. Foto bab lain tetap ada (opacity 0) agar sapuan terlihat mulus. */
+html[data-js] .story-img {
+  visibility: visible;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+html[data-js] .story-chapter[data-active] .story-img {
+  opacity: 1;
+}
+html[data-js] .story[data-gl] .story-img {
+  visibility: hidden;
+  transition: none;
+}
+html[data-js] .story[data-gl] .story-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+html[data-js] .story-next {
+  display: block;
+  z-index: 4;
+}
+/* Keadaan awal tersembunyi hanya saat motion aktif; StoryPlayer menaikkan teks bab pertama. */
+html[data-motion] .story-chapter[data-active] .story-line-inner {
+  transform: translateY(100%);
+}
+
+@media (max-width: 640px) {
+  .story-number,
+  .story-title {
+    top: 45%;
+    font-size: 16px;
+  }
+  .story-title {
+    left: 50%;
+    right: var(--pad);
+  }
+  .story-next {
+    top: calc(45% + 80px);
+    right: auto;
+    left: 50%;
+  }
+  .story-body {
+    right: var(--pad);
+    bottom: 40px;
+    left: var(--pad);
+    width: auto;
+    font-size: 16px;
+  }
+  .story-credit {
+    bottom: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-js] .story-img {
+    transition: none;
+  }
+}

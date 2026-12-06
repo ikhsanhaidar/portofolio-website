@@ -5,8 +5,9 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 import { launchOptions } from './browser.mjs';
-import { portfolio as p, certificateFiles } from '../src/data/portfolio.ts';
+import { portfolio as p, certificateFiles, ABOUT_ANCHORS } from '../src/data/portfolio.ts';
 import { resolveSiteUrl } from '../src/lib/site-url.mjs';
+import { getDetailProjects } from '../src/lib/projects.ts';
 
 const origin = process.env.SMOKE_URL || 'http://127.0.0.1:4321';
 const browser = await chromium.launch(launchOptions);
@@ -16,7 +17,8 @@ const externalRequests = new Set();
 await mkdir('artifacts', { recursive: true });
 const routes = [
   '/',
-  '/journey/',
+  '/about/',
+  '/story/',
   ...p.projects.filter(project => project.visible && project.detailPage).map(project => `/projects/${project.slug}/`),
   '/404.html',
 ];
@@ -85,50 +87,112 @@ try {
     console.log(`PASS: ${routes.length} routes at ${width}px; no overflow, broken images, or axe violations.`);
   }
 
-  await page.setViewportSize({ width: 360, height: 800 });
-  await page.goto(origin);
-  const menu = page.locator('[data-menu-toggle]');
-  const nav = page.locator('#main-nav');
-  assert.equal(await menu.getAttribute('aria-expanded'), 'false');
-  await menu.focus();
-  await page.keyboard.press('Enter');
-  assert.equal(await menu.getAttribute('aria-expanded'), 'true');
-  assert.equal(await nav.isVisible(), true);
-  await page.keyboard.press('Tab');
-  assert.equal(await page.evaluate(() => document.activeElement?.textContent?.trim()), p.nav[0].label);
-  await page.keyboard.press('Escape');
-  assert.equal(await menu.getAttribute('aria-expanded'), 'false');
-  assert.equal(await menu.evaluate(el => document.activeElement === el), true);
-  await menu.click();
-  await nav.getByRole('link', { name: p.nav[0].label, exact: true }).click();
-  assert.equal(await menu.getAttribute('aria-expanded'), 'false');
-  assert.equal(new URL(page.url()).hash, '#work');
-  await menu.click();
-  await page.keyboard.press('Tab');
-  await page.keyboard.press('Tab');
-  await page.keyboard.press('Tab');
-  await page.keyboard.press('Tab');
-  await page.keyboard.press('Tab');
-  assert.equal(await nav.evaluate(el => el.contains(document.activeElement)), false, 'Tab must leave navigation');
-  await menu.click();
-  await page.setViewportSize({ width: 1440, height: 960 });
-  await page.setViewportSize({ width: 360, height: 800 });
-  assert.equal(await menu.getAttribute('aria-expanded'), 'false');
-  results.push({
-    check: 'Mobile menu: Enter, Tab, Escape, focus return, anchor dismissal, no trap, resize',
-    pass: true,
-  });
+  // Mode gelap: axe pada beranda dan About di tiga lebar.
+  await page.evaluate(() => localStorage.setItem('theme', 'dark'));
+  for (const width of [360, 768, 1440]) {
+    await page.setViewportSize({ width, height: 960 });
+    for (const route of ['/', '/about/']) {
+      await page.goto(`${origin}${route}`, { waitUntil: 'networkidle' });
+      assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark', `${route}: tema gelap aktif`);
+      const dark = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+      assert.deepEqual(
+        dark.violations.map(v => ({ id: v.id, impact: v.impact, elements: v.nodes.map(n => n.target) })),
+        [],
+        `${route}: axe mode gelap di ${width}px`,
+      );
+      results.push({ route, width, theme: 'dark', axeViolations: 0 });
+    }
+  }
+  console.log('PASS: dark mode axe on / and /about/ at 360/768/1440px.');
+  await page.evaluate(() => localStorage.removeItem('theme'));
 
+  await page.setViewportSize({ width: 360, height: 800 });
   await page.goto(origin);
-  assert.equal(await page.locator(`.contact-section a[href="mailto:${p.contact.email}"]`).count(), 2);
-  assert.equal(
-    await page
-      .locator(`.hero a[href="${p.contact.linkedin}"], .contact-section a[href="${p.contact.linkedin}"]`)
-      .count(),
-    2,
-  );
+  for (const item of p.nav)
+    assert.equal(await page.getByRole('link', { name: item.label, exact: true }).first().isVisible(), true);
+  assert.equal(await page.locator('[data-menu-toggle]').count(), 0);
+  assert.equal(await page.locator('.site-header').evaluate(el => getComputedStyle(el).mixBlendMode), 'difference');
+  const toggle = page.locator('[data-theme-toggle]');
+  await toggle.focus();
+  assert.notEqual(await toggle.evaluate(el => getComputedStyle(el).outlineStyle), 'none', 'Fokus terlihat');
+  await page.keyboard.press('Enter');
+  assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
+  await page.reload();
+  assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark', 'Tema bertahan');
+  assert.equal(await page.locator('footer a[download]').count(), 1);
+  assert.equal(await page.locator('.footer-big').getAttribute('href'), '/about/');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(origin);
+  const nameSpan = page.locator('[data-swap="name"]');
+  const before = await nameSpan.evaluate(el => getComputedStyle(el).transform);
+  await page.evaluate(() => window.scrollTo(0, 400));
+  await page.waitForFunction(() => document.querySelector('[data-header]')?.getAttribute('data-scrolled') === 'true');
+  assert.notEqual(await nameSpan.evaluate(el => getComputedStyle(el).transform), before, 'Brand swaps on scroll');
+  {
+    await page.goto(`${origin}/about/`);
+    await page.evaluate(() => document.fonts.ready);
+    assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
+    const darkAudit = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+    assert.deepEqual(
+      darkAudit.violations.map(v => ({ id: v.id, elements: v.nodes.map(n => n.target) })),
+      [],
+      '/about/: dark theme accessibility at 1440px',
+    );
+    await page.goto(origin);
+  }
+  results.push({ check: 'Header and footer: nav, blend, theme toggle, footer links', pass: true });
+
+  // Beranda (Task 8): card, tautan, toggle GRID/LIST via keyboard, mode bertahan.
+  {
+    await page.goto(origin);
+    assert.equal(await page.locator('.work-card').count(), p.projects.filter(x => x.visible).length);
+    assert.equal(await page.locator('.work-card a, a.work-card').count(), getDetailProjects(p.projects).length);
+    const listBtn = page.locator('[data-view-toggle="list"]');
+    await listBtn.focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await listBtn.getAttribute('aria-pressed'), 'true');
+    await page.reload();
+    await page.waitForFunction(() => document.querySelector('[data-view]')?.getAttribute('data-view') === 'list');
+    assert.equal(await page.locator('[data-view]').getAttribute('data-view'), 'list', 'Mode bertahan');
+    await page.locator('[data-view-toggle="grid"]').click();
+    // Review Focus 5: navigasi berulang tanpa bocor (konteks motion)
+    const motionCtx = await browser.newContext({
+      reducedMotion: 'no-preference',
+      viewport: { width: 1440, height: 900 },
+    });
+    motionCtx.setDefaultTimeout(10000);
+    const motionPage = await motionCtx.newPage();
+    motionPage.on('pageerror', error => errors.push(error.message));
+    await motionPage.goto(origin + '/');
+    await motionPage.waitForSelector('[data-loader]', { state: 'detached', timeout: 8000 });
+    await motionPage.waitForTimeout(500);
+    const before = await motionPage.evaluate(() => window.ScrollTrigger?.getAll().length ?? 0);
+    for (let i = 0; i < 3; i++) {
+      await motionPage.locator('a[href="/about/"]').first().click();
+      await motionPage.waitForURL('**/about/');
+      await motionPage.locator('a[href="/"]').first().click();
+      await motionPage.waitForURL(origin + '/');
+      await motionPage.waitForTimeout(900);
+    }
+    assert.equal(await motionPage.evaluate(() => window.ScrollTrigger?.getAll().length ?? 0), before);
+    await motionPage.mouse.move(700, 500);
+    await motionPage.mouse.wheel(0, 2000);
+    await motionPage.waitForTimeout(800);
+    assert.ok(await motionPage.evaluate(() => scrollY > 0), 'Scroll tidak terkunci');
+    await motionCtx.close();
+    results.push({
+      check: 'Home: cards, links, GRID/LIST keyboard toggle + persistence, no ScrollTrigger leak',
+      pass: true,
+    });
+  }
+
+  await page.goto(`${origin}/about/`);
+  for (const id of ABOUT_ANCHORS) assert.equal(await page.locator(`#${id}`).count(), 1, id);
+  assert.equal(await page.locator('.credits a[href="https://danu.is-a.dev/"]').count(), 1);
+  assert.equal(await page.locator(`#contact a[href="mailto:${p.contact.email}"]`).count(), 1);
+  assert.equal(await page.locator(`#contact a[href="${p.contact.linkedin}"]`).count(), 1);
   const cvExists = existsSync(`public${p.profile.cv}`);
-  assert.equal(await page.locator('.hero a[download]').count(), cvExists ? 1 : 0);
+  assert.equal(await page.locator('#contact a[download]').count(), cvExists ? 1 : 0);
   if (cvExists) {
     const cvResponse = await page.request.get(`${origin}${p.profile.cv}`);
     assert(cvResponse.ok());
@@ -171,6 +235,7 @@ try {
         `Certificate original changed: ${item.id}`,
       );
   }
+  await page.goto(`${origin}/about/`);
   const groups = page.locator('[data-credential-evidence]');
   assert.equal(await groups.count(), p.credentials.filter(c => c.visible && c.evidence.length > 0).length);
   for (const group of await groups.all()) {
@@ -225,14 +290,23 @@ try {
   const notFound = await page.goto(`${origin}/a-route-that-does-not-exist/`);
   assert.equal(notFound.status(), 404);
   assert.equal(await page.getByRole('heading', { name: p.labels.notFound }).count(), 1);
+  for (const width of [1440, 360]) {
+    await page.setViewportSize({ width, height: 900 });
+    const headerBottom = await page.locator('.site-header').evaluate(el => el.getBoundingClientRect().bottom);
+    const titleTop = await page
+      .getByRole('heading', { name: p.labels.notFound })
+      .evaluate(el => el.getBoundingClientRect().top);
+    assert(titleTop >= headerBottom, `404 heading overlaps header at ${width}px (${titleTop} < ${headerBottom})`);
+  }
   results.push({ check: `${localResources.size} local resources and real 404 routing`, pass: true });
 
   const noJs = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 360, height: 800 } });
   const plain = await noJs.newPage();
   await plain.goto(origin);
   assert.equal(await plain.getByRole('navigation').isVisible(), true);
-  assert.equal(await plain.locator('.featured-project').count(), 3);
+  assert.equal(await plain.locator('.work-card').count(), p.projects.filter(x => x.visible).length);
   assert.equal(await plain.getByRole('heading', { level: 1 }).isVisible(), true);
+  await plain.goto(`${origin}/about/`);
   await plain.locator('[data-credential-evidence]').first().locator('summary').click();
   assert.equal(
     await plain
@@ -254,9 +328,13 @@ try {
   });
 
   await page.goto(origin);
-  assert.equal(await page.locator('[data-spotlight]').isVisible(), false, 'Reduced motion hides the spotlight');
-  assert.equal(await page.locator('.hero-journey').getAttribute('href'), '/journey/');
-  assert.equal(await page.locator('[data-journey-map]').count(), 0, 'Home must not ship the Journey markup');
+  assert.equal(await page.evaluate(() => document.documentElement.classList.contains('lenis')), false);
+  // Halaman Playground (/journey/) sudah dihapus: tidak ada tautan ke sana dan rutenya 404.
+  for (const route of ['/', '/about/']) {
+    await page.goto(`${origin}${route}`);
+    assert.equal(await page.locator('a[href^="/journey"]').count(), 0, `Tautan /journey/ tersisa di ${route}`);
+  }
+  assert.equal((await page.request.get(`${origin}/journey/`)).status(), 404);
   const animated = await browser.newContext({
     reducedMotion: 'no-preference',
     viewport: { width: 1440, height: 1000 },
@@ -265,31 +343,27 @@ try {
   const motionPage = await animated.newPage();
   motionPage.on('pageerror', error => errors.push(error.message));
   await motionPage.goto(origin, { waitUntil: 'networkidle' });
-  const spotlight = motionPage.locator('[data-spotlight]');
-  await motionPage.mouse.move(710, 390);
-  await motionPage.waitForFunction(() => document.querySelector('[data-spotlight]').dataset.active === 'true');
-  assert.equal(await spotlight.evaluate(el => el.style.getPropertyValue('--spot-x')), '710px');
-  assert.equal(await spotlight.evaluate(el => getComputedStyle(el).pointerEvents), 'none');
+  await motionPage.waitForFunction(() => document.documentElement.classList.contains('lenis'));
+  // Teks mask harus benar-benar sampai di posisi akhir (sejajar barisnya), bukan sekadar punya transform.
+  const masksRevealed = () =>
+    motionPage.waitForFunction(() => {
+      const inners = [...document.querySelectorAll('.mask-inner')];
+      return (
+        inners.length > 0 &&
+        inners.every(el => Math.abs(el.getBoundingClientRect().top - el.parentElement.getBoundingClientRect().top) < 1)
+      );
+    });
+  await masksRevealed();
   await motionPage.screenshot({ path: 'artifacts/dark-animated-desktop.png' });
-  await motionPage.emulateMedia({ reducedMotion: 'reduce' });
-  assert.equal(await spotlight.isVisible(), false);
-  await motionPage.emulateMedia({ reducedMotion: 'no-preference' });
-  assert.equal(await motionPage.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(9, 9, 11)');
+  assert.equal(await motionPage.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(255, 255, 255)');
   assert.equal(await motionPage.evaluate(() => getComputedStyle(document.body).cursor), 'auto');
-  // Navigasi menandai seksi yang sedang dibaca.
-  await motionPage.evaluate(() => document.querySelector('#about').scrollIntoView({ block: 'start' }));
-  // Scroll halus melewati #work dulu; tunggu sampai penanda berhenti di #about.
-  await motionPage.waitForFunction(
-    () => document.querySelector('#main-nav a[aria-current]')?.getAttribute('href') === '/#about',
-  );
-  assert.equal(await motionPage.locator('#main-nav a[aria-current]').count(), 1);
-  // Karakter timeline berjalan saat scroll dan titik pengalaman yang dilewati menyala.
-  await motionPage.evaluate(() => document.querySelector('.timeline-entry').scrollIntoView({ block: 'center' }));
-  await motionPage.waitForFunction(() => document.querySelector('.timeline-entry[data-active="true"]'));
-  await motionPage.mouse.wheel(0, 120);
-  await motionPage.waitForFunction(() => document.querySelector('[data-timeline-walker]').dataset.walking === 'true');
-  await motionPage.waitForFunction(() => document.querySelector('[data-timeline-walker]').dataset.walking === 'false');
-  assert.ok(await motionPage.locator('[data-timeline-walker]').isVisible());
+  // Navigasi menandai halaman aktif.
+  await motionPage.goto(`${origin}/projects/supportops-ai/`, { waitUntil: 'networkidle' });
+  await masksRevealed();
+  await motionPage.goto(`${origin}/about/`, { waitUntil: 'networkidle' });
+  await masksRevealed();
+  assert.equal(await motionPage.locator('.site-header nav a[aria-current="page"]').count(), 1);
+  assert.equal(await motionPage.locator('.about-playground').getAttribute('href'), '/story/');
   await motionPage.locator('#credentials').scrollIntoViewIfNeeded();
   await motionPage.evaluate(async () => {
     await Promise.all(
@@ -300,18 +374,122 @@ try {
     );
   });
   await motionPage.screenshot({ path: 'artifacts/certificates-desktop.png' });
+  // Playground /story/: satu layar tanpa footer, WebGL aktif bila tersedia, NEXT/→ memutar tujuh bab lalu kembali ke 01.
+  await motionPage.goto(`${origin}/story/`, { waitUntil: 'networkidle' });
+  const activeNumber = () => motionPage.locator('.story-chapter[data-active] .story-number').textContent();
+  const storySettled = () =>
+    motionPage.waitForFunction(() =>
+      [...document.querySelectorAll('.story-chapter[data-active] .story-line-inner')].every(
+        el => Math.abs(el.getBoundingClientRect().top - el.parentElement.getBoundingClientRect().top) < 1,
+      ),
+    );
+  await storySettled();
+  assert.equal(await activeNumber(), '(01)');
+  assert.equal(await motionPage.evaluate(() => document.documentElement.scrollHeight <= innerHeight), true);
+  assert.equal(await motionPage.locator('.site-footer').count(), 0, 'Tanpa footer di /story/');
+  const webgl = await motionPage.evaluate(() => !!document.createElement('canvas').getContext('webgl'));
+  if (webgl) await motionPage.waitForFunction(() => 'gl' in document.querySelector('[data-story]').dataset);
+  for (let i = 2; i <= p.story.chapters.length; i++) {
+    if (i % 2) await motionPage.keyboard.press('ArrowRight');
+    else await motionPage.locator('.story-next').click();
+    await motionPage.waitForFunction(
+      n => document.querySelector('.story-chapter[data-active] .story-number')?.textContent === n,
+      `(${String(i).padStart(2, '0')})`,
+    );
+    await storySettled();
+    await motionPage.waitForTimeout(500);
+  }
+  await motionPage.locator('.story-next').click();
+  await motionPage.waitForFunction(
+    () => document.querySelector('.story-chapter[data-active] .story-number')?.textContent === '(01)',
+  );
+  assert.equal(await motionPage.locator('.story-chapter[data-active]').count(), 1);
   await animated.close();
+  // Reduced motion: bab berganti seketika tanpa WebGL, dan diumumkan lewat aria-live.
+  await page.goto(`${origin}/story/`, { waitUntil: 'networkidle' });
+  assert.equal(await page.evaluate(() => 'gl' in document.querySelector('[data-story]').dataset), false);
+  await page.locator('.story-next').click();
+  assert.equal(await page.locator('.story-chapter[data-active] .story-number').textContent(), '(02)');
+  assert.equal(await page.locator('.story [aria-live]').textContent(), `(02) ${p.story.chapters[1].title}`);
   const touch = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
   const touchPage = await touch.newPage();
   await touchPage.goto(origin);
-  assert.equal(await touchPage.locator('[data-spotlight]').isVisible(), false, 'Touch screens get no spotlight');
+  await touchPage.waitForFunction(() => 'hydrated' in document.documentElement.dataset);
+  // Pointer kasar: cursor (view) tidak dipasang atau tidak terlihat.
+  const viewCursor = touchPage.locator('[data-view-cursor]');
+  assert.equal((await viewCursor.count()) === 0 || !(await viewCursor.isVisible()), true, 'Tanpa cursor di sentuh');
   await touch.close();
   assert.deepEqual(errors, []);
   results.push({
     check:
-      'Dark theme, mouse-only spotlight, reduced motion, active navigation, timeline walker, native cursor, Journey off the home page',
+      'Dark theme, Lenis smooth scroll, mask reveal, reduced motion, active navigation, native cursor, no /journey/ route, /story/ chapters',
     pass: true,
   });
+  // Loader sekali per sesi + transisi halaman dan Back (Task 7)
+  {
+    const intro = await browser.newContext();
+    const ip = await intro.newPage();
+    await ip.goto(origin);
+    assert.equal(await ip.locator('[data-loader]').isVisible(), true);
+    await ip.waitForSelector('[data-loader]', { state: 'detached', timeout: 8000 });
+    await ip.reload();
+    await ip.waitForSelector('[data-loader]', { state: 'detached', timeout: 8000 });
+    assert.equal(await ip.locator('[data-loader]').count(), 0, 'Loader hanya sekali per sesi');
+    await ip.locator('a[href="/about/"]').first().click();
+    await ip.waitForURL('**/about/');
+    await ip.waitForFunction(
+      () => getComputedStyle(document.querySelector('[data-page-transition]')).visibility === 'hidden',
+    );
+    await ip.goBack();
+    await ip.waitForURL(origin + '/');
+    assert.equal(await ip.locator('[data-page-transition]').evaluate(el => getComputedStyle(el).visibility), 'hidden');
+    assert.equal(await ip.locator('h1').first().isVisible(), true);
+    await intro.close();
+    results.push({ check: 'loader-and-page-transition' });
+  }
+  // Halaman detail proyek: 3 kolom, data-sticky, tautan Next (Task 10)
+  {
+    const pp = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    await pp.goto(`${origin}/projects/supportops-ai/`, { waitUntil: 'networkidle' });
+    assert.equal(await pp.locator('.project-info h1').isVisible(), true);
+    assert.equal((await pp.locator('.project-aside li').count()) >= 3, true);
+    assert.equal(await pp.locator('.project-aside a[href="/projects/hr-policy-rag-assistant/"]').count(), 1);
+    assert.equal(await pp.locator('.back-link').count(), 0);
+    const nextName = await pp.locator('.project-aside a[href="/projects/hr-policy-rag-assistant/"]').innerText();
+    assert.match(nextName, /^Next/i);
+    assert.match(nextName, /\S{3,}/);
+    // Mockup laptop dulu, lalu screenshot halaman penuh; diagram ProjectArt sudah dihapus.
+    assert.equal(await pp.locator('.project-media .project-frame-mockup img').count(), 1, 'satu mockup');
+    assert.equal(await pp.locator('.project-media img').count(), 1 + p.projects[0].gallery.length, 'mockup + galeri');
+    assert.equal(await pp.locator('.project-art').count(), 0, 'tanpa diagram');
+    await pp.waitForFunction(() => document.querySelector('.project-info')?.hasAttribute('data-sticky'));
+    const cols = await pp.evaluate(() =>
+      ['.project-info', '.project-media', '.project-aside'].map(s =>
+        Math.round(document.querySelector(s).getBoundingClientRect().left),
+      ),
+    );
+    assert.equal(new Set(cols).size, 3, `3 kolom di 1440: ${cols}`);
+    const sticky = await pp.locator('.project-info').getAttribute('data-sticky');
+    const info = await pp.locator('.project-info').evaluate(el => ({
+      pos: getComputedStyle(el).position,
+      fits: el.getBoundingClientRect().height <= innerHeight - parseFloat(getComputedStyle(el).top),
+    }));
+    assert.equal(sticky, String(info.fits), 'data-sticky mengikuti tinggi kolom');
+    assert.equal(info.pos, info.fits ? 'sticky' : 'static');
+    await pp.setViewportSize({ width: 1440, height: 300 });
+    await pp.waitForFunction(() => document.querySelector('.project-info').dataset.sticky === 'false');
+    await pp.setViewportSize({ width: 360, height: 800 });
+    const narrow = await pp.evaluate(() => ({
+      lefts: ['.project-info', '.project-media', '.project-aside'].map(s =>
+        Math.round(document.querySelector(s).getBoundingClientRect().left),
+      ),
+      overflow: document.documentElement.scrollWidth > innerWidth,
+    }));
+    assert.equal(new Set(narrow.lefts).size, 1, 'satu kolom di 360');
+    assert.equal(narrow.overflow, false);
+    await pp.close();
+    results.push({ check: 'project-detail-3-column' });
+  }
   await writeFile(
     'artifacts/smoke-results.json',
     JSON.stringify({ date: new Date().toISOString(), browser: browser.version(), results }, null, 2),

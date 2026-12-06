@@ -80,9 +80,21 @@ AWS AI Academy membuktikan kelulusan pelatihan Basic & Beginner; jangan mengubah
 
 ## Tema, ikon, dan animasi
 
-Warna dasar serta tata letak berada di `src/styles/global.css`. `src/components/Icon.tsx` menyediakan ikon SVG lokal dan `TechIcon.tsx` memilih simbol teknologi. Gaya yang khusus komponen (logo organisasi, karakter pixel, latar canvas) ada di `src/styles/components.css`. Tidak ada font ikon atau CDN eksternal.
+Warna dasar serta tata letak berada di `src/styles/global.css`. `src/components/Icon.tsx` menyediakan ikon SVG lokal dan `TechIcon.tsx` memilih simbol teknologi. Gaya yang khusus komponen (logo organisasi, kartu kredensial, ilustrasi proyek) ada di `src/styles/components.css`. Tidak ada font ikon atau CDN eksternal.
 
-Animasi jaringan dan glow cursor berada di `src/scripts/background.ts`, dipasang oleh Client Component `InteractiveBackground.tsx`. Tombol jeda memakai label dari portfolio.labels. Preferensi reduced motion membuat latar statis dan menyembunyikan tombol yang tidak diperlukan. Pada perangkat sentuh, jumlah partikel dikurangi dan respons cursor dinonaktifkan. Pertahankan perilaku tersebut saat mengganti gaya animasi.
+Gerak (loader, mask teks, transisi halaman, parallax, kursor "(view)", pergantian bab Playground) ada di `src/components/motion/` dan memakai GSAP serta Lenis; semuanya mati saat reduced motion. Detail durasi dan easing ada di `DESIGN.md`.
+
+## Playground (`/story/`)
+
+Isi bab ada di `story.chapters` dalam `src/data/portfolio.ts`: judul, paragraf (`null` untuk bab penutup), dan foto beserta kredit fotografer. Tulis hanya hal yang sudah tercatat di data lain (pendidikan, proyek, organisasi), tanpa klaim baru.
+
+Foto adalah foto stok Unsplash (Unsplash License). Sumber asli disimpan di `story/01.jpg`–`story/07.jpg` (diabaikan Git) dan kreditnya di `story/credits.json`. Untuk mengganti satu foto:
+
+1. Unduh foto baru dari unsplash.com dan simpan dengan nama yang sama, misalnya `story/03.jpg`.
+2. Perbarui `image.width`, `image.height` (tinggi setelah lebar diperkecil ke `width`), `alt`, dan `credit` (nama serta URL profil `https://unsplash.com/@...`) bab itu.
+3. Jalankan `npm run assets`. Skrip membuat `public/images/story/03.webp` hitam-putih dan digelapkan agar teks putih tetap terbaca; jangan mengganti WebP secara manual dengan foto terang.
+
+Halaman tanpa footer, satu layar penuh, dan tetap bisa dibaca tanpa JavaScript (semua bab tampil berurutan).
 
 ## Medium
 
@@ -122,12 +134,21 @@ Tanpa URL: halaman tetap berfungsi, tidak ada canonical/sitemap/URL Open Graph a
 
 Tidak satu pun item kosong ini menghalangi build. Semuanya memiliki fallback, nilai null, atau kontrol visibilitas yang sesuai.
 
-## Screenshot, logo, dan lapisan Journey
+## Screenshot dan logo
 
-Setiap screenshot proyek dipetakan lewat `projects[].coverSource` (nama asli dalam `project/`) dan `cover` (path WebP publik, alt, dimensi). `npm run assets` menyiapkan gambar tanpa menimpa aslinya. Lima screenshot implementasi sudah tersedia; MLOps tetap memakai ringkasan tanpa gambar rekaan. Halaman detail menyediakan tautan membuka screenshot penuh. Laporan PDF/DOCX adalah sumber untuk memahami narasi; laporan tidak disalin ke `public/`.
+Gambar proyek mengikuti pola danu.is-a.dev: mockup laptop di beranda dan sebagai gambar pertama halaman detail, lalu screenshot halaman penuh di bingkai abu-abu.
 
-`organizationLogos` menyimpan sembilan logo sumber dan salinan publiknya. `OrganizationLogo.tsx` menyesuaikan background untuk logo putih Museum Catur; logo berwarna mempertahankan warna asli. Credential mengacu ke logo lewat `logo`, sedangkan pengalaman dan ASAH memakai identitas organisasi terkait.
+- `projects[].screenSource`: screenshot (relatif `project/`) yang ditempel ke layar foto laptop `project/mockup-laptop.jpg` (Devin Pickell, Unsplash License; dikreditkan di Credits). Paling pas memakai tangkapan 1440 × 900 (16:10); gambar lain dipotong dari kiri atas.
+- `projects[].cover`: hasil mockup 1600 × 1200 di `public/images/projects/<slug>.webp`.
+- `projects[].gallery`: screenshot halaman penuh. Sumber di `project/` atau `project/screens/<slug>/`, hasil di `public/images/projects/<slug>/NN.webp` (lebar maks 1600; isi `width`/`height` sesuai hasil).
+- Screenshot Desember 2026 diambil dengan menjalankan repo secara lokal: SupportOps memakai akun demo dan draf Ollama; AgriScan memakai model `Model_CNN_256px.keras` dan foto uji `Testing/karat.jpg` dari repo; PestGuard hanya halaman antarmuka karena file model tidak ada di repo. Dashboard PestGuard tidak dipakai karena memuat angka contoh template. HR Policy RAG dan Museum Catur memakai screenshot yang sudah ada (data kebijakan dan kode Museum tidak publik).
 
-Konfigurasi checkpoint ada dalam `portfolio.journey.checkpoints`; `JourneyPanelContent.tsx` membaca profil, proyek, pengalaman, fokus teknis, publikasi, tesis, dan kontak dari data yang sama dengan halaman normal. Bila menambah checkpoint, perbarui jumlah/tata letak pada `src/scripts/journey.ts` (saat ini mengharuskan tepat enam checkpoint) serta pengujian. Teks tesis ada di `portfolio.thesis` dan juga tampil dalam section Research normal.
+`npm run assets` membuat ulang mockup dan galeri tanpa menimpa sumber. Kartu MLOps disembunyikan (`visible: false`) sampai ada tautan repo; jangan membuat gambar rekaan untuknya. Setiap proyek punya `status` (Demo, Completed, Academic project, Coursework) yang tampil sebagai baris STATUS di halaman detail. Laporan PDF/DOCX adalah sumber untuk memahami narasi; laporan tidak disalin ke `public/`.
 
-Untuk melihat intro lagi pada tab yang sudah memilih mode, gunakan tab incognito baru atau hapus key sessionStorage `portfolio-mode`. Tidak ada cookie/akun atau data pengunjung yang dikirim ke server.
+`organizationLogos` menyimpan sepuluh logo sumber (logo NawaTara diambil dari nawatara.com, sumber di `logo/logo-nawatara.png`) dan salinan publiknya. `OrganizationLogo.tsx` menyesuaikan background untuk logo putih Museum Catur; logo berwarna mempertahankan warna asli. Credential mengacu ke logo lewat `logo`, sedangkan pengalaman dan ASAH memakai identitas organisasi terkait.
+
+Skripsi masih tahap proposal. `portfolio.thesis` hanya berisi label, status, dan deskripsi umum, tampil di bagian Research pada `/about/`. Jangan menambah judul atau menyebut proyek mana pun sebagai skripsi sebelum pemilik memastikan. HR Policy RAG Assistant adalah proyek biasa.
+
+Pengalaman magang NawaTara menyebut produk klien (ikamo.id, dawa.leeasy.id, erp-id.leeasy.id, dawa-control.leeasy.id) atas persetujuan pemilik, tanpa metrik. Automation QA Hermes belum ditampilkan sampai ada izin dari NawaTara. CV PDF di `public/documents/` masih memuat teks lama (skripsi, pengalaman) dan perlu diganti terpisah.
+
+Untuk melihat intro lagi pada tab yang sudah memilih mode, gunakan tab incognito baru atau hapus key sessionStorage `intro-played`. Tidak ada cookie/akun atau data pengunjung yang dikirim ke server.

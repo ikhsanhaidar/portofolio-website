@@ -1,0 +1,302 @@
+/* Beranda: hero dua kolom, intro, toggle GRID / LIST, indeks karya. Angka dari artifacts/reference/measurements.json. */
+
+/* Hero: nama depan di kolom kiri, nama belakang mulai tepat di garis 50%. */
+.home-hero {
+  padding-top: 80px;
+}
+.home-name {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  font-size: var(--text-hero);
+  /* Tebal batang acuan ~0.098em; Inter 500 ~0.11em, jadi sedikit lebih ringan. */
+  font-weight: 430;
+  line-height: var(--hero-leading);
+  letter-spacing: var(--hero-tracking);
+}
+.home-name .mask-line:last-child {
+  grid-column: 2;
+}
+.home-mark {
+  display: inline-block;
+  vertical-align: top;
+  margin-left: 0.04em;
+  font-size: 0.3em;
+  letter-spacing: -0.02em;
+}
+.home-intro {
+  max-width: min(27em, 50%);
+  margin: 48px 0 0 50%;
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+/* Toggle GRID / LIST di kolom kanan. Seperti acuan: opsi aktif diredam, opsi lain ink. */
+.work-toggle {
+  display: flex;
+  margin: 115px 0 34px 50%;
+  font-size: var(--text-base);
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.work-toggle-sep {
+  margin-inline: 8px;
+}
+.work-toggle button {
+  padding: 4px 0;
+  margin: -4px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-transform: inherit;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+.work-toggle button[aria-pressed='true'] {
+  color: var(--muted);
+  cursor: default;
+}
+.work-toggle button[aria-pressed='false']:hover {
+  color: var(--muted);
+}
+/* Tanpa JS tombol tidak berfungsi: sembunyikan, ruangnya tetap. */
+html:not([data-js]) .work-toggle {
+  visibility: hidden;
+}
+
+/* GRID: satu kolom baris. 6 kolom sama besar: meta di 1-3, gambar di 4-5 (sepertiga lebar). */
+.work-grid {
+  display: grid;
+  gap: var(--gutter);
+}
+.work-card-link {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  color: inherit;
+}
+.work-card-meta {
+  grid-column: 1 / 4;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-self: start;
+  position: sticky;
+  top: 50vh;
+  font-size: var(--text-sm);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.work-card-meta > * {
+  padding-right: 16px;
+}
+.work-category {
+  color: var(--muted);
+}
+.work-title {
+  font-size: var(--text-lg);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+.work-card-media {
+  grid-column: 4 / 6;
+}
+.parallax-frame,
+.work-card-type {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+.parallax-frame img {
+  position: absolute;
+  top: -7.5%;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  height: 115%;
+  object-fit: cover;
+  will-change: transform;
+}
+.work-card-type {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: var(--text-sm);
+}
+.work-card-type span:last-child {
+  font-size: var(--text-xl);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* LIST: nomor di kiri, judul di garis 50%, kategori rata kanan. */
+.work-row {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+  color: inherit;
+  transition: color 0.35s var(--ease-expo);
+}
+a.work-row::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ink);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.35s var(--ease-expo);
+}
+a.work-row:hover,
+a.work-row:focus-visible {
+  color: var(--bg);
+}
+a.work-row:hover::before,
+a.work-row:focus-visible::before {
+  transform: scaleY(1);
+}
+.work-row-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  padding-block: 8px;
+  line-height: 1.3;
+}
+.work-row-num {
+  padding-top: 2px;
+  font-size: var(--text-sm);
+}
+.work-row-main {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: var(--text-lg);
+}
+.work-row-title {
+  min-width: 0;
+}
+/* Kategori tidak dipatah agar judul panjang yang membungkus lebih dulu. */
+.work-row-category {
+  flex: none;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Cursor (view): putih + difference sehingga selalu kontras dengan isi di bawahnya. */
+.view-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  color: #ffffff;
+  mix-blend-mode: difference;
+  font-size: var(--text-lg);
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+}
+@media (min-width: 641px) {
+  html[data-cursor-on] [data-cursor='view'] {
+    cursor: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .home-intro {
+    font-size: 16.8px;
+  }
+  .work-card-meta,
+  .work-row-num {
+    font-size: var(--text-xs);
+  }
+  .work-title,
+  .work-row-main {
+    font-size: var(--text-base);
+  }
+  .work-row-title {
+    flex: 1 1 0;
+  }
+  .work-row-category {
+    flex: 0 0 auto;
+    max-width: 45%;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-hero {
+    padding-top: 64px;
+  }
+  .home-name {
+    grid-template-columns: 1fr;
+  }
+  .home-name .mask-line:last-child {
+    grid-column: 1;
+    justify-self: end;
+  }
+  .home-intro {
+    max-width: 50%;
+    margin-top: 31px;
+    font-size: 14.4px;
+  }
+  .work-toggle {
+    margin-top: 199px;
+  }
+  .work-card-link {
+    grid-template-columns: 1fr 1fr;
+  }
+  .work-card-meta {
+    grid-column: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .work-title {
+    font-size: var(--text-lg);
+  }
+  .work-card-media {
+    grid-column: 2;
+  }
+  .parallax-frame,
+  .work-card-type {
+    aspect-ratio: 1;
+  }
+  .work-row-main {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .work-row-title {
+    flex: none;
+  }
+  .work-row-category {
+    max-width: none;
+    color: var(--muted);
+    font-size: var(--text-xs);
+    line-height: 1.4;
+    text-align: left;
+    white-space: normal;
+  }
+  a.work-row:hover .work-row-category,
+  a.work-row:focus-visible .work-row-category {
+    color: inherit;
+  }
+  .view-cursor {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parallax-frame img {
+    top: 0;
+    height: 100%;
+    will-change: auto;
+  }
+  .view-cursor {
+    display: none;
+  }
+}

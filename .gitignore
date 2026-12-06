@@ -23,3 +23,5 @@ portfolio-document/SOURCES_AND_VERIFICATION.md
 portfolio-document/verification/*
 !portfolio-document/verification/check-pdf.py
 !portfolio-document/verification/render-pdf.ps1
+
+/story/
