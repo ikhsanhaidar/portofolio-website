@@ -2,6 +2,12 @@
   "name": "mohamad-ikhsan-haidar-ai-portfolio-document",
   "private": true,
   "type": "module",
-  "scripts": { "build": "node build.mjs" },
-  "dependencies": { "playwright": "1.63.0", "sharp": "0.35.6" }
+  "scripts": {
+    "build": "node build.mjs",
+    "book": "node book.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.63.0",
+    "sharp": "0.35.6"
+  }
 }

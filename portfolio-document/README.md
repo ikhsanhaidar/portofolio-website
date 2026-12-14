@@ -31,3 +31,10 @@ Generator memuat font/gambar, memeriksa overflow dan jarak footer, lalu menghasi
 - Screenshot html-page-* adalah preview HTML; pdf-page-* adalah render PDF aktual. Gunakan render PDF untuk pemeriksaan akhir.
 
 Lihat **SOURCES_AND_VERIFICATION.md** untuk asal data, batas klaim, dan informasi yang belum dapat dipastikan.
+
+## Versi buku (flipbook) — Desember 2026
+
+- **book/index.html**: portofolio dalam bentuk buku 18 halaman A5. Di layar lebar tampil dua halaman berdampingan dengan efek balik halaman; di HP satu halaman per geser. Isi diperbarui dari `src/data/portfolio.ts` (magang NawaTara, ketersediaan Februari 2027, sertifikat, domain www.ikhsanhaidar.my.id) dan data audit di **content.mjs**.
+- **book/id.html**: versi Bahasa Indonesia dengan tata letak dan script yang sama. Kedua versi saling bertaut lewat tautan bahasa di bagian atas. Jika isi berubah, ubah keduanya.
+- Edit teks langsung di **book/index.html** dan **book/id.html**; gambar ada di **book/img/**, font Inter di **book/fonts/**.
+- Ekspor PDF: `npm run book --prefix portfolio-document` → **Mohamad_Ikhsan_Haidar_Portfolio_Book.pdf** (Inggris) dan **Mohamad_Ikhsan_Haidar_Buku_Portofolio.pdf** (Indonesia). Build gagal jika ada halaman yang meluap atau gambar rusak; `SHOTS=1` menyimpan screenshot tiap halaman ke **verification/book-en-*.png** dan **verification/book-id-*.png**.

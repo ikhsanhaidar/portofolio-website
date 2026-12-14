@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buku portofolio Ikhsan Haidar</title>
+<meta name="claude:search" content="Buku portofolio seorang calon AI engineer dalam bahasa Indonesia yang dibaca seperti buku cetak: sampul foto, daftar isi, profil, magang, tiga studi kasus, karya lain, pendidikan, sertifikat, riset, dan sampul belakang berisi kontak. Layar lebar menampilkan dua halaman dengan efek balik halaman 3D; di ponsel satu halaman per geser. Tata letak hitam-putih bergaya editorial dengan huruf Inter dan tangkapan layar proyek, juga bisa dicetak sebagai PDF A5.">
+<style>
+@font-face{font-family:Inter;src:url(fonts/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--desk:light-dark(#e6e5e1,#111);--fg:light-dark(#111,#ececec);--mute:light-dark(#5a5a5a,#a5a5a5);--btn:light-dark(#fff,#222);--ink:#0d0d0d;--ink2:#5e5e5e;--line:rgba(0,0,0,.15);--tint:#f2f2ef;--turn:.85s;--sans:Inter,'Helvetica Neue',Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--desk);color:var(--fg);font:15px/1.5 var(--sans);overflow-x:clip;display:flex;flex-direction:column;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;max-width:1240px;width:100%;margin:0 auto 6px}
+.bar p{margin:0;font-weight:600;letter-spacing:-.02em}
+.bar span{color:var(--mute);font-weight:400;font-size:13px;letter-spacing:0}
+.stage{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
+.ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.ctl>button{width:44px;height:44px;border-radius:50%;border:0;background:var(--btn);cursor:pointer;font-size:18px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.ctl>button:disabled{opacity:.35;cursor:default}
+.where{font-size:13px;color:var(--mute);min-width:11ch;text-align:center}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:0;margin:0;padding:0;list-style:none}
+.dots button{width:22px;height:30px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.dots button::before{content:"";width:7px;height:7px;border-radius:50%;background:color-mix(in srgb,var(--fg) 25%,transparent)}
+.dots button[aria-current=true]::before{background:var(--fg)}
+
+/* paper */
+.sheet{position:relative;aspect-ratio:148/210;container-type:size;background:#fff;color:var(--ink)}
+.page{position:absolute;inset:0;overflow:hidden;padding:9.68cqi 7.48cqi 10.56cqi;display:flex;flex-direction:column;gap:2.82cqi;font-size:2.64cqi;line-height:1.45;letter-spacing:-.006em;font-family:var(--sans)}
+.page p,.page h2,.page h3,.page ul,.page ol,.page figure{margin:0}
+.rh,.fo{position:absolute;left:7.48cqi;right:7.48cqi;display:flex;justify-content:space-between;gap:2.64cqi;font-size:1.94cqi;font-weight:500;color:var(--ink2);margin:0}
+.rh{top:4.05cqi}
+.fo{bottom:3.87cqi;border-top:0.18cqi solid var(--ink);padding-top:1.23cqi;color:var(--ink)}
+.lab{font-size:2.11cqi;font-weight:600;color:var(--ink2);letter-spacing:0}
+.page h2{font-size:7.39cqi;font-weight:600;letter-spacing:-.05em;line-height:.98}
+.page h3{font-size:2.9cqi;font-weight:600;letter-spacing:-.02em;line-height:1.25;margin-bottom:0.7cqi}
+.sub{font-size:3.61cqi;font-weight:500;letter-spacing:-.025em;line-height:1.2}
+.sm{font-size:2.24cqi;line-height:1.42;color:var(--ink2)}
+.lead{font-size:3.08cqi;line-height:1.42;letter-spacing:-.015em}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4.4cqi}
+.rule{border-top:0.18cqi solid var(--line);padding-top:2.29cqi}
+.box{background:var(--tint);padding:2.64cqi 2.99cqi}
+.bleed{margin:-9.68cqi -7.48cqi 0;height:58.08cqi;overflow:hidden;background:#eee}
+.bleed img{width:100%;height:100%;object-fit:cover;display:block}
+.fig img{width:100%;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:1.06cqi}
+.chips span{border:0.18cqi solid var(--line);border-radius:4.4cqi;padding:0.44cqi 1.58cqi;font-size:2.02cqi}
+.mt{margin-top:auto}
+.pg a{text-decoration:none;border-bottom:0.18cqi solid var(--line)}
+
+/* cover */
+.cover{padding:0;color:#fff;background:#222}
+.cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.cover::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0) 38%,rgba(0,0,0,0) 55%,rgba(0,0,0,.82))}
+.cover>img{z-index:0}.cover::before{z-index:1}.cv-top,.cv-name,.cv-foot{z-index:2}
+.cv-top{position:absolute;top:4.4cqi;left:5.28cqi;right:5.28cqi;display:flex;justify-content:space-between;font-size:2.11cqi;font-weight:500}
+.cv-name{position:absolute;top:9cqi;left:5cqi;font-size:21cqi;font-weight:600;letter-spacing:-.07em;line-height:.84}
+.cv-foot{position:absolute;left:5.28cqi;right:5.28cqi;bottom:5.28cqi;display:flex;flex-direction:column;gap:1.41cqi}
+.cv-foot .sub{font-size:4.58cqi}
+.cv-foot p{font-size:2.29cqi;opacity:.9}
+.cv-foot .row{display:flex;justify-content:space-between;gap:2.64cqi;border-top:0.18cqi solid rgba(255,255,255,.6);padding-top:1.41cqi;margin-top:1.41cqi}
+
+/* contents */
+.toc{list-style:none;padding:0;display:flex;flex-direction:column}
+.toc button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:1fr auto;gap:2.64cqi;align-items:baseline;padding:1.15cqi 0;border-bottom:0.18cqi solid var(--line)}
+.toc b{font-size:2.9cqi;font-weight:600;letter-spacing:-.025em}
+.toc small{display:block;font-size:2.11cqi;color:var(--ink2);font-weight:400;margin-top:0.26cqi}
+.toc em{font-style:normal;font-size:2.82cqi;font-variant-numeric:tabular-nums}
+.toc button:hover b{text-decoration:underline;text-underline-offset:0.53cqi}
+.toc button:focus-visible{outline:0.44cqi solid var(--ink)}
+
+/* facts */
+.facts{display:grid;grid-template-columns:19.36cqi 1fr;border-top:0.35cqi solid var(--ink)}
+.facts dt,.facts dd{margin:0;padding:1.5cqi 0;border-bottom:0.18cqi solid var(--line)}
+.facts dt{font-size:2.2cqi;color:var(--ink2);font-weight:500}
+.facts dd{font-size:2.51cqi;line-height:1.35}
+.portrait{display:grid;grid-template-columns:23.76cqi 1fr;gap:3.96cqi;align-items:end}
+.col{display:flex;flex-direction:column;gap:2cqi}.portrait img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 52%;display:block}
+
+/* focus */
+.focus{display:flex;flex-direction:column;border-top:0.35cqi solid var(--ink)}
+.focus li{list-style:none;display:grid;grid-template-columns:24.64cqi 1fr;gap:2.64cqi;padding:2.11cqi 0;border-bottom:0.18cqi solid var(--line)}
+.focus b{font-size:2.73cqi;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.focus span{font-size:2.46cqi;line-height:1.4}
+.ul{padding-left:3.17cqi;display:flex;flex-direction:column;gap:1.14cqi}
+.ul li::marker{color:var(--ink2)}
+
+/* experience */
+.org{display:flex;justify-content:space-between;align-items:center;gap:2.64cqi;border-top:0.35cqi solid var(--ink);padding-top:2.11cqi}
+.org img{height:5.81cqi;width:auto}
+.work{display:flex;flex-direction:column}
+.work li{list-style:none;display:grid;grid-template-columns:17.6cqi 1fr;gap:2.64cqi;padding:1.94cqi 0;border-bottom:0.18cqi solid var(--line)}
+.work li>b{font-size:2.29cqi;font-weight:600}
+.work li span{font-size:2.46cqi;line-height:1.4}
+.work .now{background:#0d0d0d;color:#fff;margin:0 -2.11cqi;padding:2.11cqi;border:0}
+.work .now>b{color:#fff}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.46cqi}
+.node{position:relative;border:0.22cqi solid var(--ink);padding:1.41cqi 1.23cqi;font-size:2.02cqi;line-height:1.25;color:var(--ink2);display:flex;flex-direction:column;justify-content:center}
+.node b{display:block;font-size:2.24cqi;color:var(--ink);font-weight:600;margin-bottom:0.35cqi}
+.node.dk{background:var(--ink);color:#d8d8d8}.node.dk b{color:#fff}
+.node+.node::before{content:"\2192";position:absolute;left:-2.24cqi;top:50%;transform:translateY(-50%);font-size:1.94cqi;color:var(--ink)}
+.flowlab{font-size:2.02cqi;font-weight:600;color:var(--ink2);margin:0.88cqi 0 -1.23cqi}
+
+/* evaluation */
+.eval{border-top:0.35cqi solid var(--ink)}
+.eval div{display:grid;grid-template-columns:16.72cqi 1fr;gap:2.64cqi;padding:1.94cqi 0;border-bottom:0.18cqi solid var(--line)}
+.eval dt{font-size:2.38cqi;font-weight:600;line-height:1.25}
+.eval dd{margin:0}
+.eval dd b{display:block;font-size:2.51cqi;font-weight:600;line-height:1.3;margin-bottom:0.53cqi;letter-spacing:-.01em}
+.eval dd span{font-size:2.2cqi;line-height:1.4;color:var(--ink2);display:block}
+
+/* metrics */
+.mets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.64cqi;border-top:0.35cqi solid var(--ink);padding-top:2.11cqi}
+.mets b{display:block;font-size:7.04cqi;font-weight:600;letter-spacing:-.06em;line-height:1}
+.mets span{display:block;font-size:2.11cqi;line-height:1.3;color:var(--ink2);margin-top:0.88cqi}
+.formula{font-size:2.99cqi;font-weight:600;letter-spacing:-.02em;line-height:1.35}
+
+/* more work */
+.proj{display:grid;grid-template-columns:27.28cqi 1fr;gap:3.52cqi;border-top:0.35cqi solid var(--ink);padding-top:2.29cqi}
+.proj img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.proj h3{font-size:3.52cqi;margin:0.35cqi 0 0.88cqi}
+.proj p{font-size:2.29cqi;line-height:1.4}
+.proj p+p{margin-top:0.88cqi}
+
+/* education & credentials */
+.gpa{display:flex;align-items:baseline;gap:1.76cqi}
+.gpa b{font-size:17.6cqi;font-weight:600;letter-spacing:-.07em;line-height:.85}
+.gpa span{font-size:2.64cqi;color:var(--ink2)}
+.creds{display:flex;flex-direction:column;border-top:0.35cqi solid var(--ink)}
+.creds li{list-style:none;display:grid;grid-template-columns:6.16cqi 1fr;gap:2.64cqi;padding:1.67cqi 0;border-bottom:0.18cqi solid var(--line)}
+.creds li>b{font-size:4.4cqi;font-weight:600;letter-spacing:-.05em;line-height:1}
+.creds strong{display:block;font-size:2.55cqi;font-weight:600;letter-spacing:-.015em;line-height:1.25}
+.creds span{display:block;font-size:2.16cqi;line-height:1.38;color:var(--ink2);margin-top:0.35cqi}
+.bars{display:flex;flex-direction:column;gap:1.06cqi}
+.bars div{display:grid;grid-template-columns:21.12cqi 1fr 4.4cqi;align-items:center;gap:1.76cqi;font-size:2.2cqi}
+.bars i{display:block;height:2.11cqi;background:var(--ink)}
+.bars em{font-style:normal;font-weight:600;text-align:right}
+.logos{display:flex;align-items:center;gap:3.52cqi;flex-wrap:wrap}
+.logos img{height:5.6cqi;width:auto}
+
+/* leadership */
+.tl{display:flex;flex-direction:column;border-top:0.35cqi solid var(--ink)}
+.tl li{list-style:none;display:grid;grid-template-columns:18.48cqi 1fr;gap:2.64cqi;padding:1.76cqi 0;border-bottom:0.18cqi solid var(--line)}
+.tl li>span{font-size:2.11cqi;color:var(--ink2);line-height:1.35}
+.tl strong{display:block;font-size:2.55cqi;font-weight:600;line-height:1.25;letter-spacing:-.015em}
+.tl small{display:block;font-size:2.11cqi;color:var(--ink2);margin:0.26cqi 0 0.53cqi}
+.tl p{font-size:2.29cqi;line-height:1.38}
+
+/* back cover */
+.back{background:#0d0d0d;color:#fff;--ink2:#a9a9a9;--line:rgba(255,255,255,.22)}
+.back h2{font-size:11cqi;letter-spacing:-.065em;line-height:.9}
+.back .facts{border-color:#fff}
+.back .fo{border-color:#fff;color:#fff}
+.back a{color:#fff}
+
+/* flipbook: wide screens */
+.spread{display:none;--ph:min(calc(100dvh - 138px),calc((100vw - 96px) / 2 * 210 / 148),880px);--pw:calc(var(--ph) * 148 / 210);padding:6px 0 10px}
+.book{position:relative;width:calc(var(--pw) * 2);height:var(--ph);perspective:3200px;transition:transform var(--turn) cubic-bezier(.3,.1,.2,1)}
+.book[data-k="0"]{transform:translateX(calc(var(--pw) * -.5))}
+.book[data-end]{transform:translateX(calc(var(--pw) * .5))}
+.book::before{content:"";position:absolute;inset:2% 1.5% -1.5%;background:rgba(0,0,0,.3);filter:blur(22px);z-index:-1;transition:left var(--turn),right var(--turn)}
+.book[data-k="0"]::before{left:51%}.book[data-end]::before{right:51%}
+.leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-style:preserve-3d;transform-origin:left center;transition:transform var(--turn) cubic-bezier(.3,.1,.2,1)}
+.leaf.flipped{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;cursor:pointer}
+.face.back{transform:rotateY(180deg)}
+.face .sheet{position:absolute;inset:0;aspect-ratio:auto}
+.face .sheet::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5}
+.face.front .sheet::after{background:linear-gradient(90deg,rgba(0,0,0,.16),rgba(0,0,0,.03) 4%,transparent 9%)}
+.face.back .sheet::after{background:linear-gradient(270deg,rgba(0,0,0,.18),rgba(0,0,0,.03) 4%,transparent 9%)}
+.leaf.moving .face .sheet::after{animation:shade var(--turn) ease-in-out}
+@keyframes shade{50%{background-color:rgba(0,0,0,.12)}}
+
+/* phones: one page at a time */
+.strip{--mpw:min(calc(100vw - 32px),560px);position:relative;width:100%;display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px calc(50% - var(--mpw) / 2) 14px;scrollbar-width:none;overscroll-behavior-x:contain}
+.strip::-webkit-scrollbar{display:none}
+.strip .sheet{flex:0 0 var(--mpw);scroll-snap-align:center;box-shadow:0 2px 4px rgba(0,0,0,.18),0 14px 30px rgba(0,0,0,.18)}
+@media (min-width:900px) and (min-height:560px){.spread{display:block}.strip{display:none}}
+@media (max-width:600px){.dots{display:none}.bar>span{font-size:0}.bar>span a{font-size:13px}}
+@media (prefers-reduced-motion:reduce){:root{--turn:0s}.strip{scroll-behavior:auto}}
+
+@page{size:148mm 210mm;margin:0}
+@media print{
+  html,body{height:auto;display:block;padding:0;background:#fff}
+  .bar,.ctl,.spread{display:none!important}
+  .strip{display:block;overflow:visible;padding:0;gap:0}
+  .strip .sheet{width:148mm;height:210mm;box-shadow:none;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .strip .sheet:last-child{break-after:auto}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <p>Ikhsan Haidar <span>Buku portofolio · Edisi Desember 2026</span></p>
+  <span>Tekan tombol panah atau klik halaman untuk membalik · <a href="index.html" lang="en">English</a></span>
+</header>
+
+<main class="stage">
+<div class="spread"><div class="book" id="book" data-k="0"></div></div>
+
+<div class="strip" id="pages">
+
+<!-- 1 · sampul -->
+<div class="sheet"><article class="page cover">
+  <img src="img/portrait.jpg" alt="Mohamad Ikhsan Haidar tersenyum, memakai kemeja cokelat dan celana krem, berdiri di halaman taman berumput.">
+  <div class="cv-top"><span>Portofolio</span><span>Desember 2026</span></div>
+  <h1 class="cv-name">Ikhsan<br>Haidar</h1>
+  <div class="cv-foot">
+    <p class="sub">Calon AI Engineer yang membangun AI praktis, dari model sampai aplikasi.</p>
+    <p>Machine learning · Retrieval-augmented generation · Computer vision · Integrasi backend</p>
+    <div class="row"><span>Mohamad Ikhsan Haidar</span><span>www.ikhsanhaidar.my.id</span></div>
+  </div>
+</article></div>
+
+<!-- 2 · daftar isi -->
+<div class="sheet" data-sec="Daftar isi"><article class="page">
+  <h2>Daftar isi</h2>
+  <ol class="toc">
+    <li><button data-go="3"><span><b>Profil</b><small>Siapa saya dan peluang yang saya cari</small></span><em>3</em></button></li>
+    <li><button data-go="5"><span><b>Pengalaman</b><small>Software Engineer Intern di NawaTara</small></span><em>5</em></button></li>
+    <li><button data-go="6"><span><b>SupportOps AI</b><small>AI terapan dengan batas persetujuan</small></span><em>6</em></button></li>
+    <li><button data-go="10"><span><b>HR Policy RAG Assistant</b><small>Jawaban yang menyebut sumbernya</small></span><em>10</em></button></li>
+    <li><button data-go="12"><span><b>AgriScan AI</b><small>Computer vision dengan aturan lingkungan</small></span><em>12</em></button></li>
+    <li><button data-go="14"><span><b>Karya lain</b><small>PestGuard dan Museum Catur Indonesia</small></span><em>14</em></button></li>
+    <li><button data-go="15"><span><b>Pendidikan &amp; belajar</b><small>Kuliah, sertifikat, dan catatan belajar</small></span><em>15</em></button></li>
+    <li><button data-go="17"><span><b>Riset &amp; organisasi</b><small>Artikel jurnal dan kepengurusan</small></span><em>17</em></button></li>
+    <li><button data-go="18"><span><b>Kontak</b><small>Mari membangun sesuatu yang berguna</small></span><em>18</em></button></li>
+  </ol>
+  <div class="box mt">
+    <h3>Cara membaca angka di buku ini</h3>
+    <p class="sm">Setiap proyek memisahkan apa yang saya bangun dari apa yang didukung bukti. Angkanya berasal dari audit tercatat, laporan evaluasi tersimpan, atau laporan akademik, dan cakupan serta batasnya ditulis di dekatnya.</p>
+  </div>
+</article></div>
+
+<!-- 3 · profil -->
+<div class="sheet" data-sec="Profil"><article class="page">
+  <p class="lab">Profil</p>
+  <h2>Menghubungkan machine learning dengan perangkat lunak yang dipakai orang.</h2>
+  <div class="portrait">
+    <img src="img/portrait.jpg" alt="">
+    <div class="col"><p class="lead">Saya Mohamad Ikhsan Haidar, mahasiswa Teknik Informatika Universitas Bina Insani yang sedang menuju karier sebagai AI engineer.</p><p class="sm">Proyek saya mencakup computer vision, asisten berbasis dokumen, dan alur kerja aplikasi yang dibantu AI. Saya selalu ingin memahami keputusan, cara evaluasi, dan batas dari setiap sistem yang saya buat.</p></div>
+  </div>
+  <dl class="facts">
+    <dt>Saat ini</dt><dd>Software Engineer Intern di NawaTara, Bekasi</dd>
+    <dt>Tersedia</dt><dd>Terbuka untuk peluang baru mulai Februari 2027</dd>
+    <dt>Mencari</dt><dd>Magang · Paruh waktu / freelance · Kolaborasi</dd>
+    <dt>Pola kerja</dt><dd>Remote · Hybrid · On-site, di Bekasi, Jakarta, dan sekitarnya</dd>
+    <dt>Bahasa</dt><dd>Indonesia (penutur asli) · Inggris (menengah)</dd>
+  </dl>
+</article></div>
+
+<!-- 4 · fokus -->
+<div class="sheet" data-sec="Profil"><article class="page">
+  <p class="lab">Fokus teknis</p>
+  <h2>Alat yang saya pakai.</h2>
+  <ul class="focus">
+    <li><b>Model &amp; persepsi</b><span>Python, scikit-learn, TensorFlow / Keras, OpenCV</span></li>
+    <li><b>Retrieval &amp; bahasa</b><span>Ingesti dokumen, pencarian semantik, Qdrant, Ollama</span></li>
+    <li><b>Perangkat lunak &amp; alur kerja</b><span>FastAPI, Flask, React, Next.js, TypeScript, PostgreSQL, SQL, Docker</span></li>
+    <li><b>Quality assurance</b><span>Pengujian black-box, pengujian peran dan hak akses, pengujian alur bisnis, pelaporan bug</span></li>
+  </ul>
+  <div class="box">
+    <h3>Kebiasaan yang saya bawa ke setiap proyek</h3>
+    <ul class="ul sm">
+      <li><b>Setiap lapisan dievaluasi sendiri.</b> Skor classifier, skor retrieval, dan jawaban yang dihasilkan model adalah klaim yang berbeda.</li>
+      <li><b>Tindakan sensitif tetap diputuskan manusia.</b> AI menyusun draf dan memberi saran, sedangkan persetujuan tetap ada di tangan orang.</li>
+      <li><b>Batas ditulis di samping angka.</b> Dataset sintetis yang kecil saya laporkan apa adanya.</li>
+    </ul>
+  </div>
+  <p class="sm mt">Di luar kode, organisasi mahasiswa dan kegiatan fasilitasi teknologi memberi saya ruang untuk melatih komunikasi, koordinasi, dan kepemimpinan.</p>
+</article></div>
+
+<!-- 5 · NawaTara -->
+<div class="sheet" data-sec="Pengalaman"><article class="page">
+  <p class="lab">Pengalaman · Magang</p>
+  <h2>Membangun untuk klien sungguhan.</h2>
+  <div class="org">
+    <div><h3 style="margin:0">Software Engineer Intern</h3><p class="sm">PT Nawasena Nusantara Teknologi (NawaTara) · Bekasi · Hybrid<br>Oktober 2026 – sekarang</p></div>
+    <img src="img/nawatara.webp" alt="NawaTara Tech">
+  </div>
+  <p>Saya membangun dan mengembangkan aplikasi web Next.js sesuai kebutuhan klien, lalu menguji peran pengguna dan alur bisnis di baliknya.</p>
+  <ul class="work">
+    <li><b>ikamo.id</b><span>Membangun platform alumni IKAMO POLMAN Bandung dari awal sampai selesai.</span></li>
+    <li><b>Le easy ERP</b><span>Membangun fitur freelancer dan biaya gaji, serta fitur manajemen aset dengan integrasi peta untuk dawa.leeasy.id dan erp-id.leeasy.id. Keduanya sudah di-deploy.</span></li>
+    <li><b>Quality assurance</b><span>Menjalankan pengujian black-box, alur bisnis, serta peran dan hak akses pada dawa-control.leeasy.id, lalu melaporkan bug ke tim pengembang.</span></li>
+    <li class="now"><b>Sedang dikerjakan</b><span>Membangun alat otomasi QA berbantuan AI untuk tim.</span></li>
+  </ul>
+</article></div>
+
+<!-- 6 · SupportOps pembuka -->
+<div class="sheet" data-sec="SupportOps AI"><article class="page">
+  <figure class="bleed"><img src="img/supportops-ai.jpg" alt="Meja kerja agen SupportOps AI di laptop: antrean tiket, detail tiket, dan draf jawaban berbasis kebijakan."></figure>
+  <p class="lab">Studi kasus · AI terapan dan integrasi backend</p>
+  <h2>SupportOps AI</h2>
+  <p class="sub">AI membantu menyusun jawaban, manusia memegang tindakannya.</p>
+  <p>Aplikasi layanan pelanggan berbahasa Indonesia yang menghubungkan klasifikasi tiket, pencarian kebijakan, dan penyusunan draf jawaban dengan alur pembatalan pesanan yang harus disetujui administrator.</p>
+  <p class="sm">Prototipe belajar lokal · Data layanan pelanggan sintetis berbahasa Indonesia</p>
+  <div class="chips mt"><span>React</span><span>TypeScript</span><span>FastAPI</span><span>SQLAlchemy</span><span>SQLite</span><span>scikit-learn</span><span>Ollama</span><span>Docker</span></div>
+</article></div>
+
+<!-- 7 · SupportOps masalah + alur -->
+<div class="sheet" data-sec="SupportOps AI"><article class="page">
+  <div class="two">
+    <div><h3>Masalah</h3><p class="sm">Agen perlu memahami tiket, menemukan kebijakan yang berlaku, lalu menyiapkan jawaban. Membatalkan pesanan juga butuh otorisasi, status pesanan terkini, dan catatan perubahan.</p></div>
+    <div><h3>Kontribusi saya</h3><p class="sm">Saya menghubungkan antarmuka React/TypeScript, layanan FastAPI, komponen AI, dan alur pembatalan, beserta data demo sintetis, tes alur kerja, dan evaluasi AI terpisah.</p></div>
+  </div>
+  <figure class="fig"><img src="img/supportops-agent.jpg" alt="Meja kerja agen dengan tiket pembatalan, draf jawaban dari Ollama, dan sumber kebijakan yang ditemukan." style="aspect-ratio:21/9;object-fit:cover;object-position:top"></figure>
+  <h3 style="margin:0">Dua jalur, satu batas otorisasi</h3>
+  <p class="flowlab">Jalur bantuan</p>
+  <div class="flow">
+    <div class="node"><b>UI React</b>Pelanggan / agen</div>
+    <div class="node dk"><b>FastAPI</b>Cek peran</div>
+    <div class="node"><b>Klasifikasi, cari</b>TF-IDF</div>
+    <div class="node"><b>Draf, tinjau</b>Ollama atau cadangan</div>
+  </div>
+  <p class="flowlab">Jalur tindakan sensitif</p>
+  <div class="flow">
+    <div class="node"><b>Usulan agen</b>Pembatalan</div>
+    <div class="node dk"><b>Persetujuan admin</b>Parameter terkunci</div>
+    <div class="node"><b>Cek ulang status</b>Versi / status</div>
+    <div class="node"><b>Transaksi</b>Pesanan + audit</div>
+  </div>
+  <p class="sm">Keluaran AI membantu agen menyiapkan jawaban, tetapi tidak menyetujui atau menjalankan pembatalan. Keputusan akhir ada pada pemeriksaan di backend.</p>
+</article></div>
+
+<!-- 8 · SupportOps evaluasi -->
+<div class="sheet" data-sec="SupportOps AI"><article class="page">
+  <p class="lab">Audit tercatat · 16 September 2026 · Data sintetis</p>
+  <h2>Setiap lapisan dievaluasi sendiri.</h2>
+  <dl class="eval">
+    <div><dt>Perilaku aplikasi</dt><dd><b>17 tes backend, 1 tes frontend, dan 1 skenario E2E di browser lulus.</b><span>Ke-17 tes backend yang sama lulus di host dan di container, dan hanya dihitung sekali. Skenario E2E mencakup alur pelanggan → agen → admin beserta pembatasan aksesnya.</span></dd></div>
+    <div><dt>Classifier tiket</dt><dd><b>Macro-F1 0,5675 · akurasi 58,33% · tinjauan manual 7/12.</b><span>Model regresi logistik yang dibekukan, diuji sekali pada holdout berisi 12 contoh sintetis, dua per kelas. Tidak ada penyetelan ulang setelah holdout dibuka.</span></dd></div>
+    <div><dt>Pencarian kebijakan</dt><dd><b>Recall@1 = Recall@3 = 1,0 pada 4 kasus yang bisa dijawab.</b><span>Totalnya tujuh kasus retrieval sintetis. Angka ini mengukur ketepatan menemukan sumber, jadi tidak menggambarkan akurasi classifier atau mutu jawaban secara keseluruhan.</span></dd></div>
+    <div><dt>Generasi LLM</dt><dd><b>9 dari 9 jawaban memakai inferensi Ollama sungguhan, tanpa jawaban cadangan.</b><span>Empat kasus pengembangan dan lima kasus holdout. Satu jawaban tentang pembayaran ganda belum lengkap dan agak kurang tepat, sehingga sembilan jawaban itu tidak sama dengan skor mutu 100%.</span></dd></div>
+  </dl>
+</article></div>
+
+<!-- 9 · SupportOps keputusan -->
+<div class="sheet" data-sec="SupportOps AI"><article class="page">
+  <p class="lab">Keputusan rekayasa</p>
+  <div class="rule"><h3>Retrieval ringan dengan kompromi yang jelas</h3><p>TF-IDF tingkat kata dan karakter membuat aplikasi lokal selalu berjalan dengan hasil yang sama tanpa perlu mengunduh model embedding, dan indeksnya yang kecil cukup dicari di memori. Kelemahannya ada pada parafrase yang asing dan campur kode bahasa.</p></div>
+  <div class="rule"><h3>Persetujuan terikat pada tindakan yang dimaksud</h3><p>Saat disetujui, sistem mencatat hash parameter dan versi pesanan. Sebelum dijalankan, otorisasi dan status diperiksa ulang, lalu pesanan dan log audit diperbarui dalam satu transaksi, sehingga efek internal SQLite terjadi paling banyak sekali.</p></div>
+  <div class="box"><h3>Kegagalan yang dicatat terbuka</h3><p class="sm">Draf untuk kasus pembayaran ganda tidak menyebut langkah eskalasi dan larangan refund langsung. Audit memisahkan jawaban yang belum lengkap dari klaim yang tidak berdasar, dan temuan ini menjadi alasan tinjauan manusia tetap dipertahankan di alur kerja.</p></div>
+  <div class="rule"><h3>Batas dan langkah berikutnya</h3><p class="sm">Buktinya masih terbatas: dataset sintetis kecil, tingkat tinjauan classifier 58,33%, satu alur E2E di browser, dan operasi toko yang disimulasikan. Langkah berikutnya adalah set evaluasi yang lebih besar dan belum tersentuh, serta pengujian pemulihan saat layanan eksternal gagal.</p></div>
+  <p class="sm pg mt">Repositori: <a href="https://github.com/ikhsanhaidar/supportops-ai">github.com/ikhsanhaidar/supportops-ai</a><br>Audit: <a href="https://github.com/ikhsanhaidar/supportops-ai/blob/main/docs/final-audit.md">docs/final-audit.md</a> · revisi lokal 672ad34</p>
+</article></div>
+
+<!-- 10 · HR pembuka -->
+<div class="sheet" data-sec="HR Policy RAG Assistant"><article class="page">
+  <figure class="bleed"><img src="img/hr-policy-rag-assistant.jpg" alt="HR Policy RAG Assistant di laptop: pertanyaan kebijakan dijawab beserta sumbernya."></figure>
+  <p class="lab">Studi kasus · Retrieval-augmented generation</p>
+  <h2>HR Policy RAG Assistant</h2>
+  <p class="sub">Jawaban yang bisa ditelusuri sampai ke sumbernya.</p>
+  <p>Aplikasi lokal yang sudah selesai untuk menjawab pertanyaan kebijakan SDM berbahasa Indonesia dari tiga dokumen kebijakan sintetis, lewat FastAPI dan Streamlit, dan tetap bisa menjawab “saya tidak tahu”.</p>
+  <div class="flow mt">
+    <div class="node"><b>Kebijakan Markdown</b>Potongan per judul</div>
+    <div class="node"><b>Embedding&shy;Gemma</b>Vektor 768 dimensi</div>
+    <div class="node"><b>Qdrant</b>Top-3, skor ≥ 0,50</div>
+    <div class="node dk"><b>Ollama · Qwen 2.5</b>Jawaban + sumber</div>
+  </div>
+</article></div>
+
+<!-- 11 · HR rincian -->
+<div class="sheet" data-sec="HR Policy RAG Assistant"><article class="page">
+  <div class="rule"><h3>Kontribusi saya</h3><p>Saya mengerjakan ingesti Markdown, metadata sumber, integrasi API dan UI, serta evaluasi retrieval dan RAG yang terpisah, yang menghubungkan EmbeddingGemma, Qdrant, dan Qwen 2.5 yang berjalan lokal.</p></div>
+  <div class="rule"><h3>Keputusan desain</h3><p>Bagian yang terlalu panjang dipotong per judul dengan jendela 250 kata dan tumpang tindih 40 kata. Retrieval mengambil tiga hasil teratas dan membuang skor di bawah 0,50. Jika tidak ada konteks yang memenuhi syarat, aplikasi mengembalikan jawaban tetap tanpa memanggil LLM.</p></div>
+  <div class="mets">
+    <div><b>12/12</b><span>Kasus positif ditemukan dalam 3 teratas</span></div>
+    <div><b>6/6</b><span>Kasus benchmark RAG lulus</span></div>
+    <div><b>25,2 dtk</b><span>Rata-rata waktu jawaban positif</span></div>
+  </div>
+  <p class="sm">Laporan yang tersimpan menolak 3 dari 3 kueri retrieval yang tidak didukung dokumen. Pengujian RAG mencakup empat kasus yang bisa dijawab dan dua yang tidak, dengan memeriksa sumber, kata kunci, dan sitasi. Garis dasar sintetis sekecil ini belum membuktikan akurasi di lingkungan produksi.</p>
+  <div class="box"><h3>Batas dan langkah berikutnya</h3><p class="sm">Belum ada reranker, autentikasi, atau penghapusan potongan usang, dan jawaban positif masih butuh sekitar 25 detik. Berikutnya: evaluasi adversarial dan pembersihan indeks secara bertahap.</p></div>
+  <p class="sm pg mt">Repositori: <a href="https://github.com/ikhsanhaidar/hr-policy-rag-assistant">github.com/ikhsanhaidar/hr-policy-rag-assistant</a><br>Bukti: v0.1.0 dan laporan evaluasi tersimpan · revisi lokal 3c94d89</p>
+</article></div>
+
+<!-- 12 · AgriScan pembuka -->
+<div class="sheet" data-sec="AgriScan AI"><article class="page">
+  <figure class="bleed"><img src="img/agriscan-ai.jpg" alt="Halaman utama AgriScan AI di laptop."></figure>
+  <p class="lab">Studi kasus · Computer vision · Proyek tim akademik</p>
+  <h2>AgriScan AI</h2>
+  <p class="sub">Diagnosis visual dengan konteks lingkungan.</p>
+  <p>Klasifikasi citra daun jagung yang digabung dengan aturan lingkungan untuk kelembapan, musim, suhu, dan umur tanaman. Antarmukanya menjelaskan setiap penyesuaian keyakinan dan memberi rekomendasi Pengendalian Hama Terpadu secara bertahap.</p>
+  <div class="box mt"><h3>Kontribusi saya</h3><p class="sm">Dalam tim akademik beranggota empat orang, saya mengerjakan pelatihan dan evaluasi CNN, integrasi sistem aturan, dan alur kerja Flask. Hasil di halaman berikutnya adalah hasil proyek tim.</p></div>
+</article></div>
+
+<!-- 13 · AgriScan rincian -->
+<div class="sheet" data-sec="AgriScan AI"><article class="page">
+  <div class="rule"><h3>Pendekatan hibrida</h3><p>CNN memberikan kelas dan nilai keyakinan awal. Aturan lingkungan lalu menyesuaikan keyakinan itu sambil mencatat alasannya, dan fusi berbobot menggabungkan keduanya.</p></div>
+  <div class="box"><p class="lab">Fusi keyakinan</p><p class="formula">0,75 × keyakinan CNN<br>+ 0,25 × keyakinan pakar</p></div>
+  <div class="rule"><h3>Pertimbangan desain</h3><p>Bobot CNN sengaja dibuat lebih besar dan setiap penyesuaian aturan ditampilkan, sehingga penalaran kontekstualnya bisa diperiksa. Keyakinan hasil penyesuaian ini belum terkalibrasi sebagai probabilitas dan belum membuktikan generalisasi yang lebih baik.</p><p class="sm" style="margin-top:0.88cqi">Kelas: bercak daun · hawar daun · karat · sehat</p></div>
+  <div class="mets">
+    <div><b>96,8%</b><span>Akurasi gabungan yang dilaporkan</span></div>
+    <div><b>94,2%</b><span>Baseline CNN yang dilaporkan</span></div>
+    <div><b>5.368</b><span>Citra dataset publik</span></div>
+  </div>
+  <p class="sm">Angka di atas berasal dari laporan akademik. Bahan yang ada belum menunjukkan pembagian evaluasi yang bisa direproduksi, ukuran set uji, atau validasi lapangan, dan dataset publiknya tidak saya kumpulkan sendiri. Berikutnya, keluaran CNN saja dan hibrida perlu dibandingkan pada satu set uji yang belum tersentuh.</p>
+  <p class="sm pg mt">Repositori: <a href="https://github.com/ikhsanhaidar/corn-leaf-disease-detection">github.com/ikhsanhaidar/corn-leaf-disease-detection</a></p>
+</article></div>
+
+<!-- 14 · karya lain -->
+<div class="sheet" data-sec="Karya lain"><article class="page">
+  <p class="lab">Di luar studi kasus</p>
+  <h2>Karya lain</h2>
+  <div class="proj">
+    <img src="img/pestguard.jpg" alt="Halaman deteksi hama PestGuard di laptop, dengan hasil dari empat model.">
+    <div>
+      <p class="lab">Computer vision · Proyek akademik</p>
+      <h3>PestGuard</h3>
+      <p>Mengklasifikasi citra daun sawi menjadi berhama atau tidak berhama. Saya melatih dan mengintegrasikan empat model (CNN dari nol, VGG16, Xception, dan NASNetMobile) di Flask, dengan dasbor untuk akurasi, loss, dan confusion matrix. Pengembangannya dibantu alat AI.</p>
+      <p class="sm">Laporan: 1.000 citra publik, pembagian 80/10/10; akurasi uji 96% untuk NASNetMobile dan 95% untuk Xception. Kinerja di lapangan belum diverifikasi.</p>
+      <p class="sm pg"><a href="https://github.com/ikhsanhaidar/project-hama-sawi">github.com/ikhsanhaidar/project-hama-sawi</a></p>
+    </div>
+  </div>
+  <div class="proj">
+    <img src="img/museum-catur.jpg" alt="Situs web Museum Catur Indonesia di laptop.">
+    <div>
+      <p class="lab">Pengembangan web · Kontribusi tim</p>
+      <h3>Museum Catur Indonesia</h3>
+      <p>Pendaftaran acara dan pembayaran. Saya mengerjakan frontend dan UI/UX, logika awal aplikasi, serta integrasi pembayaran Midtrans Snap, dengan CodeIgniter 3, PHP, dan MySQL.</p>
+      <p class="sm">Tidak ada klaim jumlah transaksi atau dampak bisnis. Repositori museum bersifat privat.</p>
+    </div>
+  </div>
+</article></div>
+
+<!-- 15 · pendidikan -->
+<div class="sheet" data-sec="Pendidikan &amp; belajar"><article class="page">
+  <p class="lab">Pendidikan</p>
+  <h2>Membangun fondasi.</h2>
+  <div class="rule">
+    <h3>Universitas Bina Insani</h3>
+    <p class="sm">S1 Teknik Informatika · Agustus 2023 – perkiraan lulus Oktober 2027</p>
+  </div>
+  <div class="gpa"><b>3,89</b><span>/ 4,00 IPK saat ini</span></div>
+  <dl class="facts">
+    <dt>Mata kuliah</dt><dd>Kecerdasan Buatan · Machine Learning · Pemrograman Web</dd>
+    <dt>Skripsi</dt><dd>AI terapan, saat ini di tahap proposal</dd>
+    <dt>Pelatihan</dt><dd>ASAH 2026 by Dicoding, jalur Next-Gen AI Engineer (berjalan)</dd>
+  </dl>
+  <div class="logos mt"><img src="img/asah.webp" alt="ASAH"><img src="img/dicoding.webp" alt="Dicoding"><img src="img/ibm.webp" alt="IBM SkillsBuild"><img src="img/aws.webp" alt="AWS Academy"><img src="img/ekraf.webp" alt="Badan Ekraf Digital Talent"></div>
+</article></div>
+
+<!-- 16 · sertifikat -->
+<div class="sheet" data-sec="Pendidikan &amp; belajar"><article class="page">
+  <p class="lab">Sertifikat &amp; catatan belajar · 2024–2026</p>
+  <h2>26 catatan belajar yang konsisten.</h2>
+  <div class="bars" aria-label="Catatan belajar per penerbit">
+    <div><span>Dicoding</span><i style="width:100%"></i><em>14</em></div>
+    <div><span>IBM SkillsBuild</span><i style="width:57%"></i><em>8</em></div>
+    <div><span>Dicoding × AWS</span><i style="width:7%"></i><em>1</em></div>
+    <div><span>Program lain</span><i style="width:21%"></i><em>3</em></div>
+  </div>
+  <ul class="creds">
+    <li><b>8</b><div><strong>AI agent, model bahasa &amp; desain prompt</strong><span>IBM SkillsBuild · dasar AI, etika, AI generatif, membangun AI agent, LLM, prompt yang presisi, pemecahan masalah kode</span></div></li>
+    <li><b>8</b><div><strong>Dasar AI &amp; rekayasa perangkat lunak</strong><span>Dicoding · machine learning, deep learning, AI generatif, MLOps, Git &amp; GitHub, logika pemrograman, spec-driven development</span></div></li>
+    <li><b>5</b><div><strong>Cloud, data &amp; AI generatif terapan</strong><span>Dicoding · aplikasi AI generatif di Azure, Microsoft Fabric, cloud dan gen AI di AWS, penggunaan AI generatif, AI untuk produktivitas</span></div></li>
+    <li><b>1</b><div><strong>AWS AI Academy 2026, Basic &amp; Beginner</strong><span>Dicoding × AWS · 7 Agustus 2026 · sertifikat program pelatihan, bukan sertifikasi profesional AWS</span></div></li>
+    <li><b>4</b><div><strong>Program &amp; lencana</strong><span>AI Mini Camp (Dicoding) · Badan Ekraf Digital Talent 2026 · pelatihan public speaking · lencana kursus Huawei “Overview of AI”</span></div></li>
+  </ul>
+</article></div>
+
+<!-- 17 · riset & organisasi -->
+<div class="sheet" data-sec="Riset &amp; organisasi"><article class="page">
+  <p class="lab">Riset · Penulis pendamping</p>
+  <h3 style="font-size:3.43cqi;margin:0">Pengujian Fungsional Website eCampus Universitas Bina Insani Menggunakan Alpha dan Beta Testing</h3>
+  <p class="sm">Pengujian fungsional black-box dan uji penerimaan pengguna pada situs web kampus, yang menggabungkan skenario uji dengan masukan dari 36 responden. CHAIN: Journal of Computer Technology, Computer Engineering, and Informatics, Vol. 4(4), hlm. 482–494, tercantum 1 Oktober 2026.</p>
+  <p class="sm pg">DOI: <a href="https://doi.org/10.58602/chain.v4i4.343">10.58602/chain.v4i4.343</a></p>
+  <p class="lab" style="margin-top:0.88cqi">Kepemimpinan &amp; komunikasi</p>
+  <ul class="tl">
+    <li><span>24 November 2025</span><div><strong>Relawan Fasilitator Teknologi</strong><small>Museum Catur Indonesia</small><p>Mengenalkan dan menjelaskan teknologi museum kepada peserta kegiatan Implementasi Teknologi Informasi.</p></div></li>
+    <li><span>Sep 2024 – Sep 2025</span><div><strong>Divisi Pengembangan Sumber Daya Manusia</strong><small>BEM Universitas Bina Insani</small><p>Rekrutmen, seleksi, dan program orientasi empat bulan untuk anggota baru, termasuk pelatihan dan pendampingan.</p></div></li>
+    <li><span>Jun 2022 – Feb 2023</span><div><strong>Wakil Ketua OSIS · Bendahara Umum OSPAA</strong><small>MAS Al-Falah Nagreg Bandung · Pesantren Al-Qur’an Al-Falah</small><p>Mengoordinasikan divisi siswa serta mengelola anggaran dan laporan keuangan.</p></div></li>
+  </ul>
+</article></div>
+
+<!-- 18 · sampul belakang -->
+<div class="sheet" data-sec="Kontak"><article class="page back">
+  <p class="lab">Mari terhubung</p>
+  <h2>Mari membangun sesuatu yang berguna.</h2>
+  <p class="lead">Punya tawaran magang, proyek, atau ide yang ingin dijajaki? Saya senang mendengarnya. Saat ini saya magang di NawaTara dan terbuka untuk peluang baru mulai Februari 2027.</p>
+  <dl class="facts mt pg">
+    <dt>Email</dt><dd><a href="mailto:mhmmdikhsan09@gmail.com">mhmmdikhsan09@gmail.com</a></dd>
+    <dt>Website</dt><dd><a href="https://www.ikhsanhaidar.my.id/">www.ikhsanhaidar.my.id</a></dd>
+    <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/mohamad-ikhsan-haidar/">linkedin.com/in/mohamad-ikhsan-haidar</a></dd>
+    <dt>GitHub</dt><dd><a href="https://github.com/ikhsanhaidar">github.com/ikhsanhaidar</a></dd>
+    <dt>Medium</dt><dd><a href="https://medium.com/@mhmmdikhsan09">medium.com/@mhmmdikhsan09</a></dd>
+    <dt>Domisili</dt><dd>Bekasi, Indonesia · Remote, hybrid, atau on-site</dd>
+  </dl>
+</article></div>
+
+</div>
+
+<nav class="ctl" aria-label="Balik halaman">
+  <button id="prev" aria-label="Halaman sebelumnya">←</button>
+  <ol class="dots" id="dots"></ol>
+  <button id="next" aria-label="Halaman berikutnya">→</button>
+  <span class="where" id="where" aria-live="polite"></span>
+</nav>
+</main>
+
+<script>
+{
+const strip=document.getElementById('pages'),book=document.getElementById('book');
+const sheets=[...strip.querySelectorAll(':scope>.sheet')],N=sheets.length;
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+sheets.forEach((s,i)=>{
+  if(!s.dataset.sec)return;
+  s.firstElementChild.insertAdjacentHTML('beforeend',`<p class="rh"><span>Ikhsan Haidar</span><span>${esc(s.dataset.sec)}</span></p><p class="fo"><span>Portofolio · Desember 2026</span><span>${i+1} / ${N}</span></p>`);
+});
+const copy=s=>{const c=s.cloneNode(true);c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));return c};
+const leaves=[];
+for(let i=0;i<N;i+=2){
+  const l=document.createElement('div');l.className='leaf';
+  l.innerHTML='<div class="face front"></div><div class="face back"></div>';
+  l.children[0].append(copy(sheets[i]));
+  if(sheets[i+1])l.children[1].append(copy(sheets[i+1]));
+  book.append(l);leaves.push(l);
+}
+const L=leaves.length;
+const wideQ=matchMedia('(min-width:900px) and (min-height:560px)');
+const dots=document.getElementById('dots'),where=document.getElementById('where');
+const prevB=document.getElementById('prev'),nextB=document.getElementById('next');
+dots.innerHTML=sheets.map((_,i)=>`<li><button data-go="${i+1}" aria-label="Halaman ${i+1}"></button></li>`).join('');
+const dotB=[...dots.querySelectorAll('button')];
+let cur=0,k=0;
+
+function paint(){
+  leaves.forEach((l,i)=>{
+    const f=i<k;l.classList.toggle('flipped',f);
+    if(!l.classList.contains('moving'))l.style.zIndex=f?i+1:L-i;
+    l.children[0].inert=i!==k;l.children[1].inert=i!==k-1;
+  });
+  book.dataset.k=k;book.toggleAttribute('data-end',k===L);
+}
+function sync(){
+  let shown;
+  if(wideQ.matches){shown=[2*k-1,2*k].filter(p=>p>=0&&p<N)}else shown=[cur];
+  dotB.forEach((b,i)=>b.setAttribute('aria-current',shown.includes(i)));
+  where.textContent=shown.length>1?`Halaman ${shown[0]+1}–${shown[1]+1} dari ${N}`:`Halaman ${shown[0]+1} dari ${N}`;
+  const first=wideQ.matches?k===0:cur===0,last=wideQ.matches?k===L:cur===N-1;
+  prevB.disabled=first;nextB.disabled=last;
+}
+function setK(nk){
+  nk=Math.max(0,Math.min(L,nk));if(nk===k)return;
+  const fwd=nk>k,moving=fwd?leaves.slice(k,nk):leaves.slice(nk,k);
+  moving.forEach((l,j)=>{
+    l.classList.add('moving');l.style.zIndex=L+10+(fwd?j:moving.length-j);
+    clearTimeout(l._t);l._t=setTimeout(()=>{l.classList.remove('moving');paint()},900);
+  });
+  k=nk;cur=Math.max(0,Math.min(N-1,2*k-1));paint();sync();
+}
+const gap=()=>parseFloat(getComputedStyle(strip).columnGap)||0;
+function stripTo(p,smooth){strip.scrollTo({left:p*(sheets[0].offsetWidth+gap()),behavior:smooth?'smooth':'auto'})}
+function go(p){
+  p=Math.max(0,Math.min(N-1,p));
+  if(wideQ.matches)setK(Math.floor((p+1)/2));else{cur=p;stripTo(p,true);sync()}
+}
+function step(d){if(wideQ.matches)setK(k+d);else go(cur+d)}
+
+strip.addEventListener('scroll',()=>{
+  if(wideQ.matches)return;
+  const p=Math.round(strip.scrollLeft/(sheets[0].offsetWidth+gap()));
+  if(p!==cur){cur=Math.max(0,Math.min(N-1,p));sync()}
+},{passive:true});
+book.addEventListener('click',e=>{
+  const face=e.target.closest('.face');
+  if(!face||e.target.closest('a,button'))return;
+  setK(face.classList.contains('front')?k+1:k-1);
+});
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');
+  if(g){e.preventDefault();go(+g.dataset.go-1)}
+});
+prevB.addEventListener('click',()=>step(-1));
+nextB.addEventListener('click',()=>step(1));
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();step(1)}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();step(-1)}
+  else if(e.key==='Home'){e.preventDefault();go(0)}
+  else if(e.key==='End'){e.preventDefault();go(N-1)}
+});
+wideQ.addEventListener('change',()=>{
+  if(wideQ.matches){k=Math.floor((cur+1)/2);paint()}else requestAnimationFrame(()=>stripTo(cur,false));
+  sync();
+});
+paint();sync();
+}
+</script>
+</body>
+</html>
