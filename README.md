@@ -4,6 +4,10 @@ Portfolio statis dengan Next.js (App Router, static export), React, TypeScript, 
 
 **Status: live di [https://www.ikhsanhaidar.my.id/](https://www.ikhsanhaidar.my.id/)**, di-deploy dengan Vercel dari repository GitHub `ikhsanhaidar/portofolio-website` (branch `main`).
 
+## Pengakuan
+
+Tata letak dan gerak situs ini terinspirasi dari portofolio Danu Pratama (https://danu.is-a.dev/). Kode, teks, dan gambar dibuat sendiri; tidak ada kode atau aset yang disalin. Situs memakai Next.js, GSAP, Lenis, dan font Inter (lisensi OFL di `public/licenses/`). Foto Playground dan foto laptop mockup berasal dari Unsplash (Unsplash License); daftar fotografer ada di `story.chapters` dan `CONTENT_GUIDE.md`. Halaman situs sengaja tidak menampilkan blok Credits atas pilihan pemilik.
+
 ## Menjalankan lokal
 
 Gunakan **Node 24.21.0** dan npm 11 (lingkungan verifikasi: npm 11.10.0). Versi Node ditetapkan dalam `.node-version` dan `.nvmrc`. Dependensi langsung dan transitif dikunci dalam `package-lock.json`.
@@ -34,7 +38,7 @@ Versi utama terpilih: Next.js **16.5.0**, React **19.3.1**, TypeScript **6.0.3**
 | `src/data/portfolio.ts`                   | Semua konten, label UI, aset, tautan, narasi, dan catatan pemilik                                                                                                                               |
 | `src/app/layout.tsx`                      | Font, metadata dasar, JSON-LD, skrip mode sebelum render, struktur halaman                                                                                                                      |
 | `src/app/page.tsx`                        | Index: nama, intro, indeks karya GRID/LIST                                                                                                                                                      |
-| `src/app/about/page.tsx`                  | About: profil, skill, pengalaman, pendidikan, kredensial, riset, credits, kontak                                                                                                                |
+| `src/app/about/page.tsx`                  | About: profil, skill, pengalaman, pendidikan, kredensial, riset, kontak                                                                                                                         |
 | `src/app/projects/[slug]/page.tsx`        | Rute detail statis via `generateStaticParams`                                                                                                                                                   |
 | `src/app/not-found.tsx`                   | Halaman 404 (diekspor sebagai `404.html`)                                                                                                                                                       |
 | `src/app/robots.ts`, `src/app/sitemap.ts` | Robots dan sitemap dari `SITE_URL`                                                                                                                                                              |

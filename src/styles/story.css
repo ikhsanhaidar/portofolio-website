@@ -79,20 +79,6 @@
   line-height: 1.38;
   letter-spacing: -0.01em;
 }
-.story-credit {
-  position: absolute;
-  bottom: 16px;
-  left: var(--pad);
-  z-index: 3;
-  margin: 0;
-  font-size: 12px;
-  line-height: 1.4;
-}
-.story-credit a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
 .story-next {
   right: var(--pad);
   display: none;
@@ -178,9 +164,6 @@ html[data-motion] .story-chapter[data-active] .story-line-inner {
     left: var(--pad);
     width: auto;
     font-size: 16px;
-  }
-  .story-credit {
-    bottom: 12px;
   }
 }
 

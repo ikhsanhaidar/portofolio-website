@@ -79,6 +79,7 @@ export type StoryChapter = {
     alt: string;
     width: number;
     height: number;
+    /** Asal foto (tidak ditampilkan di situs sejak 2026-12-14; untuk catatan lisensi). */
     credit: { name: string; url: string };
   };
 };
@@ -745,15 +746,6 @@ export const portfolio = {
     { label: 'About', href: '/about/' },
   ],
   intro: { loaderText: 'Portfolio of Mohamad Ikhsan Haidar' },
-  credits: [
-    { label: 'Design inspired by', name: 'danu.is-a.dev', url: 'https://danu.is-a.dev/' },
-    { label: 'Built with', name: 'Next.js', url: 'https://nextjs.org/' },
-    { label: 'Animated with', name: 'GSAP', url: 'https://gsap.com/' },
-    { label: 'Smooth scroll by', name: 'Lenis', url: 'https://lenis.darkroom.engineering/' },
-    { label: 'Typeface', name: 'Inter by Rasmus Andersson', url: 'https://rsms.me/inter/' },
-    { label: 'Story photography via', name: 'Unsplash', url: 'https://unsplash.com/' },
-    { label: 'Laptop mockup photo by', name: 'Devin Pickell', url: 'https://unsplash.com/@nextiva' },
-  ] satisfies { label: string; name: string; url: string }[],
   profile: {
     name: 'Mohamad Ikhsan Haidar',
     brand: 'ikhsan haidar',
@@ -808,11 +800,9 @@ export const portfolio = {
     status: 'Status',
     link: 'Link',
     contributions: 'Contributions',
-    credits: 'Credits',
     connect: 'Connect',
     playground: 'Playground',
     nextChapter: 'Next chapter',
-    photo: 'Photo',
     aboutLink: 'About',
     skip: 'Skip to content',
     navigation: 'Main navigation',

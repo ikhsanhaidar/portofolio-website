@@ -233,16 +233,6 @@ export default function AboutPage() {
           </section>
 
           <div className="about-groups about-end">
-            <div className="about-group credits">
-              <h2 className="about-heading">{p.labels.credits}</h2>
-              <ul>
-                {p.credits.map(credit => (
-                  <li key={credit.name}>
-                    {credit.label} <ExternalLink href={credit.url}>{credit.name}</ExternalLink>
-                  </li>
-                ))}
-              </ul>
-            </div>
             <section id={CONTACT} className="about-group" aria-labelledby="contact-title">
               <h2 id="contact-title" className="about-heading">
                 {p.sections.contact.label}

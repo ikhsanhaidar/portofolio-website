@@ -188,7 +188,8 @@ try {
 
   await page.goto(`${origin}/about/`);
   for (const id of ABOUT_ANCHORS) assert.equal(await page.locator(`#${id}`).count(), 1, id);
-  assert.equal(await page.locator('.credits a[href="https://danu.is-a.dev/"]').count(), 1);
+  // Credits dihapus atas permintaan pemilik (2026-12-14); pengakuan desain ada di README.
+  assert.equal(await page.locator('.credits').count(), 0);
   assert.equal(await page.locator(`#contact a[href="mailto:${p.contact.email}"]`).count(), 1);
   assert.equal(await page.locator(`#contact a[href="${p.contact.linkedin}"]`).count(), 1);
   const cvExists = existsSync(`public${p.profile.cv}`);

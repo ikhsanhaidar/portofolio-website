@@ -163,13 +163,6 @@ export default function StoryPlayer() {
                 <Lines className="story-body-line" text={chapter.body} />
               </p>
             )}
-            <p className="story-credit">
-              {p.labels.photo}:{' '}
-              <a href={chapter.image.credit.url} rel="noopener noreferrer" target="_blank">
-                {chapter.image.credit.name}
-              </a>{' '}
-              / Unsplash
-            </p>
           </li>
         ))}
       </ol>

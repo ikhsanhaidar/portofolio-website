@@ -88,7 +88,7 @@ Gerak (loader, mask teks, transisi halaman, parallax, kursor "(view)", pergantia
 
 Isi bab ada di `story.chapters` dalam `src/data/portfolio.ts`: judul, paragraf (`null` untuk bab penutup), dan foto beserta kredit fotografer. Tulis hanya hal yang sudah tercatat di data lain (pendidikan, proyek, organisasi), tanpa klaim baru.
 
-Foto adalah foto stok Unsplash (Unsplash License). Sumber asli disimpan di `story/01.jpg`–`story/07.jpg` (diabaikan Git) dan kreditnya di `story/credits.json`. Untuk mengganti satu foto:
+Foto adalah foto stok Unsplash (Unsplash License). Sumber asli disimpan di `story/01.jpg`–`story/07.jpg` (diabaikan Git) dan kreditnya di `story/credits.json`. Kredit foto tidak ditampilkan di situs (Unsplash License tidak mewajibkannya); data `credit` tetap disimpan sebagai catatan asal foto. Untuk mengganti satu foto:
 
 1. Unduh foto baru dari unsplash.com dan simpan dengan nama yang sama, misalnya `story/03.jpg`.
 2. Perbarui `image.width`, `image.height` (tinggi setelah lebar diperkecil ke `width`), `alt`, dan `credit` (nama serta URL profil `https://unsplash.com/@...`) bab itu.
@@ -138,7 +138,7 @@ Tidak satu pun item kosong ini menghalangi build. Semuanya memiliki fallback, ni
 
 Gambar proyek mengikuti pola danu.is-a.dev: mockup laptop di beranda dan sebagai gambar pertama halaman detail, lalu screenshot halaman penuh di bingkai abu-abu.
 
-- `projects[].screenSource`: screenshot (relatif `project/`) yang ditempel ke layar foto laptop `project/mockup-laptop.jpg` (Devin Pickell, Unsplash License; dikreditkan di Credits). Paling pas memakai tangkapan 1440 × 900 (16:10); gambar lain dipotong dari kiri atas.
+- `projects[].screenSource`: screenshot (relatif `project/`) yang ditempel ke layar foto laptop `project/mockup-laptop.jpg` (Devin Pickell, Unsplash License; kredit tidak ditampilkan di situs). Paling pas memakai tangkapan 1440 × 900 (16:10); gambar lain dipotong dari kiri atas.
 - `projects[].cover`: hasil mockup 1600 × 1200 di `public/images/projects/<slug>.webp`.
 - `projects[].gallery`: screenshot halaman penuh. Sumber di `project/` atau `project/screens/<slug>/`, hasil di `public/images/projects/<slug>/NN.webp` (lebar maks 1600; isi `width`/`height` sesuai hasil).
 - Screenshot Desember 2026 diambil dengan menjalankan repo secara lokal: SupportOps memakai akun demo dan draf Ollama; AgriScan memakai model `Model_CNN_256px.keras` dan foto uji `Testing/karat.jpg` dari repo; PestGuard hanya halaman antarmuka karena file model tidak ada di repo. Dashboard PestGuard tidak dipakai karena memuat angka contoh template. HR Policy RAG dan Museum Catur memakai screenshot yang sudah ada (data kebijakan dan kode Museum tidak publik).
